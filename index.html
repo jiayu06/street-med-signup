@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🩺 永和社大「街道醫學院」工作坊｜實習醫生報名</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入圓潤手寫與清晰無襯線字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7FAF4',
+            paperDark: '#EBF3E4',
+            meadow: '#5E9332',
+            meadowBright: '#76A845',
+            meadowLight: '#EBF5E0',
+            sunYellow: '#F5C22B',
+            sunLight: '#FFFBEB',
+            skyTint: '#9AD6E8',
+            terracotta: '#D96B43',
+            terracottaLight: '#FBECE6',
+            ink: '#1E2421',
+            inkMuted: '#4A5750',
+            mustard: '#F5C22B'
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 呼應主視覺的清爽手繪紙底與草綠／鵝黃／粉藍微光點 */
+    body {
+      background-color: #F7FAF4;
+      background-image:
+        radial-gradient(rgba(118, 168, 69, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(154, 214, 232, 0.22) 1px, #F7FAF4 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #1E2421;
+    }
+
+    /* 社區診所病歷卡外框與墨黑手繪陰影 */
+    .medical-card {
+      background: #FFFFFF;
+      border: 2.5px solid #1E2421;
+      box-shadow: 6px 6px 0px #76A845;
+      border-radius: 24px;
+    }
+
+    .medical-subcard {
+      background: #F7FAF4;
+      border: 1.5px dashed #76A845;
+      border-radius: 16px;
+    }
+
+    /* 卡片式單選／複選按鈕 */
+    .choice-card {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 2px solid #D3DEC9;
+      background-color: #FFFFFF;
+    }
+    .choice-card:hover {
+      border-color: #76A845;
+      background-color: #FFFBEB;
+      transform: translateY(-2px);
+    }
+    .choice-card.selected {
+      border-color: #1E2421;
+      background-color: #EBF5E0;
+      box-shadow: 3px 3px 0px #76A845;
+      transform: translateY(-1px);
+    }
+
+    /* 確認卡片（同意條款） */
+    .confirm-card {
+      transition: all 0.18s ease;
+      border: 2px solid #D3DEC9;
+      background-color: #FFFFFF;
+    }
+    .confirm-card.selected {
+      border-color: #1E2421;
+      background-color: #EBF5E0;
+      box-shadow: 3px 3px 0px #76A845;
+    }
+    .confirm-card.selected-warn {
+      border-color: #1E2421;
+      background-color: #FBECE6;
+      box-shadow: 3px 3px 0px #D96B43;
+    }
+
+    /* 紅色診所圓章蓋章動畫 */
+    @keyframes stampDrop {
+      0% {
+        opacity: 0;
+        transform: scale(2.5) rotate(-24deg);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(0.92) rotate(-10deg);
+      }
+      85% {
+        transform: scale(1.04) rotate(-13deg);
+      }
+      100% {
+        opacity: 0.94;
+        transform: scale(1) rotate(-11deg);
+      }
+    }
+
+    .stamp-badge {
+      animation: stampDrop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      border: 3.5px solid #C93B3B;
+      color: #C93B3B;
+      border-radius: 9999px;
+      box-shadow: inset 0 0 0 2px #FFFDF9, inset 0 0 0 4px #C93B3B;
+      text-shadow: 0.5px 0.5px 0px rgba(201, 59, 59, 0.25);
+    }
+
+    /* 掛號回條底部撕紙鋸齒邊緣 */
+    .receipt-edge {
+      background-image:
+        linear-gradient(135deg, #FFFDF9 50%, transparent 50%),
+        linear-gradient(225deg, #FFFDF9 50%, transparent 50%);
+      background-position: top left, top left;
+      background-size: 16px 16px;
+      background-repeat: repeat-x;
+      height: 16px;
+    }
+
+    textarea:focus, input:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-meadow selection:text-white pb-16">
+
+  <!-- 頂部診所掛號處識別列 -->
+  <header class="w-full bg-ink text-paper py-2.5 px-4 border-b-2 border-ink sticky top-0 z-30 shadow-sm">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-bold tracking-wide truncate">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-meadowBright text-ink border border-paper font-black text-xs shrink-0">＋</span>
+        <span class="truncate">永和社區大學 × 街道醫學院｜實習醫生掛號處</span>
+      </div>
+      <button
+        type="button"
+        id="openConfigBtn"
+        class="inline-flex items-center gap-1.5 bg-paper/15 hover:bg-paper/25 text-paper px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer shrink-0 border border-paper/20"
+        title="設定 Google 表單提交網址與 entry 欄位代碼"
+      >
+        <span>⚙️</span>
+        <span>串接設定</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-2xl mx-auto px-4 pt-6 sm:pt-8">
+
+    <!-- ==================== 第 1 區段：封面與活動資訊（診所看板） ==================== -->
+    <section class="medical-card overflow-hidden mb-6">
+      <!-- 頂部手繪主視覺看板（粉藍＋草綠＋鵝黃＋墨黑線條風格） -->
+      <div class="bg-gradient-to-br from-skyTint/35 via-meadowLight/85 to-sunLight border-b-2 border-ink relative overflow-hidden px-5 pt-5 pb-5 sm:px-7">
+        <!-- 掛號牌徽章與編號 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <span class="inline-flex items-center gap-1.5 bg-white border-2 border-ink rounded-full px-3.5 py-1 text-xs font-black text-ink shadow-[2px_2px_0px_#1E2421]">
+            <span class="w-2.5 h-2.5 rounded-full bg-meadowBright animate-pulse"></span>
+            永和社區大學 × 街道醫學院｜實習醫生掛號處
+          </span>
+          <span class="text-xs font-black text-ink tracking-wider bg-sunYellow/85 px-2.5 py-1 rounded-lg border border-ink">
+            掛號梯次：2027/02/20–21
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex-1">
+            <h1 class="text-2xl sm:text-3xl font-black text-ink leading-snug tracking-tight">
+              🩺 永和社大「街道醫學院」工作坊｜實習醫生報名
+            </h1>
+            <div class="mt-3 space-y-1.5 text-sm sm:text-base text-ink leading-relaxed">
+              <p class="font-black text-meadow text-base sm:text-lg bg-skyTint/45 inline-block px-2.5 py-0.5 rounded-lg border border-ink/15">
+                「一條街，可以有多少種生活？」
+              </p>
+              <p class="text-inkMuted">
+                每天走過、騎過的巷弄，是不是偶爾讓你覺得卡卡的、有點累，甚至有點驚險？
+              </p>
+              <p class="text-ink font-medium">
+                這個週末，邀請你化身<strong class="underline decoration-sunYellow decoration-4 underline-offset-2">「街道實習醫生」</strong>，動手幫街道做一點「微整形」。
+              </p>
+            </div>
+          </div>
+
+          <!-- 手繪 SVG 徽章插畫（聽診器＋人行斑馬線＋街角小樹） -->
+          <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 self-center sm:self-auto">
+            <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-xs" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="街道醫學院手繪徽章">
+              <circle cx="70" cy="70" r="62" fill="#FFFFFF" stroke="#1E2421" stroke-width="3"/>
+              <circle cx="70" cy="70" r="55" stroke="#76A845" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <!-- 斑馬線 -->
+              <rect x="34" y="88" width="12" height="22" rx="3" fill="#F5C22B" stroke="#1E2421" stroke-width="2"/>
+              <rect x="54" y="88" width="12" height="22" rx="3" fill="#F5C22B" stroke="#1E2421" stroke-width="2"/>
+              <rect x="74" y="88" width="12" height="22" rx="3" fill="#F5C22B" stroke="#1E2421" stroke-width="2"/>
+              <rect x="94" y="88" width="12" height="22" rx="3" fill="#F5C22B" stroke="#1E2421" stroke-width="2"/>
+              <!-- 聽診器 -->
+              <path d="M46 34V52C46 65.2548 56.7452 76 70 76C83.2548 76 94 65.2548 94 52V34" stroke="#1E2421" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M41 34H51" stroke="#76A845" stroke-width="5" stroke-linecap="round"/>
+              <path d="M89 34H99" stroke="#76A845" stroke-width="5" stroke-linecap="round"/>
+              <path d="M70 76V84C70 89 76 92 84 88" stroke="#1E2421" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- 聽診頭十字 -->
+              <circle cx="94" cy="82" r="13" fill="#9AD6E8" stroke="#1E2421" stroke-width="2.5"/>
+              <path d="M94 76V88M88 82H100" stroke="#1E2421" stroke-width="3" stroke-linecap="round"/>
+              <!-- 街道線與小樹 -->
+              <path d="M24 88H116" stroke="#1E2421" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="36" cy="68" r="9" fill="#76A845" stroke="#1E2421" stroke-width="2"/>
+              <path d="M36 77V88" stroke="#1E2421" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 主視覺插畫展示卡（支援點擊放大燈箱 + 自訂圖片網址／上傳本機圖片） -->
+        <div class="mt-5 bg-white border-2 border-ink rounded-2xl p-3.5 sm:p-4 shadow-[4px_4px_0px_#1E2421]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-black bg-skyTint/50 text-ink border border-ink/25">
+                🎨 活動主視覺插畫
+              </span>
+              <span class="text-xs font-bold text-inkMuted hidden sm:inline">
+                點擊插畫可放大檢視，亦可替換自訂圖片
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                id="zoomKeyVisualBtn"
+                class="text-xs font-black bg-sunLight hover:bg-sunYellow/40 text-ink border border-ink/30 px-2.5 py-1 rounded-lg transition cursor-pointer"
+              >
+                🔍 放大檢視
+              </button>
+              <button
+                type="button"
+                id="toggleVisualEditorBtn"
+                class="text-xs font-black bg-meadowLight hover:bg-meadowBright/25 text-ink border border-ink/30 px-2.5 py-1 rounded-lg transition cursor-pointer"
+              >
+                🖼️ 替換主視覺
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="keyVisualFrame"
+            class="relative rounded-xl overflow-hidden border-2 border-ink/20 bg-white cursor-zoom-in group"
+            title="點擊放大檢視主視覺"
+          >
+            <!-- 預設 100% 內嵌式手繪 SVG 主視覺插畫（確保沙盒與離線環境絕對不空白） -->
+            <div id="defaultSvgWrapper" class="w-full bg-white flex justify-center">
+              <svg
+                id="defaultKeyVisualSvg"
+                viewBox="0 0 600 840"
+                class="w-full max-h-[500px] h-auto block select-none"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="一條街，可以有多少種生活？街道醫學院手繪主視覺插畫"
+              >
+                <!-- 純白海報底紙 -->
+                <rect width="600" height="840" fill="#FFFFFF" />
+
+                <!-- 頂部天空粉藍橫幅 -->
+                <rect x="0" y="0" width="600" height="86" fill="#BCE8F5" />
+                <text
+                  x="300"
+                  y="56"
+                  text-anchor="middle"
+                  fill="#679E3B"
+                  font-family="'Zen Maru Gothic', 'Noto Sans TC', sans-serif"
+                  font-weight="900"
+                  font-size="34"
+                  letter-spacing="2"
+                >
+                  一條街，可以有多少種生活？
+                </text>
+
+                <!-- ==================== 左上方：彎曲車道、趴路緣捲毛白狗、抱紙箱行人、黃花 ==================== -->
+                <!-- 左上轉角人行道與虛線馬路 -->
+                <path d="M10 238 H235" stroke="#1E2421" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M10 250 H232" stroke="#1E2421" stroke-width="2" stroke-linecap="round" />
+                <path d="M15 268 H40 M58 268 H83 M101 268 H126 M144 268 H169 M187 268 H212" stroke="#1E2421" stroke-width="2" stroke-linecap="round" />
+                <path d="M10 294 H105 Q128 294 128 318 V392" stroke="#1E2421" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M174 392 V318 Q174 294 198 294 H235" stroke="#1E2421" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M151 312 V332 M151 348 V368 M151 382 V395" stroke="#1E2421" stroke-width="2" stroke-linecap="round" />
+
+                <!-- 趴在路緣的可愛白色捲毛小狗 -->
+                <g transform="translate(26, 126)">
+                  <!-- 身體與尾巴 -->
+                  <path d="M22 68 C10 64 8 48 18 42 C24 38 34 38 44 40 L76 42 C86 42 94 50 92 62 C90 72 80 76 68 76" fill="#FFFFFF" stroke="#1E2421" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="14" cy="48" r="8" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.8" />
+                  <!-- 前腳伸出趴在路緣 -->
+                  <path d="M74 74 L98 92 C104 96 100 104 92 102 L68 86" fill="#FFFFFF" stroke="#1E2421" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M30 74 L24 98 C22 104 30 106 34 100 L42 78" fill="#FFFFFF" stroke="#1E2421" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- 蓬鬆捲毛頭與垂耳 -->
+                  <path d="M58 36 C52 20 66 8 82 10 C98 8 112 20 106 36 C116 42 114 58 102 62 C94 70 72 70 64 62 C52 58 50 42 58 36 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="3" stroke-linejoin="round" />
+                  <ellipse cx="55" cy="46" rx="8" ry="14" transform="rotate(14 55 46)" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.8" />
+                  <ellipse cx="109" cy="46" rx="8" ry="14" transform="rotate(-14 109 46)" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.8" />
+                  <!-- 眼睛與鼻子 -->
+                  <circle cx="74" cy="40" r="2.8" fill="#1E2421" />
+                  <circle cx="92" cy="40" r="2.8" fill="#1E2421" />
+                  <ellipse cx="83" cy="48" rx="4.5" ry="3.2" fill="#1E2421" />
+                  <path d="M79 54 Q83 58 87 54" stroke="#1E2421" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+
+                <!-- 抱著草綠色紙箱的綠髮行人 -->
+                <g transform="translate(178, 102)">
+                  <!-- 頭髮與臉 -->
+                  <circle cx="28" cy="22" r="12" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" />
+                  <path d="M16 20 C16 10 40 10 40 20 C36 16 20 16 16 20 Z" fill="#82B64A" stroke="#1E2421" stroke-width="2.2" />
+                  <circle cx="24" cy="22" r="1.5" fill="#1E2421" />
+                  <circle cx="32" cy="22" r="1.5" fill="#1E2421" />
+                  <!-- 上身與草綠紙箱 -->
+                  <path d="M16 36 L40 36 L44 76 L12 76 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" stroke-linejoin="round" />
+                  <rect x="20" y="42" width="28" height="22" rx="2" fill="#82B64A" stroke="#1E2421" stroke-width="2.4" />
+                  <path d="M20 50 H48 M34 42 V64" stroke="#1E2421" stroke-width="1.8" />
+                  <!-- 長褲與綠鞋 -->
+                  <path d="M16 76 L16 126 H26 L28 94 L30 126 H40 L40 76" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" stroke-linejoin="round" />
+                  <rect x="13" y="126" width="14" height="7" rx="3" fill="#82B64A" stroke="#1E2421" stroke-width="2.2" />
+                  <rect x="29" y="126" width="14" height="7" rx="3" fill="#82B64A" stroke="#1E2421" stroke-width="2.2" />
+                </g>
+
+                <!-- 左上黃色小花 -->
+                <g transform="translate(76, 336)">
+                  <path d="M0 0 V38 M0 24 L-12 16 M0 28 L12 20" stroke="#679E3B" stroke-width="2.6" stroke-linecap="round" />
+                  <circle cx="0" cy="-14" r="9" fill="#F5C22B" stroke="#1E2421" stroke-width="2" />
+                  <circle cx="13" cy="-5" r="9" fill="#F5C22B" stroke="#1E2421" stroke-width="2" />
+                  <circle cx="8" cy="10" r="9" fill="#F5C22B" stroke="#1E2421" stroke-width="2" />
+                  <circle cx="-8" cy="10" r="9" fill="#F5C22B" stroke="#1E2421" stroke-width="2" />
+                  <circle cx="-13" cy="-5" r="9" fill="#F5C22B" stroke="#1E2421" stroke-width="2" />
+                  <circle cx="0" cy="-1" r="7" fill="#FFFDF9" stroke="#1E2421" stroke-width="2" />
+                </g>
+
+                <!-- ==================== 中上方：雙手枕頭後悠閒躺著仰望的綠衣人 ==================== -->
+                <g transform="translate(285, 118) rotate(-32)">
+                  <!-- 枕頭後的手臂與頭部 -->
+                  <path d="M12 24 C2 20 2 44 16 42" stroke="#1E2421" stroke-width="2.5" stroke-linecap="round" fill="#FFFFFF" />
+                  <circle cx="28" cy="28" r="14" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.5" />
+                  <path d="M16 22 C20 12 36 12 42 22" stroke="#1E2421" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="25" cy="26" r="1.5" fill="#1E2421" />
+                  <circle cx="33" cy="26" r="1.5" fill="#1E2421" />
+                  <!-- 草綠上衣 -->
+                  <rect x="42" y="14" width="46" height="32" rx="10" fill="#82B64A" stroke="#1E2421" stroke-width="2.5" />
+                  <!-- 白色長褲與翹腳 -->
+                  <path d="M88 16 H148 V29 H96 V31 H148 V44 H88 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.5" stroke-linejoin="round" />
+                  <rect x="148" y="15" width="9" height="14" rx="4" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" />
+                  <rect x="148" y="31" width="9" height="14" rx="4" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" />
+                </g>
+
+                <!-- ==================== 右上方：丸子頭背背包拉草綠行李箱旅人 + 飛翔小鳥 ==================== -->
+                <!-- 飛翔白色小鳥 -->
+                <g transform="translate(502, 102)">
+                  <path d="M18 32 C6 20 12 6 26 16 C32 8 44 8 46 20 C58 18 64 28 52 36 C56 48 44 54 36 44 C26 52 12 46 18 32 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M56 26 L66 24 L58 31" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.2" stroke-linejoin="round" />
+                  <circle cx="48" cy="24" r="2" fill="#1E2421" />
+                </g>
+
+                <!-- 丸子頭旅人與草綠行李箱 -->
+                <g transform="translate(442, 148)">
+                  <!-- 丸子頭與頭臉 -->
+                  <circle cx="34" cy="10" r="8" fill="#1E2421" />
+                  <circle cx="34" cy="26" r="13" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.5" />
+                  <path d="M21 24 C21 13 47 13 47 24 C42 19 26 19 21 24 Z" fill="#1E2421" />
+                  <circle cx="29" cy="27" r="1.6" fill="#1E2421" />
+                  <circle cx="39" cy="27" r="1.6" fill="#1E2421" />
+                  <!-- 背包與草綠上衣 -->
+                  <rect x="16" y="42" width="36" height="44" rx="8" fill="#82B64A" stroke="#1E2421" stroke-width="2.5" />
+                  <path d="M24 42 V84 M44 42 V84" stroke="#1E2421" stroke-width="2.2" />
+                  <!-- 白長褲與鞋 -->
+                  <path d="M20 86 L18 144 H31 L34 108 L37 144 H50 L48 86 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M14 144 H32 V152 H12 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" />
+                  <path d="M36 144 H54 V152 H36 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" />
+                  <!-- 行李箱拉桿與箱體 -->
+                  <path d="M62 76 V100 M74 76 V100 M60 76 H76" stroke="#1E2421" stroke-width="2.4" stroke-linecap="round" />
+                  <rect x="54" y="100" width="30" height="44" rx="5" fill="#82B64A" stroke="#1E2421" stroke-width="2.5" />
+                  <path d="M63 100 V144 M75 100 V144" stroke="#1E2421" stroke-width="1.6" />
+                  <circle cx="60" cy="148" r="4" fill="#1E2421" />
+                  <circle cx="78" cy="148" r="4" fill="#1E2421" />
+                </g>
+
+                <!-- ==================== 畫面正中央：大步邁開走路的草綠白條紋主角 ==================== -->
+                <g transform="translate(192, 232)">
+                  <!-- 後擺左手臂 -->
+                  <path d="M68 96 L22 138 C16 144 24 154 32 148 L76 112" fill="#FFFFFF" stroke="#1E2421" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="20" cy="146" r="8" fill="#FFFFFF" stroke="#1E2421" stroke-width="3.4" />
+
+                  <!-- 齊瀏海短髮與頭部 -->
+                  <path d="M74 36 C70 12 118 8 124 34 C128 48 122 62 112 64 L76 62 C68 58 68 44 74 36 Z" fill="#1E2421" />
+                  <circle cx="96" cy="48" r="22" fill="#FFFFFF" stroke="#1E2421" stroke-width="3.6" />
+                  <!-- 齊瀏海覆蓋額頭 -->
+                  <path d="M74 44 C76 22 116 22 118 44 C108 38 84 38 74 44 Z" fill="#1E2421" />
+                  <!-- 五官 -->
+                  <circle cx="88" cy="49" r="2.6" fill="#1E2421" />
+                  <circle cx="104" cy="49" r="2.6" fill="#1E2421" />
+                  <path d="M93 58 Q96 61 99 58" stroke="#1E2421" stroke-width="2.4" stroke-linecap="round" />
+
+                  <!-- 草綠白橫條紋上衣 -->
+                  <path d="M68 78 L124 78 L134 166 L62 166 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="3.6" stroke-linejoin="round" />
+                  <!-- 橫條紋 -->
+                  <path d="M67 90 H125 M66 104 H127 M65 118 H129 M64 132 H130 M63 146 H132 M62 158 H133" stroke="#82B64A" stroke-width="7.5" />
+                  <!-- 重描上衣外輪廓保持清晰 -->
+                  <path d="M68 78 L124 78 L134 166 L62 166 Z" fill="none" stroke="#1E2421" stroke-width="3.6" stroke-linejoin="round" />
+
+                  <!-- 前擺右手臂 -->
+                  <path d="M122 86 L166 124 C172 130 164 140 156 134 L118 104" fill="#FFFFFF" stroke="#1E2421" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="168" cy="132" r="8" fill="#FFFFFF" stroke="#1E2421" stroke-width="3.4" />
+
+                  <!-- 大步跨開的白色長褲 -->
+                  <!-- 左腿向前邁出 -->
+                  <path d="M66 166 L24 274 L56 284 L96 206 L138 284 L168 272 L130 166 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="3.6" stroke-linejoin="round" />
+                  <!-- 褲袋線條 -->
+                  <path d="M74 176 Q84 186 76 196" stroke="#1E2421" stroke-width="2.4" stroke-linecap="round" />
+
+                  <!-- 墨黑休閒鞋 -->
+                  <path d="M22 274 L6 290 C2 296 10 304 20 300 L54 284 Z" fill="#1E2421" />
+                  <path d="M138 284 L154 300 C162 306 172 298 168 290 L166 272 Z" fill="#1E2421" />
+                </g>
+
+                <!-- ==================== 左下方：騎草綠菜籃腳踏車騎士、甜甜圈、小樹 ==================== -->
+                <!-- 騎草綠菜籃腳踏車騎士 -->
+                <g transform="translate(22, 434)">
+                  <!-- 騎士人物 -->
+                  <circle cx="96" cy="22" r="12" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" />
+                  <path d="M84 20 C84 10 108 10 108 20 C102 16 90 16 84 20 Z" fill="#82B64A" stroke="#1E2421" stroke-width="2.2" />
+                  <circle cx="91" cy="22" r="1.5" fill="#1E2421" />
+                  <path d="M86 36 L108 36 L112 76 L84 76 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" stroke-linejoin="round" />
+                  <!-- 手扶車把 -->
+                  <path d="M88 44 L56 58" stroke="#1E2421" stroke-width="2.6" stroke-linecap="round" />
+                  <!-- 踩踏板的腿 -->
+                  <path d="M90 76 L78 104 L92 114" fill="none" stroke="#1E2421" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M90 76 L78 104 L92 114" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- 菜籃 -->
+                  <path d="M22 46 H46 L42 68 H26 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M25 53 H44 M26 60 H43 M32 46 V68 M38 46 V68" stroke="#1E2421" stroke-width="1.4" />
+
+                  <!-- 腳踏車前後輪 -->
+                  <circle cx="34" cy="112" r="24" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.8" />
+                  <circle cx="34" cy="112" r="18" stroke="#1E2421" stroke-width="1.2" stroke-dasharray="3 4" />
+                  <circle cx="128" cy="112" r="24" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.8" />
+                  <circle cx="128" cy="112" r="18" stroke="#1E2421" stroke-width="1.2" stroke-dasharray="3 4" />
+
+                  <!-- 草綠色車架 -->
+                  <path d="M34 112 L54 66 L96 78 L128 112 H84 L54 66" fill="none" stroke="#82B64A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M34 112 L54 66 L96 78 L128 112 H84 L54 66" fill="none" stroke="#1E2421" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M48 56 H60" stroke="#1E2421" stroke-width="3" stroke-linecap="round" />
+                </g>
+
+                <!-- 咬了一口的甜甜圈插畫 -->
+                <g transform="translate(154, 622)">
+                  <path
+                    d="M36 6 C54 6 68 20 68 38 C68 56 54 70 36 70 C18 70 4 56 4 38 C4 24 12 12 24 8 C24 14 29 18 34 16 C33 11 35 8 36 6 Z"
+                    fill="#FFFFFF"
+                    stroke="#1E2421"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="36" cy="39" r="11" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.8" />
+                  <!-- 餅乾屑 -->
+                  <circle cx="24" cy="-2" r="2.2" fill="#1E2421" />
+                  <circle cx="32" cy="-7" r="1.8" fill="#1E2421" />
+                  <circle cx="16" cy="4" r="1.6" fill="#1E2421" />
+                </g>
+
+                <!-- 左下黃綠小樹與淺棕小樹 -->
+                <g transform="translate(46, 650)">
+                  <ellipse cx="0" cy="0" rx="28" ry="34" fill="#9BBF3B" />
+                  <path d="M0 32 V-14 M0 8 L-14 -4 M0 2 L14 -10" stroke="#5C3D24" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <g transform="translate(92, 764)">
+                  <ellipse cx="0" cy="0" rx="26" ry="32" fill="#C49A6C" />
+                  <path d="M-12 -14 L-6 -10 M10 -12 L15 -8 M-14 6 L-8 9 M12 8 L16 12" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M0 30 V-10 M0 6 L-12 -4 M0 2 L11 -7" stroke="#2D241E" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <!-- ==================== 中下方：95公分視角坐地小孩 + 張開手掌 + 街道醫學院標題 ==================== -->
+                <!-- 坐在地上好奇張望的小小孩 -->
+                <g transform="translate(216, 686)">
+                  <circle cx="32" cy="24" r="17" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.5" />
+                  <path d="M16 20 C20 6 44 6 48 20 C40 16 24 16 16 20 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.2" />
+                  <circle cx="26" cy="24" r="1.6" fill="#1E2421" />
+                  <circle cx="37" cy="24" r="1.6" fill="#1E2421" />
+                  <!-- 身體與坐姿雙腿 -->
+                  <path d="M18 42 C14 54 14 68 20 74 H44 C50 68 50 54 46 42 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.5" />
+                  <path d="M18 68 C6 72 8 86 24 84 L34 78" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M46 68 C58 72 56 86 40 84 L30 78" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+
+                <!-- 一雙張開的手掌插畫 -->
+                <g transform="translate(342, 682)">
+                  <!-- 左手掌 -->
+                  <path
+                    d="M12 68 C4 62 2 44 4 28 C4 22 10 22 10 28 V38 V16 C10 10 16 10 16 16 V36 V12 C16 6 22 6 22 12 V36 V16 C22 10 28 10 28 16 V42 C32 36 38 38 36 46 C34 56 28 66 22 68 Z"
+                    fill="#FFFFFF"
+                    stroke="#1E2421"
+                    stroke-width="2.8"
+                    stroke-linejoin="round"
+                  />
+                  <!-- 右手掌 -->
+                  <path
+                    d="M68 68 C76 62 78 44 76 28 C76 22 70 22 70 28 V38 V16 C70 10 64 10 64 16 V36 V12 C64 6 58 6 58 12 V36 V16 C58 10 52 10 52 16 V42 C48 36 42 38 44 46 C46 56 52 66 58 68 Z"
+                    fill="#FFFFFF"
+                    stroke="#1E2421"
+                    stroke-width="2.8"
+                    stroke-linejoin="round"
+                  />
+                </g>
+
+                <!-- 底部粗黑標題「街道醫學院」 -->
+                <text
+                  x="300"
+                  y="814"
+                  text-anchor="middle"
+                  fill="#1E2421"
+                  font-family="'Zen Maru Gothic', 'Noto Sans TC', sans-serif"
+                  font-weight="900"
+                  font-size="40"
+                  letter-spacing="4"
+                >
+                  街道醫學院
+                </text>
+
+                <!-- ==================== 右下方：牽綠點小狗行人、金黃大樹、轉角人行道與藍綠點點樹 ==================== -->
+                <!-- 牽著白底綠點小狗散步的行人 -->
+                <g transform="translate(382, 444)">
+                  <circle cx="30" cy="20" r="12" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" />
+                  <path d="M18 18 C18 8 42 8 42 18 C36 14 24 14 18 18 Z" fill="#82B64A" stroke="#1E2421" stroke-width="2.2" />
+                  <circle cx="26" cy="20" r="1.5" fill="#1E2421" />
+                  <circle cx="34" cy="20" r="1.5" fill="#1E2421" />
+                  <!-- 白衣白褲 -->
+                  <path d="M18 34 H42 L45 76 H15 Z" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" stroke-linejoin="round" />
+                  <path d="M18 76 V132 H28 L30 96 L32 132 H42 V76" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.4" stroke-linejoin="round" />
+                  <!-- 牽繩 -->
+                  <path d="M16 64 L-6 106" stroke="#1E2421" stroke-width="2" stroke-linecap="round" />
+                  <!-- 白底綠點小狗 -->
+                  <g transform="translate(-32, 98)">
+                    <ellipse cx="22" cy="22" rx="16" ry="11" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.2" />
+                    <circle cx="18" cy="20" r="4" fill="#82B64A" />
+                    <circle cx="28" cy="24" r="3" fill="#82B64A" />
+                    <circle cx="34" cy="14" r="9" fill="#FFFFFF" stroke="#1E2421" stroke-width="2.2" />
+                    <circle cx="37" cy="13" r="1.4" fill="#1E2421" />
+                    <path d="M12 31 V40 M18 32 V40 M28 32 V40 M34 31 V40" stroke="#1E2421" stroke-width="2.2" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- 高大的金黃色小樹 -->
+                <g transform="translate(524, 456)">
+                  <path d="M0 -62 C24 -62 34 -42 26 -24 C40 -14 38 14 22 22 C16 32 -16 32 -22 22 C-38 14 -40 -14 -26 -24 C-34 -42 -24 -62 0 -62 Z" fill="#F5C22B" />
+                  <path d="M0 78 V-12 M0 20 L-16 4 M0 12 L16 -4" stroke="#1E2421" stroke-width="3.6" stroke-linecap="round" />
+                </g>
+
+                <!-- 右下轉角人行道與虛線馬路 + 黃花 -->
+                <path d="M466 534 V616 Q466 638 442 638 H366" stroke="#1E2421" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M512 534 V616 Q512 638 536 638 H588" stroke="#1E2421" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M489 544 V564 M489 580 V600 M489 616 V632" stroke="#1E2421" stroke-width="2" stroke-linecap="round" />
+                <path d="M366 660 H402 M420 660 H456 M474 660 H510 M528 660 H564" stroke="#1E2421" stroke-width="2" stroke-linecap="round" />
+                <path d="M366 680 H588" stroke="#1E2421" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M366 692 H588" stroke="#1E2421" stroke-width="2" stroke-linecap="round" />
+
+                <!-- 右下黃色小花 -->
+                <g transform="translate(546, 616)">
+                  <path d="M0 0 V30 M0 18 L-10 12 M0 22 L10 16" stroke="#679E3B" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="0" cy="-12" r="8" fill="#F5C22B" stroke="#1E2421" stroke-width="1.8" />
+                  <circle cx="11" cy="-4" r="8" fill="#F5C22B" stroke="#1E2421" stroke-width="1.8" />
+                  <circle cx="7" cy="9" r="8" fill="#F5C22B" stroke="#1E2421" stroke-width="1.8" />
+                  <circle cx="-7" cy="9" r="8" fill="#F5C22B" stroke="#1E2421" stroke-width="1.8" />
+                  <circle cx="-11" cy="-4" r="8" fill="#F5C22B" stroke="#1E2421" stroke-width="1.8" />
+                  <circle cx="0" cy="-1" r="6" fill="#FFFDF9" stroke="#1E2421" stroke-width="1.8" />
+                </g>
+
+                <!-- 右下角藍綠色點點小樹 -->
+                <g transform="translate(534, 758)">
+                  <circle cx="0" cy="-26" r="24" fill="#1BB3B8" />
+                  <circle cx="-24" cy="-6" r="20" fill="#1BB3B8" />
+                  <circle cx="24" cy="-6" r="20" fill="#1BB3B8" />
+                  <!-- 白色小圓點裝飾 -->
+                  <circle cx="-6" cy="-32" r="2.2" fill="#FFFFFF" />
+                  <circle cx="8" cy="-24" r="2" fill="#FFFFFF" />
+                  <circle cx="-26" cy="-10" r="2" fill="#FFFFFF" />
+                  <circle cx="24" cy="-10" r="2.2" fill="#FFFFFF" />
+                  <path d="M0 68 V-18 M0 16 L-20 -4 M0 10 L20 -4" stroke="#1E2421" stroke-width="4.2" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- 使用者自訂圖片預覽容器（僅在貼上外部網址或上傳本機圖片時顯示） -->
+            <img
+              id="customKeyVisualImg"
+              src=""
+              alt="自訂街道醫學院主視覺"
+              class="hidden w-full max-h-[500px] object-contain mx-auto bg-white transition duration-300 group-hover:scale-[1.01]"
+            />
+
+            <div class="px-3 py-2 bg-meadowLight/85 border-t border-ink/15 flex flex-wrap items-center justify-between gap-1 text-[11px] sm:text-xs font-bold text-ink">
+              <span>🌿 步行、單車、推行李箱、遛狗、黃花與樹木——街角百態盡在其中</span>
+              <span class="text-meadow font-black">點圖放大 ↗</span>
+            </div>
+          </div>
+
+          <!-- 可選替換主視覺工具列（網址輸入／本機檔案上傳／還原預設） -->
+          <div id="visualEditorPanel" class="hidden mt-3 pt-3 border-t border-dashed border-ink/25 space-y-2.5 text-xs">
+            <div class="font-black text-ink">自訂主視覺圖片（貼上圖片網址或選擇本機檔案，僅本機瀏覽器生效）：</div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="url"
+                id="visualUrlInput"
+                placeholder="貼上主視覺圖片網址（https://...）"
+                class="flex-1 px-3 py-2 rounded-xl border border-ink/30 bg-paper/60 focus:bg-white font-medium"
+              />
+              <button
+                type="button"
+                id="applyVisualUrlBtn"
+                class="px-3.5 py-2 rounded-xl bg-meadow text-white font-black border border-ink cursor-pointer shrink-0"
+              >
+                套用網址
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-paper hover:bg-paperDark border border-ink/30 font-bold text-ink cursor-pointer">
+                <span>📁 選擇本機圖片</span>
+                <input type="file" id="visualFileInput" accept="image/*" class="hidden" />
+              </label>
+              <button
+                type="button"
+                id="resetVisualBtn"
+                class="text-xs font-bold text-terracotta hover:underline cursor-pointer"
+              >
+                還原預設主視覺
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 精緻門診資訊卡 -->
+      <div class="p-5 sm:p-7 bg-white space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="medical-subcard p-3.5 flex items-start gap-3">
+            <span class="text-xl shrink-0">📅</span>
+            <div>
+              <div class="text-xs font-black text-meadow">門診日期</div>
+              <div class="font-bold text-ink mt-0.5">2027/2/20（六）～2/21（日）</div>
+              <div class="text-xs text-terracotta font-bold mt-0.5">※ 需兩日全程參與</div>
+            </div>
+          </div>
+
+          <div class="medical-subcard p-3.5 flex items-start gap-3">
+            <span class="text-xl shrink-0">🕙</span>
+            <div>
+              <div class="text-xs font-black text-meadow">門診時間</div>
+              <div class="font-bold text-ink mt-0.5">每日 10:00–16:00</div>
+              <div class="text-xs text-inkMuted mt-0.5">共計 12 小時實習診次</div>
+            </div>
+          </div>
+
+          <div class="medical-subcard p-3.5 flex items-start gap-3 sm:col-span-2">
+            <span class="text-xl shrink-0">📍</span>
+            <div>
+              <div class="text-xs font-black text-meadow">集合地點</div>
+              <div class="font-bold text-ink mt-0.5">大新光明市民活動中心</div>
+              <div class="text-xs text-inkMuted mt-0.5">新北市永和區大新街 45 巷 1 之 1 號</div>
+            </div>
+          </div>
+
+          <div class="medical-subcard p-3.5 flex items-start gap-3">
+            <span class="text-xl shrink-0">👥</span>
+            <div>
+              <div class="text-xs font-black text-meadow">招募對象 ＆ 名額</div>
+              <div class="font-bold text-ink mt-0.5">鄰近居民優先錄取</div>
+              <div class="text-xs text-inkMuted mt-0.5">限額 40 位，額滿關診</div>
+            </div>
+          </div>
+
+          <div class="medical-subcard p-3.5 flex items-start gap-3">
+            <span class="text-xl shrink-0">💰</span>
+            <div>
+              <div class="text-xs font-black text-meadow">費用 ＆ 保證金</div>
+              <div class="font-bold text-ink mt-0.5">免費參加</div>
+              <div class="text-xs text-inkMuted mt-0.5">🧾 保證金新台幣 100 元（兩日全程參與後，於 2/21 活動結束現場退還）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 可折疊兩日門診流程預覽卡 -->
+        <div class="border-2 border-ink/20 rounded-2xl overflow-hidden bg-paper/70">
+          <button
+            type="button"
+            id="toggleScheduleBtn"
+            aria-expanded="false"
+            class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-meadowLight/40 transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2">
+              <span class="text-base">🗓️</span>
+              <span class="text-xs sm:text-sm font-black text-ink">想先看看兩天要幫街道做哪些診治嗎？（點此展開流程）</span>
+            </div>
+            <span id="scheduleChevron" class="text-xs font-black text-meadow shrink-0">展開 ▼</span>
+          </button>
+
+          <div id="scheduleBody" class="hidden px-4 pb-4 pt-1 border-t border-dashed border-ink/15 space-y-2.5 text-xs sm:text-sm">
+            <div class="bg-white p-3 rounded-xl border border-ink/10">
+              <div class="font-black text-meadow">Day 1｜2/20（六）10:00–16:00：街道體檢與看診</div>
+              <p class="text-inkMuted mt-1 leading-relaxed">認識街道診斷工具、實地走讀大新街周邊巷弄，體驗「翻轉駕照」與不同用路人的步行痛點。</p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-ink/10">
+              <div class="font-black text-terracotta">Day 2｜2/21（日）10:00–16:00：95 公分視角與微整形實作</div>
+              <p class="text-inkMuted mt-1 leading-relaxed">蹲低用 95 公分孩童視角看街區，分組動手用三角錐與標線道具進行道路瘦身模擬，並於活動結束現場退還保證金！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 填寫進度與四步驟問診表單 ==================== -->
+    <div id="formFlowWrapper">
+      <div class="mb-5 bg-white/95 border-2 border-ink rounded-2xl p-3.5 sm:p-4 shadow-[4px_4px_0px_#1F3A2E]">
+        <div class="flex items-center justify-between text-xs font-black mb-2">
+          <span id="stepIndicatorTitle" class="text-meadow">STEP 1 / 4｜初診主訴</span>
+          <span id="stepPercentText" class="text-inkMuted">已完成 25%</span>
+        </div>
+
+        <!-- 4 格分段進度條 -->
+        <div class="grid grid-cols-4 gap-2 mb-2.5">
+          <div id="seg1" class="h-2.5 rounded-full bg-meadow border border-ink transition-all"></div>
+          <div id="seg2" class="h-2.5 rounded-full bg-paperDark border border-ink/20 transition-all"></div>
+          <div id="seg3" class="h-2.5 rounded-full bg-paperDark border border-ink/20 transition-all"></div>
+          <div id="seg4" class="h-2.5 rounded-full bg-paperDark border border-ink/20 transition-all"></div>
+        </div>
+
+        <!-- 快速步驟標籤（已完成的步驟可點擊切換檢視） -->
+        <div class="grid grid-cols-4 gap-1 text-[11px] sm:text-xs text-center font-bold">
+          <button type="button" data-step-tab="1" class="step-tab py-1 rounded-lg text-meadow font-black cursor-pointer">1. 初診動機</button>
+          <button type="button" data-step-tab="2" class="step-tab py-1 rounded-lg text-inkMuted cursor-pointer">2. 掛號資料</button>
+          <button type="button" data-step-tab="3" class="step-tab py-1 rounded-lg text-inkMuted cursor-pointer">3. 移動體檢</button>
+          <button type="button" data-step-tab="4" class="step-tab py-1 rounded-lg text-inkMuted cursor-pointer">4. 報到約定</button>
+        </div>
+      </div>
+
+      <!-- 提示訊息框（完全取代原生 alert()） -->
+      <div id="toastBox" class="hidden mb-4 p-3.5 rounded-2xl border-2 border-ink bg-terracottaLight text-ink text-sm font-bold flex items-center justify-between gap-2 shadow-[3px_3px_0px_#D96B43]">
+        <div class="flex items-center gap-2">
+          <span class="text-base">⚠️</span>
+          <span id="toastMessage">請完成必填欄位</span>
+        </div>
+        <button type="button" onclick="hideToast()" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-ink/30 cursor-pointer shrink-0">知道了</button>
+      </div>
+
+      <!-- 掛號單表單本體 -->
+      <form id="clinicForm" novalidate class="medical-card p-5 sm:p-7">
+
+        <!-- ==================== 第 2 區段（Step 1）：初診主訴（先寫動機） ==================== -->
+        <div id="stepPanel1" class="space-y-6">
+          <div class="border-b-2 border-dashed border-ink/20 pb-3.5 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-black text-terracotta uppercase tracking-wider">SECTION 01 / FIRST IMPRESSION</span>
+              <h2 class="text-xl sm:text-2xl font-black text-ink mt-0.5">💬 第一步：先聊聊，你為什麼想來？</h2>
+            </div>
+            <span class="text-3xl shrink-0">🩺</span>
+          </div>
+
+          <!-- 題目 1（必填，詳答）：初診主訴 -->
+          <div>
+            <label for="q1Reason" class="block font-black text-ink text-base sm:text-lg mb-1">
+              1. 【初診主訴】是什麼原因讓你想參加「街道醫學院」？ <span class="text-terracotta">*</span>
+            </label>
+            <p class="text-xs sm:text-sm text-inkMuted mb-3 leading-relaxed">
+              不用寫很多，幾句話就好。例如：某條巷子總要閃車、推嬰兒車很辛苦、想為社區做點事，或單純好奇街道怎麼改造。
+            </p>
+
+            <!-- 靈感小標籤 -->
+            <div class="mb-3">
+              <div class="text-[11px] font-bold text-meadow mb-1.5">💡 不知道怎麼開頭？點選靈感標籤快速帶入：</div>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class="inspiration-chip text-xs font-bold bg-paper hover:bg-mustard/40 text-ink border border-ink/25 px-3 py-1.5 rounded-full transition cursor-pointer"
+                  data-text="巷弄人車爭道，每天走路總要閃車，希望行人空間能更安全！"
+                >
+                  ＋ 巷弄人車爭道
+                </button>
+                <button
+                  type="button"
+                  class="inspiration-chip text-xs font-bold bg-paper hover:bg-mustard/40 text-ink border border-ink/25 px-3 py-1.5 rounded-full transition cursor-pointer"
+                  data-text="推嬰兒車或陪長輩散步時常覺得路邊卡卡的，想一起尋找改善方法。"
+                >
+                  ＋ 推車／長輩不好走
+                </button>
+                <button
+                  type="button"
+                  class="inspiration-chip text-xs font-bold bg-paper hover:bg-mustard/40 text-ink border border-ink/25 px-3 py-1.5 rounded-full transition cursor-pointer"
+                  data-text="單純好奇街道怎麼改造，想為自己住的社區出點力！"
+                >
+                  ＋ 好奇街道改造
+                </button>
+              </div>
+            </div>
+
+            <textarea
+              id="q1Reason"
+              rows="4"
+              required
+              placeholder="寫下你的觀察或想參加的原因..."
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-ink/25 bg-paper/50 focus:bg-white focus:border-meadow text-ink text-sm sm:text-base leading-relaxed transition"
+            ></textarea>
+          </div>
+
+          <!-- 題目 2（選填，簡答）：最想診治的一條街或地點 -->
+          <div>
+            <label for="q2Spot" class="block font-black text-ink text-base sm:text-lg mb-1">
+              2. 你最想「診治」的一條街或一個地點是哪裡？ <span class="text-xs font-bold text-inkMuted bg-paperDark px-2 py-0.5 rounded-full ml-1">選填</span>
+            </label>
+            <input
+              type="text"
+              id="q2Spot"
+              placeholder="例如：大新街巷口、樂華夜市周邊、每天接送小孩必經的轉角..."
+              class="w-full px-4 py-3.5 rounded-xl border-2 border-ink/25 bg-paper/50 focus:bg-white focus:border-meadow text-ink text-sm sm:text-base font-medium transition"
+            />
+          </div>
+
+          <div class="pt-3 flex justify-end">
+            <button
+              type="button"
+              id="nextToStep2Btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-meadow hover:bg-meadow/90 text-white font-black px-7 py-4 rounded-2xl border-2 border-ink shadow-[4px_4px_0px_#1F3A2E] active:translate-y-0.5 transition cursor-pointer text-base"
+            >
+              <span>下一步：填寫你的掛號資料</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== 第 3 區段（Step 2）：實習醫生掛號單 ==================== -->
+        <div id="stepPanel2" class="hidden space-y-6">
+          <div class="border-b-2 border-dashed border-ink/20 pb-3.5 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-black text-meadow uppercase tracking-wider">SECTION 02 / REGISTRATION</span>
+              <h2 class="text-xl sm:text-2xl font-black text-ink mt-0.5">📋 第二步：填寫你的掛號資料</h2>
+            </div>
+            <span class="text-3xl shrink-0">🪪</span>
+          </div>
+
+          <!-- 題目 3（必填，簡答）：姓名 -->
+          <div>
+            <label for="q3Name" class="block font-black text-ink text-base mb-1.5">
+              3. 你的名字（或大家平常怎麼稱呼你） <span class="text-terracotta">*</span>
+            </label>
+            <input
+              type="text"
+              id="q3Name"
+              required
+              placeholder="例如：王小明 / 小美"
+              class="w-full px-4 py-3.5 rounded-xl border-2 border-ink/25 bg-paper/50 focus:bg-white focus:border-meadow text-ink font-medium transition"
+            />
+          </div>
+
+          <!-- 題目 4 & 5（必填，tel & email） -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="q4Phone" class="block font-black text-ink text-base mb-1.5">
+                4. 聯絡手機（行前提醒簡訊用） <span class="text-terracotta">*</span>
+              </label>
+              <input
+                type="tel"
+                id="q4Phone"
+                required
+                placeholder="0912-345-678"
+                class="w-full px-4 py-3.5 rounded-xl border-2 border-ink/25 bg-paper/50 focus:bg-white focus:border-meadow text-ink font-medium transition"
+              />
+            </div>
+
+            <div>
+              <label for="q5Email" class="block font-black text-ink text-base mb-1.5">
+                5. Email（寄送錄取通知與行前資訊） <span class="text-terracotta">*</span>
+              </label>
+              <input
+                type="email"
+                id="q5Email"
+                required
+                placeholder="name@example.com"
+                class="w-full px-4 py-3.5 rounded-xl border-2 border-ink/25 bg-paper/50 focus:bg-white focus:border-meadow text-ink font-medium transition"
+              />
+            </div>
+          </div>
+
+          <!-- 題目 6（必填，單選卡片）：你與永和的關係是？ -->
+          <div>
+            <label class="block font-black text-ink text-base mb-1">
+              6. 你與永和的關係是？（用來判斷優先錄取） <span class="text-terracotta">*</span>
+            </label>
+            <p class="text-xs text-inkMuted mb-2.5">請選擇最符合你目前生活狀態的一項</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="q6RelationGroup">
+              <button type="button" data-value="住在大新街附近（步行可達）" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-xl shrink-0">🏠</span>
+                <span class="font-bold text-ink text-sm">住在大新街附近（步行可達）</span>
+              </button>
+
+              <button type="button" data-value="住在永和其他地區" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-xl shrink-0">🏘️</span>
+                <span class="font-bold text-ink text-sm">住在永和其他地區</span>
+              </button>
+
+              <button type="button" data-value="住在中和或其他鄰近區域" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-xl shrink-0">🌉</span>
+                <span class="font-bold text-ink text-sm">住在中和或其他鄰近區域</span>
+              </button>
+
+              <button type="button" data-value="在附近工作或上學" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-xl shrink-0">💼</span>
+                <span class="font-bold text-ink text-sm">在附近工作或上學</span>
+              </button>
+
+              <button type="button" data-value="__other_option__" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer sm:col-span-2">
+                <span class="text-xl shrink-0">✏️</span>
+                <span class="font-bold text-ink text-sm">其他（請填寫）</span>
+              </button>
+            </div>
+
+            <div id="q6OtherWrap" class="hidden mt-2.5">
+              <input
+                type="text"
+                id="q6OtherInput"
+                placeholder="請填寫你與永和的關係（例如：常來永和照顧孫子、以前住永和...）"
+                class="w-full px-4 py-3 rounded-xl border-2 border-meadow bg-meadowLight/40 focus:bg-white text-sm text-ink font-medium"
+              />
+            </div>
+          </div>
+
+          <!-- 題目 7（必填，單選卡片）：你是否為里長？ -->
+          <div>
+            <label class="block font-black text-ink text-base mb-2">
+              7. 你是否為里長？ <span class="text-terracotta">*</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="q7ChiefGroup">
+              <button type="button" data-value="yes" class="choice-card q7-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-xl shrink-0">🎖️</span>
+                <span class="font-bold text-ink text-sm">是，我是＿＿里里長</span>
+              </button>
+
+              <button type="button" data-value="否" class="choice-card q7-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-xl shrink-0">🙂</span>
+                <span class="font-bold text-ink text-sm">否</span>
+              </button>
+            </div>
+
+            <!-- 勾選「是」時展開里名輸入框 -->
+            <div id="q7ChiefNameWrap" class="hidden mt-2.5 p-3.5 rounded-2xl bg-meadowLight/60 border-2 border-meadow">
+              <label for="q7ChiefVillageInput" class="block text-xs font-black text-meadow mb-1.5">
+                請輸入里名（將自動組合為「是，我是＿＿里里長」）：
+              </label>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-ink shrink-0">是，我是</span>
+                <input
+                  type="text"
+                  id="q7ChiefVillageInput"
+                  placeholder="例如：光明"
+                  class="w-32 sm:w-40 px-3 py-2 rounded-xl border-2 border-ink bg-white text-center font-black text-ink text-sm"
+                />
+                <span class="font-bold text-sm text-ink shrink-0">里里長</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 題目 8（必填，單選卡片）：你的世代區間 -->
+          <div>
+            <label class="block font-black text-ink text-base mb-2">
+              8. 你的世代區間 <span class="text-terracotta">*</span>
+            </label>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="q8AgeGroup">
+              <button type="button" data-value="20 歲以下（青春觀察家）" class="choice-card q8-btn rounded-2xl p-3 text-center cursor-pointer">
+                <div class="font-black text-ink text-sm">20 歲以下</div>
+                <div class="text-[11px] text-meadow font-bold mt-0.5">青春觀察家</div>
+              </button>
+
+              <button type="button" data-value="20～40 歲（青壯通勤族）" class="choice-card q8-btn rounded-2xl p-3 text-center cursor-pointer">
+                <div class="font-black text-ink text-sm">20～40 歲</div>
+                <div class="text-[11px] text-meadow font-bold mt-0.5">青壯通勤族</div>
+              </button>
+
+              <button type="button" data-value="40～65 歲（資深生活家）" class="choice-card q8-btn rounded-2xl p-3 text-center cursor-pointer">
+                <div class="font-black text-ink text-sm">40～65 歲</div>
+                <div class="text-[11px] text-meadow font-bold mt-0.5">資深生活家</div>
+              </button>
+
+              <button type="button" data-value="65 歲以上（樂齡散步達人）" class="choice-card q8-btn rounded-2xl p-3 text-center cursor-pointer">
+                <div class="font-black text-ink text-sm">65 歲以上</div>
+                <div class="text-[11px] text-meadow font-bold mt-0.5">樂齡散步達人</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+            <button
+              type="button"
+              id="backToStep1Btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-white hover:bg-paperDark text-ink font-bold px-5 py-3.5 rounded-2xl border-2 border-ink/30 transition cursor-pointer text-sm sm:text-base"
+            >
+              <span>←</span>
+              <span>上一步</span>
+            </button>
+
+            <button
+              type="button"
+              id="nextToStep3Btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-meadow hover:bg-meadow/90 text-white font-black px-7 py-4 rounded-2xl border-2 border-ink shadow-[4px_4px_0px_#1F3A2E] active:translate-y-0.5 transition cursor-pointer text-base"
+            >
+              <span>下一步：日常移動體檢</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== 第 4 區段（Step 3）：日常移動體檢 ==================== -->
+        <div id="stepPanel3" class="hidden space-y-6">
+          <div class="border-b-2 border-dashed border-ink/20 pb-3.5 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-black text-terracotta uppercase tracking-wider">SECTION 03 / MOBILITY CHECK</span>
+              <h2 class="text-xl sm:text-2xl font-black text-ink mt-0.5">🔍 第三步：你的日常移動方式</h2>
+            </div>
+            <span class="text-3xl shrink-0">🚲</span>
+          </div>
+
+          <!-- 題目 9（必填，複選卡片）：日常移動方式 -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="font-black text-ink text-base">
+                9. 你平常怎麼在城市裡移動？ <span class="text-terracotta">*</span>
+              </label>
+              <span class="text-xs bg-meadowLight text-meadow border border-meadow/30 font-black px-2.5 py-0.5 rounded-full">可複選</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="q9CommuteGroup">
+              <button type="button" data-value="🚶 雙腳萬能（步行、推嬰兒車、拖菜籃）" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-2xl shrink-0">🚶</span>
+                <div>
+                  <div class="font-black text-ink text-sm">雙腳萬能</div>
+                  <div class="text-xs text-inkMuted">步行、推嬰兒車、拖菜籃</div>
+                </div>
+              </button>
+
+              <button type="button" data-value="🛵 機車穿梭族" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-2xl shrink-0">🛵</span>
+                <div>
+                  <div class="font-black text-ink text-sm">機車穿梭族</div>
+                  <div class="text-xs text-inkMuted">巷弄日常騎乘</div>
+                </div>
+              </button>
+
+              <button type="button" data-value="🚗 汽車駕駛人" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-2xl shrink-0">🚗</span>
+                <div>
+                  <div class="font-black text-ink text-sm">汽車駕駛人</div>
+                  <div class="text-xs text-inkMuted">開車通勤與接送</div>
+                </div>
+              </button>
+
+              <button type="button" data-value="🚌 捷運／公車轉乘族" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-2xl shrink-0">🚌</span>
+                <div>
+                  <div class="font-black text-ink text-sm">捷運／公車轉乘族</div>
+                  <div class="text-xs text-inkMuted">大眾運輸接駁</div>
+                </div>
+              </button>
+
+              <button type="button" data-value="🚲 自行車／YouBike 騎士" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-2xl shrink-0">🚲</span>
+                <div>
+                  <div class="font-black text-ink text-sm">自行車／YouBike 騎士</div>
+                  <div class="text-xs text-inkMuted">單車慢行移動</div>
+                </div>
+              </button>
+
+              <button type="button" data-value="__other_option__" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                <span class="text-2xl shrink-0">✨</span>
+                <div>
+                  <div class="font-black text-ink text-sm">其他</div>
+                  <div class="text-xs text-inkMuted">點選填寫其他方式</div>
+                </div>
+              </button>
+            </div>
+
+            <div id="q9OtherWrap" class="hidden mt-2.5">
+              <input
+                type="text"
+                id="q9OtherInput"
+                placeholder="請填寫你的移動方式（例如：輪椅、電動輔具、滑板車...）"
+                class="w-full px-4 py-3 rounded-xl border-2 border-meadow bg-meadowLight/40 focus:bg-white text-sm text-ink font-medium"
+              />
+            </div>
+          </div>
+
+          <!-- 題目 10（選填，詳答）：需要事先準備的協助 -->
+          <div>
+            <label for="q10Assist" class="block font-black text-ink text-base mb-1">
+              10. 有沒有需要我們事先準備的協助？ <span class="text-xs font-bold text-inkMuted bg-paperDark px-2 py-0.5 rounded-full ml-1">選填</span>
+            </label>
+            <p class="text-xs text-inkMuted mb-2.5">
+              例如：行動輔具、飲食禁忌、需攜伴同行的孩童等。
+            </p>
+            <textarea
+              id="q10Assist"
+              rows="3"
+              placeholder="若無特別需求可留白，有需要隨時告訴我們！"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-ink/25 bg-paper/50 focus:bg-white focus:border-meadow text-ink text-sm sm:text-base leading-relaxed transition"
+            ></textarea>
+          </div>
+
+          <div class="pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+            <button
+              type="button"
+              id="backToStep2Btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-white hover:bg-paperDark text-ink font-bold px-5 py-3.5 rounded-2xl border-2 border-ink/30 transition cursor-pointer text-sm sm:text-base"
+            >
+              <span>←</span>
+              <span>上一步</span>
+            </button>
+
+            <button
+              type="button"
+              id="nextToStep4Btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-meadow hover:bg-meadow/90 text-white font-black px-7 py-4 rounded-2xl border-2 border-ink shadow-[4px_4px_0px_#1F3A2E] active:translate-y-0.5 transition cursor-pointer text-base"
+            >
+              <span>下一步：報到前的小約定</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== 第 5 區段（Step 4）：報到確認 ==================== -->
+        <div id="stepPanel4" class="hidden space-y-6">
+          <div class="border-b-2 border-dashed border-ink/20 pb-3.5 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-black text-meadow uppercase tracking-wider">SECTION 04 / CONFIRMATION</span>
+              <h2 class="text-xl sm:text-2xl font-black text-ink mt-0.5">✅ 第四步：報到前的小約定</h2>
+            </div>
+            <span class="text-3xl shrink-0">🤝</span>
+          </div>
+
+          <!-- 題目 11（必填，單選確認卡）：兩日全程參與 -->
+          <div class="p-4 rounded-2xl bg-paper/70 border border-ink/15 space-y-2.5">
+            <div class="font-black text-ink text-sm sm:text-base">
+              11. 我了解活動需兩日全程參與（2/20、2/21 各 10:00–16:00）。 <span class="text-terracotta">*</span>
+            </div>
+            <button
+              type="button"
+              id="q11ConfirmBtn"
+              data-value="我了解並確認可以"
+              class="confirm-card w-full rounded-xl p-3.5 text-left flex items-center gap-3 cursor-pointer"
+            >
+              <span id="q11CheckIcon" class="w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition">✓</span>
+              <span class="font-black text-ink text-sm sm:text-base">我了解並確認可以</span>
+            </button>
+          </div>
+
+          <!-- 題目 12（必填，單選確認卡）：保證金 100 元 -->
+          <div class="p-4 rounded-2xl bg-paper/70 border border-ink/15 space-y-2.5">
+            <div class="font-black text-ink text-sm sm:text-base">
+              12. 我了解需繳交保證金 100 元，兩日全程參與後於活動結束現場退還。 <span class="text-terracotta">*</span>
+            </div>
+            <button
+              type="button"
+              id="q12ConfirmBtn"
+              data-value="我了解並同意"
+              class="confirm-card w-full rounded-xl p-3.5 text-left flex items-center gap-3 cursor-pointer"
+            >
+              <span id="q12CheckIcon" class="w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition">✓</span>
+              <span class="font-black text-ink text-sm sm:text-base">我了解並同意</span>
+            </button>
+          </div>
+
+          <!-- 題目 13（必填，單選確認卡）：同意／不同意拍攝 -->
+          <div class="p-4 rounded-2xl bg-paper/70 border border-ink/15 space-y-2.5">
+            <div class="font-black text-ink text-sm sm:text-base">
+              13. 我同意主辦單位於活動中拍攝照片與影像，用於成果紀錄與宣傳。 <span class="text-terracotta">*</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5" id="q13PhotoGroup">
+              <button
+                type="button"
+                data-value="同意"
+                class="confirm-card q13-btn rounded-xl p-3.5 text-center font-black text-ink text-sm sm:text-base cursor-pointer"
+              >
+                👍 同意
+              </button>
+              <button
+                type="button"
+                data-value="不同意"
+                class="confirm-card q13-btn rounded-xl p-3.5 text-center font-black text-ink text-sm sm:text-base cursor-pointer"
+              >
+                🙅 不同意
+              </button>
+            </div>
+          </div>
+
+          <!-- 上一步 & 最後送出大按鈕 -->
+          <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+            <button
+              type="button"
+              id="backToStep3Btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-white hover:bg-paperDark text-ink font-bold px-5 py-4 rounded-2xl border-2 border-ink/30 transition cursor-pointer text-sm sm:text-base"
+            >
+              <span>←</span>
+              <span>上一步</span>
+            </button>
+
+            <button
+              type="submit"
+              id="submitBtn"
+              class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta/90 text-white font-black px-8 py-4 rounded-2xl border-2 border-ink shadow-[5px_5px_0px_#1F3A2E] active:translate-y-0.5 transition cursor-pointer text-base sm:text-lg"
+            >
+              <span>🩺 完成掛號，送出報名單</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ==================== 送出後的專屬掛號回條頁面 ==================== -->
+    <section id="receiptSection" class="hidden">
+      <div class="medical-card overflow-hidden relative">
+        <!-- 回條頂部深墨綠看板 -->
+        <div class="bg-ink text-paper px-6 py-5 border-b-2 border-ink relative">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-black tracking-widest uppercase bg-meadow text-white px-2.5 py-0.5 rounded-full">
+                CLINIC REGISTRATION RECEIPT
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black mt-1.5">🩺 掛號成功！歡迎加入「街道醫學院」！</h2>
+            </div>
+            <div class="text-3xl sm:text-4xl shrink-0">🏥</div>
+          </div>
+        </div>
+
+        <!-- 回條本體 -->
+        <div class="p-6 sm:p-8 bg-[#FFFDF9] relative">
+          <!-- 動態蓋章效果：「掛號完成・准予實習」紅色診所圓章 -->
+          <div class="stamp-badge absolute top-5 right-4 sm:top-6 sm:right-7 w-24 h-24 sm:w-28 sm:h-28 flex flex-col items-center justify-center text-center pointer-events-none select-none bg-[#FFFDF9]/85 z-10">
+            <span class="text-[10px] font-black tracking-widest">永和社大</span>
+            <span class="text-sm sm:text-base font-black leading-tight my-0.5">掛號完成<br />准予實習</span>
+            <span class="text-[9px] font-bold">2027.02.20</span>
+          </div>
+
+          <!-- 指定成功提示文案 -->
+          <div class="pr-24 sm:pr-32 space-y-2.5 text-sm sm:text-base text-ink leading-relaxed">
+            <p class="font-bold">
+              我們已收到你的報名資料。優先錄取名單與「報到處方箋（行前提醒與保證金繳交方式）」將於活動前 3 週，透過 Email 通知；保證金將於 2/21 兩日全程參與結束後現場退還。
+            </p>
+            <p class="font-black text-terracotta text-base sm:text-lg">
+              2/20 大新光明市民活動中心見！
+            </p>
+          </div>
+
+          <div class="my-5 border-t-2 border-dashed border-ink/20"></div>
+
+          <!-- 自動帶入填寫者的姓名、身份關係與想診治的街道 -->
+          <div class="space-y-3 text-sm">
+            <div class="text-xs font-black text-meadow uppercase tracking-wider">實習醫生報到存根聯（建議截圖保存）</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-paper p-3.5 rounded-xl border border-ink/15">
+                <div class="text-xs font-bold text-inkMuted">實習醫生姓名</div>
+                <div id="receiptName" class="text-base sm:text-lg font-black text-ink mt-0.5">—</div>
+              </div>
+
+              <div class="bg-paper p-3.5 rounded-xl border border-ink/15">
+                <div class="text-xs font-bold text-inkMuted">與永和的關係</div>
+                <div id="receiptRelation" class="text-sm sm:text-base font-black text-meadow mt-0.5">—</div>
+              </div>
+            </div>
+
+            <div class="bg-paper p-3.5 rounded-xl border border-ink/15">
+              <div class="text-xs font-bold text-inkMuted">最想「診治」的街道或地點</div>
+              <div id="receiptSpot" class="text-sm sm:text-base font-bold text-ink mt-0.5">—</div>
+            </div>
+
+            <div class="bg-meadowLight/60 p-3.5 rounded-xl border border-meadow/30 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="font-black text-meadow text-xs sm:text-sm">📍 集合地點與時間</span>
+              <span class="font-bold text-ink text-xs sm:text-sm">2027/2/20（六）10:00｜大新光明市民活動中心</span>
+            </div>
+          </div>
+
+          <!-- 背景同步狀態回饋 -->
+          <div id="syncStatusBox" class="mt-5 p-3.5 rounded-xl text-xs leading-relaxed"></div>
+
+          <!-- 底部操作按鈕 -->
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-ink/15">
+            <button
+              type="button"
+              id="resetFormBtn"
+              class="text-xs sm:text-sm font-bold text-inkMuted hover:text-ink underline cursor-pointer"
+            >
+              ← 幫親友或鄰居再填一張掛號單
+            </button>
+
+            <a
+              id="openOriginalFormLink"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdqFEZgsI6PSFHaqGO6JeJ0UPhBhNHlTJ57idcvTS4sJ99trA/viewform?usp=header"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-bold bg-white hover:bg-paperDark text-ink border border-ink/30 px-3.5 py-2 rounded-xl transition"
+            >
+              <span>開啟原 Google 表單檢視</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- 撕紙鋸齒邊緣 -->
+      <div class="receipt-edge mx-4 opacity-95"></div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="max-w-2xl mx-auto px-4 mt-8 text-center text-xs text-inkMuted space-y-1">
+    <p class="font-bold text-ink">永和社區大學 × 街道醫學院｜一條街，可以有多少種生活？</p>
+    <p>新北市永和區大新街 45 巷 1 之 1 號（大新光明市民活動中心）</p>
+  </footer>
+
+  <!-- 隱藏的 iframe 與背景 POST 表單（支援 __other_option__ 與多個複選值） -->
+  <iframe name="hidden_gform_iframe" id="hidden_gform_iframe" class="hidden" title="Google Form Background Submit"></iframe>
+  <form
+    id="hiddenGoogleForm"
+    action="https://docs.google.com/forms/d/e/1FAIpQLSdqFEZgsI6PSFHaqGO6JeJ0UPhBhNHlTJ57idcvTS4sJ99trA/formResponse"
+    method="POST"
+    target="hidden_gform_iframe"
+    class="hidden"
+  ></form>
+
+  <!-- ==================== 🔍 主視覺放大檢視燈箱 ==================== -->
+  <div id="visualLightbox" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="medical-card w-full max-w-2xl max-h-[92vh] overflow-y-auto p-4 sm:p-5 bg-white">
+      <div class="flex items-center justify-between border-b-2 border-dashed border-ink/20 pb-2.5 mb-3">
+        <div class="font-black text-ink text-sm sm:text-base">
+          🎨 一條街，可以有多少種生活？｜街道醫學院主視覺
+        </div>
+        <button
+          type="button"
+          id="closeLightboxBtn"
+          class="w-8 h-8 rounded-full bg-paper hover:bg-paperDark font-bold text-ink cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <!-- 燈箱內預設複製顯示內嵌 SVG，若使用者有自訂圖片則顯示自訂圖片 -->
+      <div id="lightboxSvgContainer" class="w-full max-h-[75vh] overflow-y-auto rounded-xl border border-ink/15 bg-white flex justify-center"></div>
+      <img
+        id="lightboxCustomImg"
+        src=""
+        alt="放大檢視自訂主視覺"
+        class="hidden w-full max-h-[75vh] object-contain rounded-xl border border-ink/15 bg-paper"
+      />
+    </div>
+  </div>
+
+  <!-- ==================== ⚙️ 串接設定視窗（11 個主要欄位 + formResponse URL + 測試模式 + 匯出複製） ==================== -->
+  <div id="configModal" class="hidden fixed inset-0 z-50 bg-ink/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="medical-card w-full max-w-2xl max-h-[92vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b-2 border-dashed border-ink/20 pb-3 mb-4">
+        <div>
+          <span class="text-xs font-black text-meadow">GOOGLE FORMS INTEGRATION</span>
+          <h3 class="text-lg sm:text-xl font-black text-ink">⚙️ Google 表單背景串接設定</h3>
+        </div>
+        <button type="button" id="closeConfigBtn" class="w-8 h-8 rounded-full bg-paper hover:bg-paperDark font-bold text-ink cursor-pointer">✕</button>
+      </div>
+
+      <!-- 測試模式開關 -->
+      <div class="mb-4 p-3.5 rounded-2xl bg-mustard/25 border-2 border-ink/25 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-black text-ink text-sm">🧪 體驗測試模式（無 entry 代碼也能完整體驗）</div>
+          <div class="text-xs text-inkMuted mt-0.5">開啟時，即使尚未填入 entry 代碼也會模擬成功送出並展示掛號回條動畫。</div>
+        </div>
+        <label class="inline-flex items-center cursor-pointer shrink-0">
+          <input type="checkbox" id="testModeToggle" class="sr-only peer" />
+          <div class="w-11 h-6 bg-ink/25 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-meadow relative"></div>
+        </label>
+      </div>
+
+      <!-- formResponse 提交網址 -->
+      <div class="mb-4">
+        <label for="formActionUrlInput" class="block font-black text-ink text-xs sm:text-sm mb-1">
+          Google 表單 <code class="bg-paperDark px-1 rounded">formResponse</code> 提交網址
+        </label>
+        <input
+          type="url"
+          id="formActionUrlInput"
+          class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink/25 font-mono text-xs bg-paper/40 focus:bg-white focus:border-meadow"
+          placeholder="https://docs.google.com/forms/d/e/.../formResponse"
+        />
+      </div>
+
+      <div class="bg-meadowLight/70 border border-meadow/30 rounded-xl p-3 text-xs text-ink leading-relaxed mb-4">
+        <strong>如何取得各題 <code class="bg-white px-1 rounded">entry.xxxxxxx</code> 代碼？</strong><br />
+        開啟 Google 表單預覽頁 → 按右鍵「檢視網頁原始碼」→ 搜尋 <code class="bg-white px-1 rounded">entry.</code>，依序填入下方對應題目的代碼（支援單選「其他」的 <code class="bg-white px-1 rounded">__other_option__</code> 與 <code class="bg-white px-1 rounded">.other_option_response</code> 自動格式）。
+      </div>
+
+      <!-- 11 個對應欄位輸入區（涵蓋問卷全部資料欄位） -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="block font-bold text-ink mb-1">1. 【初診主訴】參加原因</label>
+          <input type="text" data-entry-key="q1Reason" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">2. 最想「診治」的街道或地點</label>
+          <input type="text" data-entry-key="q2Spot" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">3. 你的名字／稱呼</label>
+          <input type="text" data-entry-key="q3Name" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">4. 聯絡手機</label>
+          <input type="text" data-entry-key="q4Phone" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">5. Email 電子信箱</label>
+          <input type="text" data-entry-key="q5Email" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">6. 你與永和的關係（含其他）</label>
+          <input type="text" data-entry-key="q6Relation" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">7. 是否為里長（含里名）</label>
+          <input type="text" data-entry-key="q7Chief" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">8. 你的世代區間</label>
+          <input type="text" data-entry-key="q8Age" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">9. 日常移動方式（複選）</label>
+          <input type="text" data-entry-key="q9Commute" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div>
+          <label class="block font-bold text-ink mb-1">10. 事先準備的協助</label>
+          <input type="text" data-entry-key="q10Assist" placeholder="entry.xxxxxxxxx" class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-ink mb-1">11. 報到前的小約定（三項確認欄位代碼，可用逗號分隔或填同一組）</label>
+          <input
+            type="text"
+            data-entry-key="q11to13Agreements"
+            placeholder="例如：entry.111111, entry.222222, entry.333333（依序對應全程參與、保證金、拍攝同意）"
+            class="entry-input w-full px-3 py-2 rounded-xl border border-ink/30 font-mono bg-paper/40"
+          />
+        </div>
+      </div>
+
+      <!-- 匯出 / 複製設定 JSON 與儲存操作 -->
+      <div class="mt-5 pt-4 border-t border-ink/15 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="exportConfigBtn"
+            class="px-3 py-2 rounded-xl bg-paper hover:bg-paperDark border border-ink/30 text-xs font-bold text-ink cursor-pointer"
+          >
+            📋 一鍵複製設定 JSON
+          </button>
+          <button
+            type="button"
+            id="resetDefaultConfigBtn"
+            class="text-xs text-terracotta font-bold hover:underline cursor-pointer px-1"
+          >
+            重設預設
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="cancelConfigBtn" class="px-4 py-2 rounded-xl border border-ink/25 text-xs font-bold cursor-pointer">取消</button>
+          <button type="button" id="saveConfigBtn" class="px-5 py-2 rounded-xl bg-meadow text-white text-xs font-black border-2 border-ink shadow-[2px_2px_0px_#1F3A2E] cursor-pointer">儲存串接設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 預設設定與狀態管理
+    // =========================================================================
+    const STORAGE_KEY = 'yonghe_street_clinic_config_v4';
+    const DEFAULT_FORM_ACTION =
+      'https://docs.google.com/forms/d/e/1FAIpQLSdqFEZgsI6PSFHaqGO6JeJ0UPhBhNHlTJ57idcvTS4sJ99trA/formResponse';
+
+    const state = {
+      currentStep: 1,
+      maxReachedStep: 1,
+      q6Relation: '',
+      q7ChiefChoice: '',
+      q8Age: '',
+      q9Commute: [],
+      q11Agreed: false,
+      q12Agreed: false,
+      q13Photo: ''
+    };
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            formActionUrl: parsed.formActionUrl || DEFAULT_FORM_ACTION,
+            testMode: parsed.testMode !== undefined ? parsed.testMode : true,
+            customVisualSrc: parsed.customVisualSrc || '',
+            entries: parsed.entries || {}
+          };
+        }
+      } catch (e) {
+        console.warn('讀取設定失敗', e);
+      }
+      return {
+        formActionUrl: DEFAULT_FORM_ACTION,
+        testMode: true,
+        customVisualSrc: '',
+        entries: {}
+      };
+    }
+
+    function saveConfig(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+      } catch (e) {
+        console.warn('儲存設定失敗', e);
+      }
+    }
+
+    // =========================================================================
+    // 主視覺展示卡（內嵌 SVG + 自訂圖片無縫切換 + 放大檢視燈箱）
+    // =========================================================================
+    const defaultSvgWrapper = document.getElementById('defaultSvgWrapper');
+    const defaultKeyVisualSvg = document.getElementById('defaultKeyVisualSvg');
+    const customKeyVisualImg = document.getElementById('customKeyVisualImg');
+    const lightboxSvgContainer = document.getElementById('lightboxSvgContainer');
+    const lightboxCustomImg = document.getElementById('lightboxCustomImg');
+    const visualLightbox = document.getElementById('visualLightbox');
+    const visualEditorPanel = document.getElementById('visualEditorPanel');
+    const visualUrlInput = document.getElementById('visualUrlInput');
+    const visualFileInput = document.getElementById('visualFileInput');
+
+    let activeCustomVisualSrc = '';
+
+    function applyVisualSource(src) {
+      const targetSrc = src && src.trim() ? src.trim() : '';
+      activeCustomVisualSrc = targetSrc;
+
+      if (targetSrc) {
+        customKeyVisualImg.src = targetSrc;
+        customKeyVisualImg.classList.remove('hidden');
+        defaultSvgWrapper.classList.add('hidden');
+      } else {
+        customKeyVisualImg.src = '';
+        customKeyVisualImg.classList.add('hidden');
+        defaultSvgWrapper.classList.remove('hidden');
+      }
+
+      const cfg = loadConfig();
+      cfg.customVisualSrc = targetSrc;
+      saveConfig(cfg);
+    }
+
+    // 若自訂圖片載入失敗，自動切回內嵌 SVG 確保永遠不空白
+    customKeyVisualImg.addEventListener('error', () => {
+      applyVisualSource('');
+      showToast('⚠️ 自訂圖片網址無法載入，已自動切換回內嵌手繪主視覺！');
+    });
+
+    // 初始化載入已儲存的自訂主視覺（若無則顯示預設內嵌 SVG）
+    (() => {
+      const initialCfg = loadConfig();
+      if (initialCfg.customVisualSrc) {
+        applyVisualSource(initialCfg.customVisualSrc);
+        if (!initialCfg.customVisualSrc.startsWith('data:')) {
+          visualUrlInput.value = initialCfg.customVisualSrc;
+        }
+      }
+    })();
+
+    function openLightbox() {
+      if (activeCustomVisualSrc) {
+        lightboxCustomImg.src = activeCustomVisualSrc;
+        lightboxCustomImg.classList.remove('hidden');
+        lightboxSvgContainer.classList.add('hidden');
+      } else {
+        lightboxSvgContainer.innerHTML = '';
+        const clonedSvg = defaultKeyVisualSvg.cloneNode(true);
+        clonedSvg.removeAttribute('id');
+        clonedSvg.setAttribute('class', 'w-full max-w-[520px] h-auto block');
+        lightboxSvgContainer.appendChild(clonedSvg);
+        lightboxSvgContainer.classList.remove('hidden');
+        lightboxCustomImg.classList.add('hidden');
+      }
+      visualLightbox.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      visualLightbox.classList.add('hidden');
+    }
+
+    document.getElementById('keyVisualFrame').addEventListener('click', openLightbox);
+    document.getElementById('zoomKeyVisualBtn').addEventListener('click', openLightbox);
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    visualLightbox.addEventListener('click', e => {
+      if (e.target === visualLightbox) closeLightbox();
+    });
+
+    document.getElementById('toggleVisualEditorBtn').addEventListener('click', () => {
+      visualEditorPanel.classList.toggle('hidden');
+    });
+
+    document.getElementById('applyVisualUrlBtn').addEventListener('click', () => {
+      const urlVal = visualUrlInput.value.trim();
+      if (!urlVal) {
+        showToast('請先貼上有效的圖片網址！');
+        return;
+      }
+      applyVisualSource(urlVal);
+      showToast('🖼️ 已套用自訂主視覺圖片網址！');
+    });
+
+    visualFileInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        if (ev.target && typeof ev.target.result === 'string') {
+          applyVisualSource(ev.target.result);
+          showToast('📁 已載入本機主視覺圖片！');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('resetVisualBtn').addEventListener('click', () => {
+      visualUrlInput.value = '';
+      visualFileInput.value = '';
+      applyVisualSource('');
+      showToast('↩️ 已還原內嵌手繪主視覺！');
+    });
+
+    // =========================================================================
+    // 提示訊息盒（取代原生 alert）
+    // =========================================================================
+    const toastBox = document.getElementById('toastBox');
+    const toastMessage = document.getElementById('toastMessage');
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastBox.classList.remove('hidden');
+      toastBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function hideToast() {
+      toastBox.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 兩日門診流程折疊切換
+    // =========================================================================
+    const toggleScheduleBtn = document.getElementById('toggleScheduleBtn');
+    const scheduleBody = document.getElementById('scheduleBody');
+    const scheduleChevron = document.getElementById('scheduleChevron');
+
+    toggleScheduleBtn.addEventListener('click', () => {
+      const isHidden = scheduleBody.classList.toggle('hidden');
+      toggleScheduleBtn.setAttribute('aria-expanded', String(!isHidden));
+      scheduleChevron.textContent = isHidden ? '展開 ▼' : '收合 ▲';
+    });
+
+    // =========================================================================
+    // 靈感小標籤一鍵填入（題目 1：初診主訴）
+    // =========================================================================
+    const q1Reason = document.getElementById('q1Reason');
+    document.querySelectorAll('.inspiration-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        hideToast();
+        const snippet = chip.dataset.text;
+        const existing = q1Reason.value.trim();
+        if (!existing) {
+          q1Reason.value = snippet;
+        } else if (!existing.includes(snippet)) {
+          q1Reason.value = `${existing}\n${snippet}`;
+        }
+        q1Reason.focus();
+      });
+    });
+
+    // =========================================================================
+    // 題目 6：你與永和的關係（單選卡片 + 其他展開）
+    // =========================================================================
+    const q6Btns = document.querySelectorAll('.q6-btn');
+    const q6OtherWrap = document.getElementById('q6OtherWrap');
+    const q6OtherInput = document.getElementById('q6OtherInput');
+
+    q6Btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        hideToast();
+        q6Btns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.q6Relation = btn.dataset.value;
+
+        if (state.q6Relation === '__other_option__') {
+          q6OtherWrap.classList.remove('hidden');
+          q6OtherInput.focus();
+        } else {
+          q6OtherWrap.classList.add('hidden');
+        }
+      });
+    });
+
+    // =========================================================================
+    // 題目 7：你是否為里長（勾選「是」展開里名輸入框）
+    // =========================================================================
+    const q7Btns = document.querySelectorAll('.q7-btn');
+    const q7ChiefNameWrap = document.getElementById('q7ChiefNameWrap');
+    const q7ChiefVillageInput = document.getElementById('q7ChiefVillageInput');
+
+    q7Btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        hideToast();
+        q7Btns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.q7ChiefChoice = btn.dataset.value;
+
+        if (state.q7ChiefChoice === 'yes') {
+          q7ChiefNameWrap.classList.remove('hidden');
+          q7ChiefVillageInput.focus();
+        } else {
+          q7ChiefNameWrap.classList.add('hidden');
+        }
+      });
+    });
+
+    // =========================================================================
+    // 題目 8：你的世代區間（單選卡片）
+    // =========================================================================
+    const q8Btns = document.querySelectorAll('.q8-btn');
+    q8Btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        hideToast();
+        q8Btns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.q8Age = btn.dataset.value;
+      });
+    });
+
+    // =========================================================================
+    // 題目 9：日常移動方式（複選卡片 + 其他展開）
+    // =========================================================================
+    const q9Btns = document.querySelectorAll('.q9-btn');
+    const q9OtherWrap = document.getElementById('q9OtherWrap');
+    const q9OtherInput = document.getElementById('q9OtherInput');
+
+    q9Btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        hideToast();
+        const val = btn.dataset.value;
+        btn.classList.toggle('selected');
+
+        if (btn.classList.contains('selected')) {
+          if (!state.q9Commute.includes(val)) state.q9Commute.push(val);
+        } else {
+          state.q9Commute = state.q9Commute.filter(item => item !== val);
+        }
+
+        if (state.q9Commute.includes('__other_option__')) {
+          q9OtherWrap.classList.remove('hidden');
+        } else {
+          q9OtherWrap.classList.add('hidden');
+        }
+      });
+    });
+
+    // =========================================================================
+    // 題目 11、12、13：報到前的小約定確認卡
+    // =========================================================================
+    const q11ConfirmBtn = document.getElementById('q11ConfirmBtn');
+    const q11CheckIcon = document.getElementById('q11CheckIcon');
+    q11ConfirmBtn.addEventListener('click', () => {
+      hideToast();
+      state.q11Agreed = !state.q11Agreed;
+      q11ConfirmBtn.classList.toggle('selected', state.q11Agreed);
+      if (state.q11Agreed) {
+        q11CheckIcon.classList.remove('text-transparent', 'bg-white');
+        q11CheckIcon.classList.add('text-white', 'bg-meadow', 'border-ink');
+      } else {
+        q11CheckIcon.classList.add('text-transparent', 'bg-white');
+        q11CheckIcon.classList.remove('text-white', 'bg-meadow', 'border-ink');
+      }
+    });
+
+    const q12ConfirmBtn = document.getElementById('q12ConfirmBtn');
+    const q12CheckIcon = document.getElementById('q12CheckIcon');
+    q12ConfirmBtn.addEventListener('click', () => {
+      hideToast();
+      state.q12Agreed = !state.q12Agreed;
+      q12ConfirmBtn.classList.toggle('selected', state.q12Agreed);
+      if (state.q12Agreed) {
+        q12CheckIcon.classList.remove('text-transparent', 'bg-white');
+        q12CheckIcon.classList.add('text-white', 'bg-meadow', 'border-ink');
+      } else {
+        q12CheckIcon.classList.add('text-transparent', 'bg-white');
+        q12CheckIcon.classList.remove('text-white', 'bg-meadow', 'border-ink');
+      }
+    });
+
+    const q13Btns = document.querySelectorAll('.q13-btn');
+    q13Btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        hideToast();
+        q13Btns.forEach(b => b.classList.remove('selected', 'selected-warn'));
+        state.q13Photo = btn.dataset.value;
+        if (state.q13Photo === '同意') {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.add('selected-warn');
+        }
+      });
+    });
+
+    // =========================================================================
+    // 4 步驟進度條與步驟驗證控制
+    // =========================================================================
+    const stepTitles = {
+      1: 'STEP 1 / 4｜初診主訴',
+      2: 'STEP 2 / 4｜實習醫生掛號單',
+      3: 'STEP 3 / 4｜日常移動體檢',
+      4: 'STEP 4 / 4｜報到前的小約定'
+    };
+
+    function goToStep(stepNum) {
+      hideToast();
+      state.currentStep = stepNum;
+      if (stepNum > state.maxReachedStep) {
+        state.maxReachedStep = stepNum;
+      }
+
+      // 切換面板顯示
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`stepPanel${i}`);
+        panel.classList.toggle('hidden', i !== stepNum);
+
+        // 進度格樣式
+        const seg = document.getElementById(`seg${i}`);
+        if (i <= stepNum) {
+          seg.className = 'h-2.5 rounded-full bg-meadow border border-ink transition-all';
+        } else {
+          seg.className = 'h-2.5 rounded-full bg-paperDark border border-ink/20 transition-all';
+        }
+      }
+
+      // 步驟標籤樣式
+      document.querySelectorAll('.step-tab').forEach(tab => {
+        const tStep = Number(tab.dataset.stepTab);
+        if (tStep === stepNum) {
+          tab.className = 'step-tab py-1 rounded-lg bg-meadowLight text-meadow font-black cursor-pointer';
+        } else if (tStep <= state.maxReachedStep) {
+          tab.className = 'step-tab py-1 rounded-lg text-ink font-bold hover:bg-paper cursor-pointer';
+        } else {
+          tab.className = 'step-tab py-1 rounded-lg text-inkMuted cursor-pointer';
+        }
+      });
+
+      document.getElementById('stepIndicatorTitle').textContent = stepTitles[stepNum];
+      document.getElementById('stepPercentText').textContent = `已完成 ${stepNum * 25}%`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateStep1() {
+      if (!q1Reason.value.trim()) {
+        q1Reason.focus();
+        showToast('請先填寫【初診主訴】，簡單幾句話分享你想參加的原因喔！');
+        return false;
+      }
+      return true;
+    }
+
+    function validateStep2() {
+      const name = document.getElementById('q3Name').value.trim();
+      const phone = document.getElementById('q4Phone').value.trim();
+      const email = document.getElementById('q5Email').value.trim();
+
+      if (!name) {
+        document.getElementById('q3Name').focus();
+        showToast('請填寫你的名字或大家平常怎麼稱呼你！');
+        return false;
+      }
+      if (!phone) {
+        document.getElementById('q4Phone').focus();
+        showToast('請填寫聯絡手機，方便寄送行前提醒簡訊！');
+        return false;
+      }
+      if (!email || !email.includes('@')) {
+        document.getElementById('q5Email').focus();
+        showToast('請填寫正確的 Email 電子信箱！');
+        return false;
+      }
+      if (!state.q6Relation) {
+        showToast('請選擇「你與永和的關係」以便判斷優先錄取順序！');
+        return false;
+      }
+      if (state.q6Relation === '__other_option__' && !q6OtherInput.value.trim()) {
+        q6OtherInput.focus();
+        showToast('請在文字框中填寫你與永和的關係！');
+        return false;
+      }
+      if (!state.q7ChiefChoice) {
+        showToast('請選擇「你是否為里長」！');
+        return false;
+      }
+      if (state.q7ChiefChoice === 'yes' && !q7ChiefVillageInput.value.trim()) {
+        q7ChiefVillageInput.focus();
+        showToast('請輸入里名（例如：光明）！');
+        return false;
+      }
+      if (!state.q8Age) {
+        showToast('請選擇你的世代區間！');
+        return false;
+      }
+      return true;
+    }
+
+    function validateStep3() {
+      if (state.q9Commute.length === 0) {
+        showToast('請至少勾選一項你平常在城市裡的移動方式！');
+        return false;
+      }
+      if (state.q9Commute.includes('__other_option__') && !q9OtherInput.value.trim()) {
+        q9OtherInput.focus();
+        showToast('請填寫你的「其他」移動方式！');
+        return false;
+      }
+      return true;
+    }
+
+    // 步驟前進與返回按鈕
+    document.getElementById('nextToStep2Btn').addEventListener('click', () => {
+      if (validateStep1()) goToStep(2);
+    });
+    document.getElementById('backToStep1Btn').addEventListener('click', () => goToStep(1));
+
+    document.getElementById('nextToStep3Btn').addEventListener('click', () => {
+      if (validateStep2()) goToStep(3);
+    });
+    document.getElementById('backToStep2Btn').addEventListener('click', () => goToStep(2));
+
+    document.getElementById('nextToStep4Btn').addEventListener('click', () => {
+      if (validateStep3()) goToStep(4);
+    });
+    document.getElementById('backToStep3Btn').addEventListener('click', () => goToStep(3));
+
+    // 進度條上方標籤點擊切換
+    document.querySelectorAll('.step-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = Number(tab.dataset.stepTab);
+        if (target === state.currentStep) return;
+        if (target < state.currentStep) {
+          goToStep(target);
+          return;
+        }
+        // 往前跳轉需逐關驗證
+        if (target >= 2 && !validateStep1()) return;
+        if (target >= 3 && !validateStep2()) return;
+        if (target >= 4 && !validateStep3()) return;
+        goToStep(target);
+      });
+    });
+
+    // =========================================================================
+    // 背景靜默提交至 Google 表單（支援 __other_option__ 與隱藏 iframe POST）
+    // =========================================================================
+    function normalizeEntry(raw) {
+      if (!raw) return '';
+      const trimmed = raw.trim();
+      if (!trimmed) return '';
+      return trimmed.startsWith('entry.') ? trimmed : `entry.${trimmed}`;
+    }
+
+    function submitBackgroundToGoogleForms(data) {
+      const cfg = loadConfig();
+      const hiddenForm = document.getElementById('hiddenGoogleForm');
+      hiddenForm.action = cfg.formActionUrl || DEFAULT_FORM_ACTION;
+      hiddenForm.innerHTML = '';
+
+      let mappedCount = 0;
+      const entries = cfg.entries || {};
+
+      const addHiddenInput = (name, val) => {
+        if (!name || val === undefined || val === null || val === '') return;
+        const inp = document.createElement('input');
+        inp.type = 'hidden';
+        inp.name = name;
+        inp.value = val;
+        hiddenForm.appendChild(inp);
+        mappedCount++;
+      };
+
+      // 1～5 題
+      addHiddenInput(normalizeEntry(entries.q1Reason), data.q1Reason);
+      addHiddenInput(normalizeEntry(entries.q2Spot), data.q2Spot);
+      addHiddenInput(normalizeEntry(entries.q3Name), data.q3Name);
+      addHiddenInput(normalizeEntry(entries.q4Phone), data.q4Phone);
+      addHiddenInput(normalizeEntry(entries.q5Email), data.q5Email);
+
+      // 6. 你與永和的關係（支援 Google Forms __other_option__ 格式）
+      const q6Key = normalizeEntry(entries.q6Relation);
+      if (q6Key) {
+        if (data.q6IsOther) {
+          addHiddenInput(q6Key, '__other_option__');
+          addHiddenInput(`${q6Key}.other_option_response`, data.q6OtherText);
+        } else {
+          addHiddenInput(q6Key, data.q6Display);
+        }
+      }
+
+      // 7. 你是否為里長（若為里長則組合為「是，我是＿＿里里長」）
+      const q7Key = normalizeEntry(entries.q7Chief);
+      if (q7Key) {
+        addHiddenInput(q7Key, data.q7Display);
+      }
+
+      // 8. 世代區間
+      addHiddenInput(normalizeEntry(entries.q8Age), data.q8Age);
+
+      // 9. 日常移動方式（複選，支援 __other_option__）
+      const q9Key = normalizeEntry(entries.q9Commute);
+      if (q9Key && data.q9RawList.length > 0) {
+        data.q9RawList.forEach(item => {
+          if (item === '__other_option__') {
+            addHiddenInput(q9Key, '__other_option__');
+            addHiddenInput(`${q9Key}.other_option_response`, data.q9OtherText);
+          } else {
+            addHiddenInput(q9Key, item);
+          }
+        });
+      }
+
+      // 10. 事先準備的協助
+      addHiddenInput(normalizeEntry(entries.q10Assist), data.q10Assist);
+
+      // 11～13. 報到前的小約定（支援以逗號分隔 3 個 entry ID 或共用 1 個）
+      if (entries.q11to13Agreements) {
+        const agreementKeys = entries.q11to13Agreements
+          .split(',')
+          .map(k => normalizeEntry(k))
+          .filter(Boolean);
+
+        const agreementVals = [data.q11Text, data.q12Text, data.q13Photo];
+        if (agreementKeys.length >= 3) {
+          addHiddenInput(agreementKeys[0], agreementVals[0]);
+          addHiddenInput(agreementKeys[1], agreementVals[1]);
+          addHiddenInput(agreementKeys[2], agreementVals[2]);
+        } else if (agreementKeys.length === 1) {
+          addHiddenInput(agreementKeys[0], agreementVals.join('｜'));
+        }
+      }
+
+      if (mappedCount > 0) {
+        try {
+          hiddenForm.submit();
+        } catch (err) {
+          console.error('背景提交失敗：', err);
+        }
+      }
+
+      return { mappedCount, testMode: cfg.testMode };
+    }
+
+    // =========================================================================
+    // 表單最終送出處理
+    // =========================================================================
+    document.getElementById('clinicForm').addEventListener('submit', e => {
+      e.preventDefault();
+
+      if (!state.q11Agreed) {
+        return showToast('請勾選確認「我了解活動需兩日全程參與」！');
+      }
+      if (!state.q12Agreed) {
+        return showToast('請勾選同意「繳交保證金 100 元，全程參與後退還」！');
+      }
+      if (!state.q13Photo) {
+        return showToast('請選擇活動拍攝影像授權（同意或不同意）！');
+      }
+
+      hideToast();
+
+      const q6IsOther = state.q6Relation === '__other_option__';
+      const q6OtherText = q6OtherInput.value.trim();
+      const q6Display = q6IsOther ? `其他：${q6OtherText}` : state.q6Relation;
+
+      const villageName = q7ChiefVillageInput.value.trim();
+      const q7Display =
+        state.q7ChiefChoice === 'yes' ? `是，我是${villageName}里里長` : '否';
+
+      const q9OtherText = q9OtherInput.value.trim();
+
+      const payload = {
+        q1Reason: q1Reason.value.trim(),
+        q2Spot: document.getElementById('q2Spot').value.trim(),
+        q3Name: document.getElementById('q3Name').value.trim(),
+        q4Phone: document.getElementById('q4Phone').value.trim(),
+        q5Email: document.getElementById('q5Email').value.trim(),
+        q6IsOther,
+        q6OtherText,
+        q6Display,
+        q7Display,
+        q8Age: state.q8Age,
+        q9RawList: [...state.q9Commute],
+        q9OtherText,
+        q10Assist: document.getElementById('q10Assist').value.trim(),
+        q11Text: '我了解並確認可以',
+        q12Text: '我了解並同意',
+        q13Photo: state.q13Photo
+      };
+
+      const { mappedCount, testMode } = submitBackgroundToGoogleForms(payload);
+
+      // 帶入掛號回條顯示資訊
+      document.getElementById('receiptName').textContent = `${payload.q3Name} 實習醫生`;
+      document.getElementById('receiptRelation').textContent = payload.q6Display;
+      document.getElementById('receiptSpot').textContent =
+        payload.q2Spot || '（現場與實習夥伴一起走讀發掘！）';
+
+      const syncStatusBox = document.getElementById('syncStatusBox');
+      if (mappedCount > 0) {
+        syncStatusBox.className =
+          'mt-5 p-3.5 rounded-xl text-xs leading-relaxed bg-meadowLight text-ink border border-meadow/30';
+        syncStatusBox.innerHTML = `✅ <strong>資料已成功同步至「永和社大街道醫學院」報名系統</strong>（已寫入 ${mappedCount} 項欄位）。錄取名單與報到處方箋將於活動前 3 週寄送至 <strong>${payload.q5Email}</strong>。`;
+      } else if (testMode) {
+        syncStatusBox.className =
+          'mt-5 p-3.5 rounded-xl text-xs leading-relaxed bg-mustard/25 text-ink border border-ink/20';
+        syncStatusBox.innerHTML = `🧪 <strong>目前為體驗測試模式：</strong>掛號回條與蓋章動畫已完整呈現！若要將資料正式寫入 Google 試算表，請主辦單位點選右上角「⚙️ 串接設定」填入各題 <code class="bg-white px-1 rounded">entry.xxxxxxx</code> 代碼。`;
+      } else {
+        syncStatusBox.className =
+          'mt-5 p-3.5 rounded-xl text-xs leading-relaxed bg-terracottaLight text-ink border border-terracotta/40';
+        syncStatusBox.innerHTML = `⚠️ <strong>尚未設定 Google 表單欄位代碼：</strong>請點選右上角「⚙️ 串接設定」填入 <code class="bg-white px-1 rounded">entry.xxxxxxx</code> 代碼，或點選右側按鈕開啟原 Google 表單填寫。`;
+      }
+
+      document.getElementById('formFlowWrapper').classList.add('hidden');
+      document.getElementById('receiptSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // =========================================================================
+    // 重設並填寫另一張掛號單
+    // =========================================================================
+    document.getElementById('resetFormBtn').addEventListener('click', () => {
+      document.getElementById('clinicForm').reset();
+      state.q6Relation = '';
+      state.q7ChiefChoice = '';
+      state.q8Age = '';
+      state.q9Commute = [];
+      state.q11Agreed = false;
+      state.q12Agreed = false;
+      state.q13Photo = '';
+      state.maxReachedStep = 1;
+
+      q6Btns.forEach(b => b.classList.remove('selected'));
+      q7Btns.forEach(b => b.classList.remove('selected'));
+      q8Btns.forEach(b => b.classList.remove('selected'));
+      q9Btns.forEach(b => b.classList.remove('selected'));
+      q13Btns.forEach(b => b.classList.remove('selected', 'selected-warn'));
+
+      q6OtherWrap.classList.add('hidden');
+      q7ChiefNameWrap.classList.add('hidden');
+      q9OtherWrap.classList.add('hidden');
+
+      q11ConfirmBtn.classList.remove('selected');
+      q11CheckIcon.className =
+        'w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition';
+
+      q12ConfirmBtn.classList.remove('selected');
+      q12CheckIcon.className =
+        'w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition';
+
+      document.getElementById('receiptSection').classList.add('hidden');
+      document.getElementById('formFlowWrapper').classList.remove('hidden');
+      goToStep(1);
+    });
+
+    // =========================================================================
+    // ⚙️ 串接設定 Modal 控制（localStorage 儲存 + 一鍵複製 JSON）
+    // =========================================================================
+    const configModal = document.getElementById('configModal');
+    const formActionUrlInput = document.getElementById('formActionUrlInput');
+    const testModeToggle = document.getElementById('testModeToggle');
+    const entryInputs = document.querySelectorAll('.entry-input');
+
+    function openConfigModal() {
+      const cfg = loadConfig();
+      formActionUrlInput.value = cfg.formActionUrl || DEFAULT_FORM_ACTION;
+      testModeToggle.checked = Boolean(cfg.testMode);
+      entryInputs.forEach(inp => {
+        inp.value = (cfg.entries && cfg.entries[inp.dataset.entryKey]) || '';
+      });
+      configModal.classList.remove('hidden');
+    }
+
+    function closeConfigModal() {
+      configModal.classList.add('hidden');
+    }
+
+    document.getElementById('openConfigBtn').addEventListener('click', openConfigModal);
+    document.getElementById('closeConfigBtn').addEventListener('click', closeConfigModal);
+    document.getElementById('cancelConfigBtn').addEventListener('click', closeConfigModal);
+
+    document.getElementById('saveConfigBtn').addEventListener('click', () => {
+      const entries = {};
+      entryInputs.forEach(inp => {
+        entries[inp.dataset.entryKey] = inp.value.trim();
+      });
+      const updated = {
+        formActionUrl: formActionUrlInput.value.trim() || DEFAULT_FORM_ACTION,
+        testMode: testModeToggle.checked,
+        entries
+      };
+      saveConfig(updated);
+      closeConfigModal();
+      showToast('✅ 已儲存 Google 表單串接設定！');
+    });
+
+    document.getElementById('resetDefaultConfigBtn').addEventListener('click', () => {
+      formActionUrlInput.value = DEFAULT_FORM_ACTION;
+      testModeToggle.checked = true;
+      entryInputs.forEach(inp => (inp.value = ''));
+    });
+
+    // 一鍵複製設定 JSON（使用 execCommand 相容 iFrame 環境）
+    document.getElementById('exportConfigBtn').addEventListener('click', () => {
+      const entries = {};
+      entryInputs.forEach(inp => {
+        entries[inp.dataset.entryKey] = inp.value.trim();
+      });
+      const exportObj = {
+        formActionUrl: formActionUrlInput.value.trim() || DEFAULT_FORM_ACTION,
+        testMode: testModeToggle.checked,
+        entries
+      };
+      const jsonStr = JSON.stringify(exportObj, null, 2);
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = jsonStr;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        closeConfigModal();
+        showToast('📋 已將完整串接設定 JSON 複製到剪貼簿！');
+      } catch (err) {
+        console.warn('複製失敗', err);
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    configModal.addEventListener('click', e => {
+      if (e.target === configModal) closeConfigModal();
+    });
+  </script>
+</body>
+</html>
