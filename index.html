@@ -69,6 +69,9 @@
       transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
       border: 2px solid #D3DEC9;
       background-color: #FFFFFF;
+      pointer-events: auto;
+      position: relative;
+      z-index: 1;
     }
     .choice-card:hover {
       border-color: #76A845;
@@ -80,6 +83,18 @@
       background-color: #EBF5E0;
       box-shadow: 3px 3px 0px #76A845;
       transform: translateY(-1px);
+    }
+
+    /* 第 8 題複選核取方塊視覺與可點擊保證 */
+    .commute-label {
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+    }
+    .commute-checkbox-input {
+      pointer-events: auto;
+      cursor: pointer;
+      accent-color: #5E9332;
     }
 
     /* 確認卡片（同意條款） */
@@ -881,53 +896,90 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="q9CommuteGroup">
-              <button type="button" data-value="🚶 雙腳萬能（步行、推嬰兒車、拖菜籃）" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+              <label class="choice-card commute-label q9-card rounded-2xl p-3.5 text-left flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  name="q9Commute[]"
+                  value="🚶 雙腳萬能（步行、推嬰兒車、拖菜籃）"
+                  class="commute-checkbox-input q9-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
+                />
                 <span class="text-2xl shrink-0">🚶</span>
                 <div>
                   <div class="font-black text-ink text-sm">雙腳萬能</div>
                   <div class="text-xs text-inkMuted">步行、推嬰兒車、拖菜籃</div>
                 </div>
-              </button>
+              </label>
 
-              <button type="button" data-value="🛵 機車穿梭族" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+              <label class="choice-card commute-label q9-card rounded-2xl p-3.5 text-left flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  name="q9Commute[]"
+                  value="🛵 機車穿梭族"
+                  class="commute-checkbox-input q9-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
+                />
                 <span class="text-2xl shrink-0">🛵</span>
                 <div>
                   <div class="font-black text-ink text-sm">機車穿梭族</div>
                   <div class="text-xs text-inkMuted">巷弄日常騎乘</div>
                 </div>
-              </button>
+              </label>
 
-              <button type="button" data-value="🚗 汽車駕駛人" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+              <label class="choice-card commute-label q9-card rounded-2xl p-3.5 text-left flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  name="q9Commute[]"
+                  value="🚗 汽車駕駛人"
+                  class="commute-checkbox-input q9-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
+                />
                 <span class="text-2xl shrink-0">🚗</span>
                 <div>
                   <div class="font-black text-ink text-sm">汽車駕駛人</div>
                   <div class="text-xs text-inkMuted">開車通勤與接送</div>
                 </div>
-              </button>
+              </label>
 
-              <button type="button" data-value="🚌 捷運／公車轉乘族" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+              <label class="choice-card commute-label q9-card rounded-2xl p-3.5 text-left flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  name="q9Commute[]"
+                  value="🚌 捷運／公車轉乘族"
+                  class="commute-checkbox-input q9-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
+                />
                 <span class="text-2xl shrink-0">🚌</span>
                 <div>
                   <div class="font-black text-ink text-sm">捷運／公車轉乘族</div>
                   <div class="text-xs text-inkMuted">大眾運輸接駁</div>
                 </div>
-              </button>
+              </label>
 
-              <button type="button" data-value="🚲 自行車／YouBike 騎士" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+              <label class="choice-card commute-label q9-card rounded-2xl p-3.5 text-left flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  name="q9Commute[]"
+                  value="🚲 自行車／YouBike 騎士"
+                  class="commute-checkbox-input q9-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
+                />
                 <span class="text-2xl shrink-0">🚲</span>
                 <div>
                   <div class="font-black text-ink text-sm">自行車／YouBike 騎士</div>
                   <div class="text-xs text-inkMuted">單車慢行移動</div>
                 </div>
-              </button>
+              </label>
 
-              <button type="button" data-value="__other_option__" class="choice-card q9-btn rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+              <label class="choice-card commute-label q9-card rounded-2xl p-3.5 text-left flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  name="q9Commute[]"
+                  value="__other_option__"
+                  id="q9OtherCheckbox"
+                  class="commute-checkbox-input q9-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
+                />
                 <span class="text-2xl shrink-0">✨</span>
                 <div>
                   <div class="font-black text-ink text-sm">其他</div>
                   <div class="text-xs text-inkMuted">點選填寫其他方式</div>
                 </div>
-              </button>
+              </label>
             </div>
 
             <div id="q9OtherWrap" class="hidden mt-2.5">
@@ -1280,173 +1332,43 @@
 
   <script>
     // =========================================================================
-    // 預設設定與狀態管理（已直接寫死最新 Google 表單正式提交網址與 11 題 entry 代碼）
+    // 題目 8：日常移動方式（複選核取方塊 + 其他展開）
     // =========================================================================
-    const STORAGE_KEY = 'yonghe_street_clinic_config_v6';
-    const DEFAULT_FORM_ACTION =
-      'https://docs.google.com/forms/d/e/1FAIpQLSdqFEZgsI6PSFHaqGO6JeJ0UPhBhNHlTJ57idcvTS4sJ99trA/formResponse';
-
-    const DEFAULT_ENTRIES = {
-      q1Reason: 'entry.415477954',
-      q2Spot: 'entry.857309983',
-      q3Name: 'entry.841312802',
-      q4Phone: 'entry.1710333437',
-      q5Email: 'entry.231312856',
-      q6Relation: 'entry.649541286',
-      q8Age: 'entry.355878178',
-      q9Commute: 'entry.1268943806',
-      q10Assist: 'entry.1455332543',
-      q11to13Agreements: 'entry.2094645189, entry.1989540026'
-    };
-
-    const state = {
-      currentStep: 1,
-      maxReachedStep: 1,
-      q6Relation: '',
-      q8Age: '',
-      q9Commute: [],
-      q11Agreed: false,
-      q13Photo: ''
-    };
-
-    function loadConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            formActionUrl: parsed.formActionUrl || DEFAULT_FORM_ACTION,
-            testMode: parsed.testMode !== undefined ? parsed.testMode : false,
-            entries: { ...DEFAULT_ENTRIES, ...(parsed.entries || {}) }
-          };
-        }
-      } catch (e) {
-        console.warn('讀取設定失敗', e);
-      }
-      return {
-        formActionUrl: DEFAULT_FORM_ACTION,
-        testMode: false,
-        entries: { ...DEFAULT_ENTRIES }
-      };
-    }
-
-    function saveConfig(cfg) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-      } catch (e) {
-        console.warn('儲存設定失敗', e);
-      }
-    }
-
-    // =========================================================================
-    // 提示訊息盒（取代原生 alert）
-    // =========================================================================
-    const toastBox = document.getElementById('toastBox');
-    const toastMessage = document.getElementById('toastMessage');
-
-    function showToast(msg) {
-      toastMessage.textContent = msg;
-      toastBox.classList.remove('hidden');
-      toastBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function hideToast() {
-      toastBox.classList.add('hidden');
-    }
-
-    // =========================================================================
-    // 兩日門診流程折疊切換
-    // =========================================================================
-    const toggleScheduleBtn = document.getElementById('toggleScheduleBtn');
-    const scheduleBody = document.getElementById('scheduleBody');
-    const scheduleChevron = document.getElementById('scheduleChevron');
-
-    toggleScheduleBtn.addEventListener('click', () => {
-      const isHidden = scheduleBody.classList.toggle('hidden');
-      toggleScheduleBtn.setAttribute('aria-expanded', String(!isHidden));
-      scheduleChevron.textContent = isHidden ? '展開 ▼' : '收合 ▲';
-    });
-
-    // =========================================================================
-    // 靈感小標籤一鍵填入（題目 1：初診主訴）
-    // =========================================================================
-    const q1Reason = document.getElementById('q1Reason');
-    document.querySelectorAll('.inspiration-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        hideToast();
-        const snippet = chip.dataset.text;
-        const existing = q1Reason.value.trim();
-        if (!existing) {
-          q1Reason.value = snippet;
-        } else if (!existing.includes(snippet)) {
-          q1Reason.value = `${existing}\n${snippet}`;
-        }
-        q1Reason.focus();
-      });
-    });
-
-    // =========================================================================
-    // 題目 6：你與永和的關係（單選卡片 + 其他展開）
-    // =========================================================================
-    const q6Btns = document.querySelectorAll('.q6-btn');
-    const q6OtherWrap = document.getElementById('q6OtherWrap');
-    const q6OtherInput = document.getElementById('q6OtherInput');
-
-    q6Btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        hideToast();
-        q6Btns.forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.q6Relation = btn.dataset.value;
-
-        if (state.q6Relation === '__other_option__') {
-          q6OtherWrap.classList.remove('hidden');
-          q6OtherInput.focus();
-        } else {
-          q6OtherWrap.classList.add('hidden');
-        }
-      });
-    });
-
-    // =========================================================================
-    // 題目 7：你的世代區間（單選卡片）
-    // =========================================================================
-    const q8Btns = document.querySelectorAll('.q8-btn');
-    q8Btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        hideToast();
-        q8Btns.forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.q8Age = btn.dataset.value;
-      });
-    });
-
-    // =========================================================================
-    // 題目 8：日常移動方式（複選卡片 + 其他展開）
-    // =========================================================================
-    const q9Btns = document.querySelectorAll('.q9-btn');
+    const q9Checkboxes = document.querySelectorAll('.q9-checkbox');
     const q9OtherWrap = document.getElementById('q9OtherWrap');
     const q9OtherInput = document.getElementById('q9OtherInput');
 
-    q9Btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        hideToast();
-        const val = btn.dataset.value;
-        const idx = state.q9Commute.indexOf(val);
-        if (idx > -1) {
-          state.q9Commute.splice(idx, 1);
-          btn.classList.remove('selected');
-        } else {
-          state.q9Commute.push(val);
-          btn.classList.add('selected');
+    function syncCommuteSelection(newlyCheckedOther = false) {
+      hideToast();
+      const selectedValues = [];
+      q9Checkboxes.forEach(cb => {
+        cb.disabled = false;
+        const card = cb.closest('.q9-card');
+        if (cb.checked) {
+          selectedValues.push(cb.value);
+          if (card) card.classList.add('selected');
+        } else if (card) {
+          card.classList.remove('selected');
         }
+      });
 
-        if (state.q9Commute.includes('__other_option__')) {
-          q9OtherWrap.classList.remove('hidden');
-          if (val === '__other_option__') q9OtherInput.focus();
-        } else {
-          q9OtherWrap.classList.add('hidden');
+      state.q9Commute = selectedValues;
+
+      if (state.q9Commute.includes('__other_option__')) {
+        q9OtherWrap.classList.remove('hidden');
+        if (newlyCheckedOther) {
+          q9OtherInput.focus();
         }
+      } else {
+        q9OtherWrap.classList.add('hidden');
+      }
+    }
+
+    q9Checkboxes.forEach(cb => {
+      cb.disabled = false;
+      cb.addEventListener('change', () => {
+        const isOtherNewlyChecked = cb.value === '__other_option__' && cb.checked;
+        syncCommuteSelection(isOtherNewlyChecked);
       });
     });
 
@@ -1794,7 +1716,11 @@
 
       q6Btns.forEach(b => b.classList.remove('selected'));
       q8Btns.forEach(b => b.classList.remove('selected'));
-      q9Btns.forEach(b => b.classList.remove('selected'));
+      q9Checkboxes.forEach(cb => {
+        cb.checked = false;
+        const card = cb.closest('.q9-card');
+        if (card) card.classList.remove('selected');
+      });
       q13Btns.forEach(b => b.classList.remove('selected', 'selected-warn'));
 
       q6OtherWrap.classList.add('hidden');
