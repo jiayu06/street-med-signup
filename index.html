@@ -578,9 +578,9 @@
           <div class="medical-subcard p-3.5 flex items-start gap-3">
             <span class="text-xl shrink-0">💰</span>
             <div>
-              <div class="text-xs font-black text-meadow">費用</div>
-              <div class="font-bold text-ink mt-0.5">免費</div>
-              <div class="text-xs text-inkMuted mt-0.5">1/31 公布優先錄取名單</div>
+              <div class="text-xs font-black text-meadow">費用與保證金</div>
+              <div class="font-bold text-ink mt-0.5">免費（保證金 500 元）</div>
+              <div class="text-xs text-inkMuted mt-0.5">1/31 前至永和社大辦公室繳交，全程參與後現場全額退還</div>
             </div>
           </div>
         </div>
@@ -732,6 +732,50 @@
             <label for="q2Spot" class="block font-black text-ink text-base sm:text-lg mb-1">
               2. 你最想「診治」的一條街或一個地點是哪裡？（選填）
             </label>
+
+            <!-- 第 2 題關鍵字靈感標籤按鈕 -->
+            <div class="mb-2.5" id="q2ChipsContainer">
+              <div class="text-xs font-bold text-meadow mb-2">📍 點選下方快捷標籤帶入地點（可多選串接，或直接輸入詳細路名）：</div>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="我暫時沒有想到"
+                  data-exclusive="true"
+                >
+                  🤔 我暫時沒有想到
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="學校旁邊"
+                >
+                  🏫 學校旁邊
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="捷運站附近"
+                >
+                  🚇 捷運站附近
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="大新街周邊巷弄"
+                >
+                  🏘️ 大新街周邊巷弄
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="市場／夜市口"
+                >
+                  🏮 市場／夜市口
+                </button>
+              </div>
+            </div>
+
             <input
               type="text"
               id="q2Spot"
@@ -861,8 +905,8 @@
                 <div class="text-[11px] text-meadow font-bold mt-0.5">青春觀察家</div>
               </button>
 
-              <button type="button" data-value="20～40 歲（青壯通勤族）" class="choice-card q7-btn rounded-2xl p-3 text-center">
-                <div class="font-black text-ink text-sm">20～40 歲</div>
+              <button type="button" data-value="20～39 歲（青壯通勤族）" class="choice-card q7-btn rounded-2xl p-3 text-center">
+                <div class="font-black text-ink text-sm">20～39 歲</div>
                 <div class="text-[11px] text-meadow font-bold mt-0.5">青壯通勤族</div>
               </button>
 
@@ -1021,8 +1065,45 @@
               9. 有沒有需要我們事先準備的協助？ <span class="text-xs font-bold text-inkMuted bg-paperDark px-2 py-0.5 rounded-full ml-1">選填</span>
             </label>
             <p class="text-xs text-inkMuted mb-2.5">
-              例如：行動輔具、飲食禁忌、需攜伴同行的孩童等。
+              例如：行動輔具、飲食禁忌、需攜伴同行的孩童等，若無需特別協助可留白。
             </p>
+
+            <!-- 第 9 題快速點擊標籤按鈕 -->
+            <div class="mb-2.5" id="q9ChipsContainer">
+              <div class="text-xs font-bold text-meadow mb-2">🤝 點選下方快捷標籤帶入（或直接補充文字）：</div>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class="chip-btn q9-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="無需特別協助"
+                  data-exclusive="true"
+                >
+                  👌 無需特別協助
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn q9-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="需攜伴同行孩童"
+                >
+                  🧒 需攜伴同行孩童
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn q9-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="素食／飲食禁忌"
+                >
+                  🥗 素食／飲食禁忌
+                </button>
+                <button
+                  type="button"
+                  class="chip-btn q9-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  data-text="無障礙／行動輔具需求"
+                >
+                  ♿ 無障礙／行動輔具需求
+                </button>
+              </div>
+            </div>
+
             <textarea
               id="q9Assist"
               rows="3"
@@ -1062,6 +1143,24 @@
             <span class="text-3xl shrink-0">🤝</span>
           </div>
 
+          <!-- 【保證金繳交說明】資訊卡 -->
+          <div class="rounded-2xl border-2 border-ink bg-sunLight p-4 sm:p-5 shadow-[4px_4px_0px_#F5C22B] space-y-2.5 text-sm leading-relaxed">
+            <div class="flex items-center gap-2 font-display font-black text-base sm:text-lg text-ink">
+              <span>💰</span>
+              <span>【保證金繳交說明】</span>
+            </div>
+            <p class="text-ink font-medium">
+              為確保活動名額與教學資源妥善運用，本次活動需酌收 <strong class="text-terracotta font-black">500 元保證金</strong>（全程參與活動後將於現場全額退還）。
+            </p>
+            <p class="text-ink font-medium">
+              送出本報名表單後，請於 <strong class="underline decoration-terracotta decoration-2 underline-offset-2 font-black">2027 年 1 月 31 日（日）前</strong>，親至永和社區大學辦公室完成現場繳費，方視為正式報名成功。
+            </p>
+            <ul class="pt-1 space-y-1 text-xs sm:text-sm font-bold text-ink bg-white/85 rounded-xl p-3 border border-ink/15">
+              <li>• 辦公室服務時間： 週一至週五 15:00–22:00（國定假日休館）</li>
+              <li>• 活動聯絡人：陳小姐（02-29236464分機24）</li>
+            </ul>
+          </div>
+
           <!-- 第 10 題（必填，單選，entry.2094645189） -->
           <div class="p-4 rounded-2xl bg-paper/80 border border-ink/15 space-y-2.5">
             <div class="font-black text-ink text-sm sm:text-base">
@@ -1075,6 +1174,21 @@
             >
               <span id="q10CheckIcon" class="w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition">✓</span>
               <span class="font-black text-ink text-sm sm:text-base">我了解並確認可以</span>
+            </button>
+          </div>
+
+          <!-- 保證金閱讀確認勾選（前台必填確認） -->
+          <div class="p-4 rounded-2xl bg-paper/80 border border-ink/15 space-y-2.5">
+            <div class="font-black text-ink text-sm sm:text-base">
+              保證金規定確認 <span class="text-terracotta">*</span>
+            </div>
+            <button
+              type="button"
+              id="depositConfirmBtn"
+              class="confirm-card w-full rounded-xl p-3.5 text-left flex items-start gap-3"
+            >
+              <span id="depositCheckIcon" class="w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition shrink-0 mt-0.5">✓</span>
+              <span class="font-black text-ink text-sm sm:text-base leading-snug">我已詳閱並同意【保證金繳交說明】（於 2027/1/31 前至永和社大辦公室繳交 500 元保證金，全程參與後現場全額退還）</span>
             </button>
           </div>
 
@@ -1152,7 +1266,7 @@
           <!-- 完成說明文案 -->
           <div class="pr-24 sm:pr-32 space-y-2.5 text-sm sm:text-base text-ink leading-relaxed">
             <p class="font-bold">
-              我們已收到你的報名資料。優先錄取名單與「報到處方箋（行前資訊）」將於 <span class="underline decoration-sunYellow decoration-4 underline-offset-2 font-black">1/31 公布錄取名單</span>，並透過 Email 通知。
+              我們已收到你的報名資料。請於 <strong class="text-terracotta font-black">2027/1/31（日）前</strong>親至永和社大辦公室完成 <strong class="font-black">500 元保證金</strong>繳費（週一至週五 15:00–22:00，聯絡人陳小姐 02-29236464 分機 24），並將於 <span class="underline decoration-sunYellow decoration-4 underline-offset-2 font-black">1/31 公布錄取名單</span>。
             </p>
             <p class="font-black text-terracotta text-base sm:text-lg">
               2/20 大新光明市民活動中心見！
@@ -1263,6 +1377,7 @@
       q7Age: '',
       q8Commute: [],
       q10Agreed: false,
+      depositAgreed: false,
       q11Photo: ''
     };
 
@@ -1303,12 +1418,12 @@
     // =========================================================================
     const q1Reason = document.getElementById('q1Reason');
     const q1CharCount = document.getElementById('q1CharCount');
-    const chipButtons = document.querySelectorAll('.chip-btn');
+    const q1ChipButtons = document.querySelectorAll('#inspirationChipsContainer .chip-btn');
 
     function syncChipActiveStates() {
       const currentVal = q1Reason.value;
       q1CharCount.textContent = `已輸入 ${currentVal.trim().length} 字`;
-      chipButtons.forEach(btn => {
+      q1ChipButtons.forEach(btn => {
         const phrase = btn.getAttribute('data-text') || '';
         if (phrase && currentVal.includes(phrase)) {
           btn.classList.add('active');
@@ -1316,6 +1431,134 @@
           btn.classList.remove('active');
         }
       });
+    }
+
+    function handleQ1ChipClick(btn) {
+      hideToast();
+      const phrase = (btn.getAttribute('data-text') || '').trim();
+      if (!phrase) return;
+
+      const existing = q1Reason.value.trim();
+      if (!existing) {
+        q1Reason.value = phrase;
+      } else if (!existing.includes(phrase)) {
+        const endsWithPunctuation = /[，、。！？!?,]$/.test(existing);
+        q1Reason.value = endsWithPunctuation ? `${existing}${phrase}` : `${existing}、${phrase}`;
+      }
+
+      q1Reason.dispatchEvent(new Event('input', { bubbles: true }));
+      q1Reason.focus();
+    }
+
+    q1ChipButtons.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        handleQ1ChipClick(btn);
+      });
+    });
+
+    document.getElementById('inspirationChipsContainer').addEventListener('click', e => {
+      const targetBtn = e.target.closest('.chip-btn');
+      if (targetBtn && !e.defaultPrevented) {
+        handleQ1ChipClick(targetBtn);
+      }
+    });
+
+    q1Reason.addEventListener('input', () => {
+      hideToast();
+      syncChipActiveStates();
+    });
+
+    // =========================================================================
+    // 通用互斥／多選關鍵字標籤綁定（用於第 2 題地點與第 9 題事先準備協助）
+    // =========================================================================
+    function bindSmartChipField({ inputEl, containerEl, chipSelector }) {
+      const chips = containerEl.querySelectorAll(chipSelector);
+
+      function syncStates() {
+        const val = inputEl.value.trim();
+        chips.forEach(chip => {
+          const phrase = (chip.getAttribute('data-text') || '').trim();
+          if (phrase && val.includes(phrase)) {
+            chip.classList.add('active');
+          } else {
+            chip.classList.remove('active');
+          }
+        });
+      }
+
+      function onChipSelect(chip) {
+        hideToast();
+        const phrase = (chip.getAttribute('data-text') || '').trim();
+        const isExclusive = chip.getAttribute('data-exclusive') === 'true';
+        if (!phrase) return;
+
+        let parts = inputEl.value
+          .split('、')
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        const exclusivePhrases = Array.from(chips)
+          .filter(c => c.getAttribute('data-exclusive') === 'true')
+          .map(c => (c.getAttribute('data-text') || '').trim());
+
+        if (isExclusive) {
+          // 若已選取則切換取消，否則清除其他項目只保留互斥項目
+          if (parts.length === 1 && parts[0] === phrase) {
+            parts = [];
+          } else {
+            parts = [phrase];
+          }
+        } else {
+          // 移除互斥選項（例如「我暫時沒有想到」或「無需特別協助」）
+          parts = parts.filter(p => !exclusivePhrases.includes(p));
+          if (parts.includes(phrase)) {
+            parts = parts.filter(p => p !== phrase);
+          } else {
+            parts.push(phrase);
+          }
+        }
+
+        inputEl.value = parts.join('、');
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        inputEl.focus();
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          onChipSelect(chip);
+        });
+      });
+
+      containerEl.addEventListener('click', e => {
+        const targetChip = e.target.closest(chipSelector);
+        if (targetChip && !e.defaultPrevented) {
+          onChipSelect(targetChip);
+        }
+      });
+
+      inputEl.addEventListener('input', () => {
+        hideToast();
+        syncStates();
+      });
+
+      return { syncStates };
+    }
+
+    const q2SpotControl = bindSmartChipField({
+      inputEl: document.getElementById('q2Spot'),
+      containerEl: document.getElementById('q2ChipsContainer'),
+      chipSelector: '.q2-chip'
+    });
+
+    const q9AssistControl = bindSmartChipField({
+      inputEl: document.getElementById('q9Assist'),
+      containerEl: document.getElementById('q9ChipsContainer'),
+      chipSelector: '.q9-chip'
+    });
     }
 
     function handleChipClick(btn) {
@@ -1360,83 +1603,7 @@
     });
 
     // =========================================================================
-    // 第 6 題：你與永和的關係（單選卡片 + 其他展開）
-    // =========================================================================
-    const q6Btns = document.querySelectorAll('.q6-btn');
-    const q6OtherWrap = document.getElementById('q6OtherWrap');
-    const q6OtherInput = document.getElementById('q6OtherInput');
-
-    q6Btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        hideToast();
-        q6Btns.forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.q6Relation = btn.getAttribute('data-value') || '';
-
-        if (state.q6Relation === '__other_option__') {
-          q6OtherWrap.classList.remove('hidden');
-          q6OtherInput.focus();
-        } else {
-          q6OtherWrap.classList.add('hidden');
-        }
-      });
-    });
-
-    // =========================================================================
-    // 第 7 題：你的世代區間（單選卡片）
-    // =========================================================================
-    const q7Btns = document.querySelectorAll('.q7-btn');
-
-    q7Btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        hideToast();
-        q7Btns.forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        state.q7Age = btn.getAttribute('data-value') || '';
-      });
-    });
-
-    // =========================================================================
-    // 第 8 題：日常移動方式（原生複選核取方塊 + 其他展開）
-    // =========================================================================
-    const q8Checkboxes = document.querySelectorAll('.q8-checkbox');
-    const q8OtherWrap = document.getElementById('q8OtherWrap');
-    const q8OtherInput = document.getElementById('q8OtherInput');
-
-    function syncCommuteSelection(newlyCheckedOther = false) {
-      hideToast();
-      const selectedValues = [];
-      q8Checkboxes.forEach(cb => {
-        const card = cb.closest('.q8-card');
-        if (cb.checked) {
-          selectedValues.push(cb.value);
-          if (card) card.classList.add('selected');
-        } else if (card) {
-          card.classList.remove('selected');
-        }
-      });
-
-      state.q8Commute = selectedValues;
-
-      if (state.q8Commute.includes('__other_option__')) {
-        q8OtherWrap.classList.remove('hidden');
-        if (newlyCheckedOther) {
-          q8OtherInput.focus();
-        }
-      } else {
-        q8OtherWrap.classList.add('hidden');
-      }
-    }
-
-    q8Checkboxes.forEach(cb => {
-      cb.addEventListener('change', () => {
-        const isOtherNewlyChecked = cb.value === '__other_option__' && cb.checked;
-        syncCommuteSelection(isOtherNewlyChecked);
-      });
-    });
-
-    // =========================================================================
-    // 第 10、11 題：報到前的小約定確認卡
+    // 第 10、保證金確認、第 11 題：報到前的小約定確認卡
     // =========================================================================
     const q10ConfirmBtn = document.getElementById('q10ConfirmBtn');
     const q10CheckIcon = document.getElementById('q10CheckIcon');
@@ -1451,6 +1618,22 @@
       } else {
         q10CheckIcon.classList.add('text-transparent', 'bg-white');
         q10CheckIcon.classList.remove('text-white', 'bg-meadow', 'border-ink');
+      }
+    });
+
+    const depositConfirmBtn = document.getElementById('depositConfirmBtn');
+    const depositCheckIcon = document.getElementById('depositCheckIcon');
+
+    depositConfirmBtn.addEventListener('click', () => {
+      hideToast();
+      state.depositAgreed = !state.depositAgreed;
+      depositConfirmBtn.classList.toggle('selected', state.depositAgreed);
+      if (state.depositAgreed) {
+        depositCheckIcon.classList.remove('text-transparent', 'bg-white');
+        depositCheckIcon.classList.add('text-white', 'bg-meadow', 'border-ink');
+      } else {
+        depositCheckIcon.classList.add('text-transparent', 'bg-white');
+        depositCheckIcon.classList.remove('text-white', 'bg-meadow', 'border-ink');
       }
     });
 
@@ -1671,6 +1854,9 @@
       if (!state.q10Agreed) {
         return showToast('請勾選確認「我了解活動需兩日全程參與」！');
       }
+      if (!state.depositAgreed) {
+        return showToast('請勾選確認「我已詳閱並同意【保證金繳交說明】」！');
+      }
       if (!state.q11Photo) {
         return showToast('請選擇活動拍攝影像授權（同意或不同意）！');
       }
@@ -1726,6 +1912,7 @@
       state.q7Age = '';
       state.q8Commute = [];
       state.q10Agreed = false;
+      state.depositAgreed = false;
       state.q11Photo = '';
       state.maxReachedStep = 1;
 
@@ -1745,7 +1932,13 @@
       q10CheckIcon.className =
         'w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition';
 
+      depositConfirmBtn.classList.remove('selected');
+      depositCheckIcon.className =
+        'w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition shrink-0 mt-0.5';
+
       syncChipActiveStates();
+      q2SpotControl.syncStates();
+      q9AssistControl.syncStates();
 
       document.getElementById('receiptSection').classList.add('hidden');
       document.getElementById('formFlowWrapper').classList.remove('hidden');
