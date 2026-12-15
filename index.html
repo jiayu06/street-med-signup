@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,14 +16,14 @@
       theme: {
         extend: {
           colors: {
-            paper: '#FAF9F5',
+            paper: '#FAF8F3',
             paperDark: '#EEF2E6',
-            meadow: '#689F38',
+            meadow: '#6B9E3E',
             meadowBright: '#7CB342',
             meadowLight: '#EBF5E0',
             sunYellow: '#F5C22B',
             sunLight: '#FFFBEB',
-            skyTint: '#A5DDF0',
+            skyTint: '#9AD6E8',
             terracotta: '#D96B43',
             terracottaLight: '#FBECE6',
             ink: '#1E2421',
@@ -39,12 +39,12 @@
   </script>
 
   <style>
-    /* 柔和米白紙張底色與手繪微光點 */
+    /* 溫暖手繪社區診所米白底色與微光點 */
     body {
-      background-color: #FAF9F5;
+      background-color: #FAF8F3;
       background-image:
-        radial-gradient(rgba(104, 159, 56, 0.14) 1px, transparent 1px),
-        radial-gradient(rgba(165, 221, 240, 0.24) 1px, #FAF9F5 1px);
+        radial-gradient(rgba(107, 158, 62, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(154, 214, 232, 0.25) 1px, #FAF8F3 1px);
       background-size: 30px 30px;
       background-position: 0 0, 15px 15px;
       color: #1E2421;
@@ -54,34 +54,40 @@
     .medical-card {
       background: #FFFFFF;
       border: 2.5px solid #1E2421;
-      box-shadow: 6px 6px 0px #689F38;
+      box-shadow: 6px 6px 0px #6B9E3E;
       border-radius: 24px;
+      position: relative;
     }
 
     .medical-subcard {
-      background: #FAF9F5;
-      border: 1.5px dashed #689F38;
+      background: #FAF8F3;
+      border: 1.5px dashed #6B9E3E;
       border-radius: 16px;
     }
 
-    /* 第 1 題關鍵字靈感標籤按鈕：確保 100% 可點擊、不被任何元素遮擋 */
-    .chip-btn {
+    /* 確保所有互動元件具備明確 pointer-events 與層級，不被任何裝飾圖層遮擋 */
+    button, label, input, textarea, .tag-btn, .choice-card, .confirm-card {
       pointer-events: auto !important;
-      cursor: pointer !important;
       position: relative;
-      z-index: 5;
-      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    /* 快捷標籤按鈕樣式 */
+    .tag-btn {
+      cursor: pointer !important;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
       border: 1.5px solid #1E2421;
-      background-color: #FAF9F5;
+      background-color: #FAF8F3;
       color: #1E2421;
+      user-select: none;
     }
-    .chip-btn:hover {
+    .tag-btn:hover {
       background-color: #FFFBEB;
-      border-color: #689F38;
+      border-color: #6B9E3E;
       transform: translateY(-1.5px);
-      box-shadow: 2px 2px 0px #689F38;
+      box-shadow: 2px 2px 0px #6B9E3E;
     }
-    .chip-btn.active {
+    .tag-btn.active {
       background-color: #EBF5E0;
       border-color: #1E2421;
       color: #2E5211;
@@ -90,47 +96,47 @@
 
     /* 卡片式單選／複選按鈕 */
     .choice-card {
-      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
       border: 2px solid #D5DFC8;
       background-color: #FFFFFF;
-      pointer-events: auto;
-      position: relative;
-      z-index: 2;
-      cursor: pointer;
+      cursor: pointer !important;
     }
     .choice-card:hover {
-      border-color: #689F38;
+      border-color: #6B9E3E;
       background-color: #FFFBEB;
       transform: translateY(-1.5px);
     }
     .choice-card.selected {
       border-color: #1E2421;
       background-color: #EBF5E0;
-      box-shadow: 3px 3px 0px #689F38;
+      box-shadow: 3px 3px 0px #6B9E3E;
       transform: translateY(-1px);
     }
 
-    /* 第 8 題原生複選核取方塊樣式 */
+    /* 原生複選核取方塊樣式 */
     .commute-label {
       user-select: none;
     }
     .commute-checkbox-input {
-      pointer-events: auto;
-      cursor: pointer;
-      accent-color: #689F38;
+      cursor: pointer !important;
+      accent-color: #6B9E3E;
     }
 
     /* 報到約定確認卡片 */
     .confirm-card {
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
       border: 2px solid #D5DFC8;
       background-color: #FFFFFF;
-      cursor: pointer;
+      cursor: pointer !important;
+    }
+    .confirm-card:hover {
+      border-color: #6B9E3E;
+      background-color: #FFFBEB;
     }
     .confirm-card.selected {
       border-color: #1E2421;
       background-color: #EBF5E0;
-      box-shadow: 3px 3px 0px #689F38;
+      box-shadow: 3px 3px 0px #6B9E3E;
     }
     .confirm-card.selected-warn {
       border-color: #1E2421;
@@ -184,9 +190,9 @@
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-meadow selection:text-white pb-16">
 
-  <!-- 頂部純淨診所掛號處識別列（無任何後台設定按鈕） -->
-  <header class="w-full bg-ink text-paper py-2.5 px-4 border-b-2 border-ink sticky top-0 z-30 shadow-sm">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2 text-xs sm:text-sm">
+  <!-- 頂部純淨診所掛號處識別列 ＋ 快速跳轉導覽列 -->
+  <header class="w-full bg-ink text-paper border-b-2 border-ink sticky top-0 z-30 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-center gap-2 font-bold tracking-wide truncate">
         <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-meadowBright text-ink border border-paper font-black text-xs shrink-0">＋</span>
         <span class="truncate">永和社區大學 × 街道醫學院｜實習醫生掛號處</span>
@@ -196,16 +202,26 @@
         開放掛號中
       </span>
     </div>
+
+    <!-- 一鍵跳轉導覽列 -->
+    <nav id="quickNavBar" aria-label="掛號區段導覽" class="bg-paperDark/95 text-ink border-t border-ink/15 px-3 py-1.5">
+      <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1 text-[11px] sm:text-xs font-black text-center">
+        <a href="#sec-intro" class="py-1 px-1 rounded-lg hover:bg-meadowLight hover:text-meadow transition truncate">門診資訊</a>
+        <a href="#sec-step1" class="py-1 px-1 rounded-lg hover:bg-meadowLight hover:text-meadow transition truncate">1. 初診動機</a>
+        <a href="#sec-step2" class="py-1 px-1 rounded-lg hover:bg-meadowLight hover:text-meadow transition truncate">2. 掛號資料</a>
+        <a href="#sec-step3" class="py-1 px-1 rounded-lg hover:bg-meadowLight hover:text-meadow transition truncate">3. 移動體檢</a>
+        <a href="#sec-step4" class="py-1 px-1 rounded-lg hover:bg-meadowLight hover:text-meadow transition truncate">4. 報到約定</a>
+      </div>
+    </nav>
   </header>
 
   <!-- 主內容容器 -->
   <main class="max-w-2xl mx-auto px-4 pt-6 sm:pt-8">
 
     <!-- ==================== 第 1 區段：封面與活動資訊 ==================== -->
-    <section class="medical-card overflow-hidden mb-6">
+    <section id="sec-intro" class="medical-card overflow-hidden mb-7 scroll-mt-24">
       <!-- 頂部手繪主視覺看板 -->
       <div class="bg-gradient-to-br from-skyTint/40 via-meadowLight/85 to-sunLight border-b-2 border-ink relative overflow-hidden px-5 pt-5 pb-5 sm:px-7">
-        <!-- 掛號牌徽章與梯次 -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <span class="inline-flex items-center gap-1.5 bg-white border-2 border-ink rounded-full px-3.5 py-1 text-xs font-black text-ink shadow-[2px_2px_0px_#1E2421]">
             <span class="w-2.5 h-2.5 rounded-full bg-meadowBright"></span>
@@ -235,19 +251,19 @@
           </div>
 
           <!-- 手繪聽診器與斑馬線小徽章 -->
-          <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center sm:self-auto">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center sm:self-auto pointer-events-none">
             <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-xs" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="街道醫學院聽診器徽章">
               <circle cx="70" cy="70" r="62" fill="#FFFFFF" stroke="#1E2421" stroke-width="3"/>
-              <circle cx="70" cy="70" r="55" stroke="#689F38" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle cx="70" cy="70" r="55" stroke="#6B9E3E" stroke-width="1.5" stroke-dasharray="4 4"/>
               <rect x="34" y="88" width="12" height="22" rx="3" fill="#F5C22B" stroke="#1E2421" stroke-width="2"/>
               <rect x="54" y="88" width="12" height="22" rx="3" fill="#F5C22B" stroke="#1E2421" stroke-width="2"/>
               <rect x="74" y="88" width="12" height="22" rx="3" fill="#F5C22B" stroke="#1E2421" stroke-width="2"/>
               <rect x="94" y="88" width="12" height="22" rx="3" fill="#F5C22B" stroke="#1E2421" stroke-width="2"/>
               <path d="M46 34V52C46 65.2548 56.7452 76 70 76C83.2548 76 94 65.2548 94 52V34" stroke="#1E2421" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M41 34H51" stroke="#689F38" stroke-width="5" stroke-linecap="round"/>
-              <path d="M89 34H99" stroke="#689F38" stroke-width="5" stroke-linecap="round"/>
+              <path d="M41 34H51" stroke="#6B9E3E" stroke-width="5" stroke-linecap="round"/>
+              <path d="M89 34H99" stroke="#6B9E3E" stroke-width="5" stroke-linecap="round"/>
               <path d="M70 76V84C70 89 76 92 84 88" stroke="#1E2421" stroke-width="3.5" stroke-linecap="round"/>
-              <circle cx="94" cy="82" r="13" fill="#A5DDF0" stroke="#1E2421" stroke-width="2.5"/>
+              <circle cx="94" cy="82" r="13" fill="#9AD6E8" stroke="#1E2421" stroke-width="2.5"/>
               <path d="M94 76V88M88 82H100" stroke="#1E2421" stroke-width="3" stroke-linecap="round"/>
               <path d="M24 88H116" stroke="#1E2421" stroke-width="2.5" stroke-linecap="round"/>
               <circle cx="36" cy="68" r="9" fill="#7CB342" stroke="#1E2421" stroke-width="2"/>
@@ -256,8 +272,8 @@
           </div>
         </div>
 
-        <!-- 純靜態內嵌手繪主視覺插畫（僅首頁顯示，無任何放大或替換功能） -->
-        <div id="heroIllustrationCard" class="mt-5 bg-white border-2 border-ink rounded-2xl p-3 sm:p-4 shadow-[4px_4px_0px_#1E2421]">
+        <!-- 內嵌靜態手繪主視覺插畫（純展示，無放大或替換功能） -->
+        <div class="mt-5 bg-white border-2 border-ink rounded-2xl p-3 sm:p-4 shadow-[4px_4px_0px_#1E2421] pointer-events-none">
           <div class="rounded-xl overflow-hidden border-2 border-ink/20 bg-white">
             <div class="w-full bg-white flex justify-center">
               <svg
@@ -268,16 +284,13 @@
                 role="img"
                 aria-label="一條街，可以有多少種生活？街道醫學院手繪主視覺插畫"
               >
-                <!-- 純白海報底紙 -->
                 <rect width="600" height="840" fill="#FFFFFF" />
-
-                <!-- 頂部天空粉藍橫幅 -->
-                <rect x="0" y="0" width="600" height="86" fill="#A5DDF0" />
+                <rect x="0" y="0" width="600" height="86" fill="#9AD6E8" />
                 <text
                   x="300"
                   y="56"
                   text-anchor="middle"
-                  fill="#689F38"
+                  fill="#6B9E3E"
                   font-family="'Zen Maru Gothic', 'Noto Sans TC', sans-serif"
                   font-weight="900"
                   font-size="34"
@@ -325,7 +338,7 @@
 
                 <!-- 左上黃色小花 -->
                 <g transform="translate(76, 336)">
-                  <path d="M0 0 V38 M0 24 L-12 16 M0 28 L12 20" stroke="#689F38" stroke-width="2.6" stroke-linecap="round" />
+                  <path d="M0 0 V38 M0 24 L-12 16 M0 28 L12 20" stroke="#6B9E3E" stroke-width="2.6" stroke-linecap="round" />
                   <circle cx="0" cy="-14" r="9" fill="#F5C22B" stroke="#1E2421" stroke-width="2" />
                   <circle cx="13" cy="-5" r="9" fill="#F5C22B" stroke="#1E2421" stroke-width="2" />
                   <circle cx="8" cy="10" r="9" fill="#F5C22B" stroke="#1E2421" stroke-width="2" />
@@ -511,7 +524,7 @@
                 <path d="M366 692 H588" stroke="#1E2421" stroke-width="2" stroke-linecap="round" />
 
                 <g transform="translate(546, 616)">
-                  <path d="M0 0 V30 M0 18 L-10 12 M0 22 L10 16" stroke="#689F38" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M0 0 V30 M0 18 L-10 12 M0 22 L10 16" stroke="#6B9E3E" stroke-width="2.4" stroke-linecap="round" />
                   <circle cx="0" cy="-12" r="8" fill="#F5C22B" stroke="#1E2421" stroke-width="1.8" />
                   <circle cx="11" cy="-4" r="8" fill="#F5C22B" stroke="#1E2421" stroke-width="1.8" />
                   <circle cx="7" cy="9" r="8" fill="#F5C22B" stroke="#1E2421" stroke-width="1.8" />
@@ -536,7 +549,7 @@
         </div>
       </div>
 
-      <!-- 活動資訊卡（無任何保證金文字） -->
+      <!-- 活動資訊卡 -->
       <div class="p-5 sm:p-7 bg-white space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div class="medical-subcard p-3.5 flex items-start gap-3">
@@ -578,9 +591,9 @@
           <div class="medical-subcard p-3.5 flex items-start gap-3">
             <span class="text-xl shrink-0">💰</span>
             <div>
-              <div class="text-xs font-black text-meadow">費用與保證金</div>
-              <div class="font-bold text-ink mt-0.5">免費（保證金 500 元）</div>
-              <div class="text-xs text-inkMuted mt-0.5">1/31 前至永和社大辦公室繳交，全程參與後現場全額退還</div>
+              <div class="text-xs font-black text-meadow">費用</div>
+              <div class="font-bold text-ink mt-0.5">免費（需繳交保證金 500 元）</div>
+              <div class="text-xs text-inkMuted mt-0.5">全程參與後現場全額退還</div>
             </div>
           </div>
         </div>
@@ -590,20 +603,21 @@
           <button
             type="button"
             id="toggleScheduleBtn"
+            onclick="window.toggleSchedule()"
             aria-expanded="false"
             class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-meadowLight/40 transition cursor-pointer"
           >
             <div class="flex items-center gap-2">
               <span class="text-base">🗓️</span>
-              <span class="text-xs sm:text-sm font-black text-ink">兩日實習流程一覽（點此展開內容）</span>
+              <span class="text-xs sm:text-sm font-black text-ink">兩日工作坊流程一覽（點此展開內容）</span>
             </div>
             <span id="scheduleChevron" class="text-xs font-black text-meadow shrink-0">展開 ▼</span>
           </button>
 
           <div id="scheduleBody" class="hidden px-4 pb-4 pt-1 border-t border-dashed border-ink/15 space-y-2.5 text-xs sm:text-sm">
             <div class="bg-white p-3 rounded-xl border border-ink/10">
-              <div class="font-black text-meadow">Day 1（2/20 六）10:00–16:00：街區聽診與實地踏查</div>
-              <p class="text-inkMuted mt-1 leading-relaxed">認識人本街道設計概念、走讀大新街周邊巷弄、記錄行人痛點與觀察。</p>
+              <div class="font-black text-meadow">Day 1（2/20 六）10:00–16:00：街區診斷與實地踏查</div>
+              <p class="text-inkMuted mt-1 leading-relaxed">認識人本街道概念、分組走讀大新街與周邊巷弄、記錄行人痛點與空間阻礙。</p>
             </div>
             <div class="bg-white p-3 rounded-xl border border-ink/10">
               <div class="font-black text-terracotta">Day 2（2/21 日）10:00–16:00：街道微整形設計實作</div>
@@ -614,45 +628,21 @@
       </div>
     </section>
 
-    <!-- ==================== 填寫進度與四步驟問診表單 ==================== -->
+    <!-- ==================== 單頁問診掛號表單（全部 4 步清晰呈現） ==================== -->
     <div id="formFlowWrapper">
-      <div class="mb-5 bg-white/95 border-2 border-ink rounded-2xl p-3.5 sm:p-4 shadow-[4px_4px_0px_#1E2421]">
-        <div class="flex items-center justify-between text-xs font-black mb-2">
-          <span id="stepIndicatorTitle" class="text-meadow">STEP 1 / 4｜初診主訴</span>
-          <span id="stepPercentText" class="text-inkMuted">已完成 25%</span>
-        </div>
-
-        <!-- 4 格分段進度條 -->
-        <div class="grid grid-cols-4 gap-2 mb-2.5">
-          <div id="seg1" class="h-2.5 rounded-full bg-meadow border border-ink transition-all"></div>
-          <div id="seg2" class="h-2.5 rounded-full bg-paperDark border border-ink/20 transition-all"></div>
-          <div id="seg3" class="h-2.5 rounded-full bg-paperDark border border-ink/20 transition-all"></div>
-          <div id="seg4" class="h-2.5 rounded-full bg-paperDark border border-ink/20 transition-all"></div>
-        </div>
-
-        <!-- 快速步驟標籤 -->
-        <div class="grid grid-cols-4 gap-1 text-[11px] sm:text-xs text-center font-bold">
-          <button type="button" data-step-tab="1" class="step-tab py-1 rounded-lg bg-meadowLight text-meadow font-black cursor-pointer">1. 初診動機</button>
-          <button type="button" data-step-tab="2" class="step-tab py-1 rounded-lg text-inkMuted cursor-pointer">2. 掛號資料</button>
-          <button type="button" data-step-tab="3" class="step-tab py-1 rounded-lg text-inkMuted cursor-pointer">3. 移動體檢</button>
-          <button type="button" data-step-tab="4" class="step-tab py-1 rounded-lg text-inkMuted cursor-pointer">4. 報到約定</button>
-        </div>
-      </div>
-
       <!-- 提示訊息框（取代原生 alert） -->
-      <div id="toastBox" role="alert" class="hidden mb-4 p-3.5 rounded-2xl border-2 border-ink bg-terracottaLight text-ink text-sm font-bold flex items-center justify-between gap-2 shadow-[3px_3px_0px_#D96B43]">
+      <div id="toastBox" role="alert" class="hidden mb-5 p-3.5 rounded-2xl border-2 border-ink bg-terracottaLight text-ink text-sm font-bold flex items-center justify-between gap-2 shadow-[3px_3px_0px_#D96B43]">
         <div class="flex items-center gap-2">
           <span class="text-base">⚠️</span>
           <span id="toastMessage">請完成必填欄位</span>
         </div>
-        <button type="button" id="closeToastBtn" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-ink/30 cursor-pointer shrink-0">知道了</button>
+        <button type="button" onclick="window.hideToast()" class="text-xs px-2.5 py-1 rounded-lg bg-white border border-ink/30 cursor-pointer shrink-0">知道了</button>
       </div>
 
-      <!-- 掛號單表單本體 -->
-      <form id="clinicForm" novalidate class="medical-card p-5 sm:p-7">
+      <form id="clinicForm" novalidate class="space-y-7">
 
-        <!-- ==================== 區段 2（Step 1）：初診主訴 ==================== -->
-        <div id="stepPanel1" class="space-y-6">
+        <!-- ==================== 第 2 區段：第一步・初診動機 ==================== -->
+        <section id="sec-step1" class="medical-card p-5 sm:p-7 space-y-6 scroll-mt-24">
           <div class="border-b-2 border-dashed border-ink/20 pb-3.5 flex items-center justify-between gap-2">
             <div>
               <span class="text-xs font-black text-terracotta uppercase tracking-wider">SECTION 01 / FIRST IMPRESSION</span>
@@ -663,51 +653,54 @@
 
           <!-- 第 1 題（必填，詳答，entry.415477954） -->
           <div>
-            <div class="flex items-baseline justify-between gap-2 mb-1">
-              <label for="q1Reason" class="block font-black text-ink text-base sm:text-lg">
-                1. 【初診主訴】是什麼原因讓你想參加「街道醫學院」？ <span class="text-terracotta">*</span>
-              </label>
-            </div>
+            <label for="q1_motivation" class="block font-black text-ink text-base sm:text-lg mb-1">
+              1. 【初診主訴】是什麼原因讓你想參加「街道醫學院」？ <span class="text-terracotta">*</span>
+            </label>
             <p class="text-xs sm:text-sm text-inkMuted mb-3 leading-relaxed">
-              不用寫很多，幾句話就好。例如：某條巷子總要閃車、推嬰兒車很辛苦、想為社區做點事，或單純好奇街道怎麼改造。
+              不用寫很多，幾句話就好。點選下方關鍵字標籤即可自動填入（再點一次可取消），或直接打字分享。
             </p>
 
-            <!-- 關鍵字靈感標籤按鈕（使用事件委派 + 直接綁定雙重確保 100% 可點擊） -->
-            <div class="mb-3" id="inspirationChipsContainer">
-              <div class="text-xs font-bold text-meadow mb-2">💡 點選下方關鍵字標籤，自動帶入初診主訴（可複選串接）：</div>
+            <!-- 第 1 題快捷標籤按鈕 -->
+            <div class="mb-3" data-chip-group="q1_motivation">
+              <div class="text-xs font-bold text-meadow mb-2">💡 點選關鍵字標籤帶入（可多選串接）：</div>
               <div class="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  class="chip-btn text-xs font-bold px-3 py-1.5 rounded-full"
-                  data-text="巷弄沒人行道要閃車"
+                  onclick="window.toggleTag(this, 'q1_motivation')"
+                  data-text="🚶 巷弄沒人行道要閃車"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🚶 巷弄沒人行道要閃車
                 </button>
                 <button
                   type="button"
-                  class="chip-btn text-xs font-bold px-3 py-1.5 rounded-full"
-                  data-text="推嬰兒車／牽小孩不好走"
+                  onclick="window.toggleTag(this, 'q1_motivation')"
+                  data-text="👶 推嬰兒車／牽小孩不好走"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   👶 推嬰兒車／牽小孩不好走
                 </button>
                 <button
                   type="button"
-                  class="chip-btn text-xs font-bold px-3 py-1.5 rounded-full"
-                  data-text="長輩散步過馬路很緊張"
+                  onclick="window.toggleTag(this, 'q1_motivation')"
+                  data-text="🧓 長輩散步過馬路很緊張"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🧓 長輩散步過馬路很緊張
                 </button>
                 <button
                   type="button"
-                  class="chip-btn text-xs font-bold px-3 py-1.5 rounded-full"
-                  data-text="想為永和社區盡一份力"
+                  onclick="window.toggleTag(this, 'q1_motivation')"
+                  data-text="🏘️ 想為永和社區盡一份力"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🏘️ 想為永和社區盡一份力
                 </button>
                 <button
                   type="button"
-                  class="chip-btn text-xs font-bold px-3 py-1.5 rounded-full"
-                  data-text="好奇街道空間怎麼改造"
+                  onclick="window.toggleTag(this, 'q1_motivation')"
+                  data-text="🔍 好奇街道空間怎麼改造"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🔍 好奇街道空間怎麼改造
                 </button>
@@ -715,9 +708,10 @@
             </div>
 
             <textarea
-              id="q1Reason"
+              id="q1_motivation"
               rows="4"
               required
+              oninput="window.syncTagsForInput('q1_motivation')"
               placeholder="點選上方關鍵字，或直接寫下你的觀察與想參加的原因..."
               class="w-full px-4 py-3.5 rounded-2xl border-2 border-ink/25 bg-paper/60 focus:bg-white focus:border-meadow text-ink text-sm sm:text-base leading-relaxed transition"
             ></textarea>
@@ -729,47 +723,52 @@
 
           <!-- 第 2 題（選填，簡答，entry.857309983） -->
           <div>
-            <label for="q2Spot" class="block font-black text-ink text-base sm:text-lg mb-1">
-              2. 你最想「診治」的一條街或一個地點是哪裡？（選填）
+            <label for="q2_location" class="block font-black text-ink text-base sm:text-lg mb-1">
+              2. 你最想「診治」的一條街或一個地點是哪裡？ <span class="text-xs font-bold text-inkMuted bg-paperDark px-2 py-0.5 rounded-full ml-1">選填</span>
             </label>
 
-            <!-- 第 2 題關鍵字靈感標籤按鈕 -->
-            <div class="mb-2.5" id="q2ChipsContainer">
-              <div class="text-xs font-bold text-meadow mb-2">📍 點選下方快捷標籤帶入地點（可多選串接，或直接輸入詳細路名）：</div>
+            <!-- 第 2 題快捷標籤按鈕（含互斥選項「我暫時沒有想到」） -->
+            <div class="mb-2.5" data-chip-group="q2_location">
+              <div class="text-xs font-bold text-meadow mb-2">📍 點選下方快捷標籤帶入地點（或直接輸入詳細路名）：</div>
               <div class="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q2_location')"
                   data-text="我暫時沒有想到"
                   data-exclusive="true"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🤔 我暫時沒有想到
                 </button>
                 <button
                   type="button"
-                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q2_location')"
                   data-text="學校旁邊"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🏫 學校旁邊
                 </button>
                 <button
                   type="button"
-                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q2_location')"
                   data-text="捷運站附近"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🚇 捷運站附近
                 </button>
                 <button
                   type="button"
-                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q2_location')"
                   data-text="大新街周邊巷弄"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🏘️ 大新街周邊巷弄
                 </button>
                 <button
                   type="button"
-                  class="chip-btn q2-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q2_location')"
                   data-text="市場／夜市口"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🏮 市場／夜市口
                 </button>
@@ -778,26 +777,16 @@
 
             <input
               type="text"
-              id="q2Spot"
+              id="q2_location"
+              oninput="window.syncTagsForInput('q2_location')"
               placeholder="例如：大新街巷口、樂華夜市周邊、每天接送小孩必經的轉角..."
               class="w-full px-4 py-3.5 rounded-xl border-2 border-ink/25 bg-paper/60 focus:bg-white focus:border-meadow text-ink text-sm sm:text-base font-medium transition"
             />
           </div>
+        </section>
 
-          <div class="pt-3 flex justify-end">
-            <button
-              type="button"
-              id="nextToStep2Btn"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-meadow hover:bg-meadow/90 text-white font-black px-7 py-4 rounded-2xl border-2 border-ink shadow-[4px_4px_0px_#1E2421] active:translate-y-0.5 transition cursor-pointer text-base"
-            >
-              <span>繼續下一步：填寫掛號資料</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- ==================== 區段 3（Step 2）：實習醫生掛號單 ==================== -->
-        <div id="stepPanel2" class="hidden space-y-6">
+        <!-- ==================== 第 3 區段：第二步・掛號資料 ==================== -->
+        <section id="sec-step2" class="medical-card p-5 sm:p-7 space-y-6 scroll-mt-24">
           <div class="border-b-2 border-dashed border-ink/20 pb-3.5 flex items-center justify-between gap-2">
             <div>
               <span class="text-xs font-black text-meadow uppercase tracking-wider">SECTION 02 / REGISTRATION</span>
@@ -808,12 +797,12 @@
 
           <!-- 第 3 題（必填，簡答，entry.841312802） -->
           <div>
-            <label for="q3Name" class="block font-black text-ink text-base mb-1.5">
+            <label for="q3_name" class="block font-black text-ink text-base mb-1.5">
               3. 你的名字（或大家平常怎麼稱呼你） <span class="text-terracotta">*</span>
             </label>
             <input
               type="text"
-              id="q3Name"
+              id="q3_name"
               required
               placeholder="例如：王小明 / 小美"
               class="w-full px-4 py-3.5 rounded-xl border-2 border-ink/25 bg-paper/60 focus:bg-white focus:border-meadow text-ink font-medium transition"
@@ -823,12 +812,12 @@
           <!-- 第 4 & 第 5 題（必填） -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="q4Phone" class="block font-black text-ink text-base mb-1.5">
+              <label for="q4_phone" class="block font-black text-ink text-base mb-1.5">
                 4. 聯絡手機（緊急聯絡用） <span class="text-terracotta">*</span>
               </label>
               <input
                 type="tel"
-                id="q4Phone"
+                id="q4_phone"
                 required
                 placeholder="0912-345-678"
                 class="w-full px-4 py-3.5 rounded-xl border-2 border-ink/25 bg-paper/60 focus:bg-white focus:border-meadow text-ink font-medium transition"
@@ -836,12 +825,12 @@
             </div>
 
             <div>
-              <label for="q5Email" class="block font-black text-ink text-base mb-1.5">
+              <label for="q5_email" class="block font-black text-ink text-base mb-1.5">
                 5. Email（寄送錄取通知與行前資訊） <span class="text-terracotta">*</span>
               </label>
               <input
                 type="email"
-                id="q5Email"
+                id="q5_email"
                 required
                 placeholder="name@example.com"
                 class="w-full px-4 py-3.5 rounded-xl border-2 border-ink/25 bg-paper/60 focus:bg-white focus:border-meadow text-ink font-medium transition"
@@ -857,27 +846,27 @@
             <p class="text-xs text-inkMuted mb-2.5">請選擇最符合你目前生活狀態的一項</p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="q6RelationGroup">
-              <button type="button" data-value="住在大新街附近（步行可達）" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3">
+              <button type="button" onclick="window.selectQ6(this)" data-value="住在大新街附近（步行可達）" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3">
                 <span class="text-xl shrink-0">🏠</span>
                 <span class="font-bold text-ink text-sm">住在大新街附近（步行可達）</span>
               </button>
 
-              <button type="button" data-value="住在永和其他地區" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3">
+              <button type="button" onclick="window.selectQ6(this)" data-value="住在永和其他地區" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3">
                 <span class="text-xl shrink-0">🏘️</span>
                 <span class="font-bold text-ink text-sm">住在永和其他地區</span>
               </button>
 
-              <button type="button" data-value="住在中和或其他鄰近區域" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3">
+              <button type="button" onclick="window.selectQ6(this)" data-value="住在中和或其他鄰近區域" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3">
                 <span class="text-xl shrink-0">🌉</span>
                 <span class="font-bold text-ink text-sm">住在中和或其他鄰近區域</span>
               </button>
 
-              <button type="button" data-value="在附近工作或上學" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3">
+              <button type="button" onclick="window.selectQ6(this)" data-value="在附近工作或上學" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3">
                 <span class="text-xl shrink-0">💼</span>
                 <span class="font-bold text-ink text-sm">在附近工作或上學</span>
               </button>
 
-              <button type="button" data-value="__other_option__" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3 sm:col-span-2">
+              <button type="button" onclick="window.selectQ6(this)" data-value="__other_option__" class="choice-card q6-btn rounded-2xl p-3.5 text-left flex items-center gap-3 sm:col-span-2">
                 <span class="text-xl shrink-0">✏️</span>
                 <span class="font-bold text-ink text-sm">其他</span>
               </button>
@@ -900,51 +889,31 @@
             </label>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="q7AgeGroup">
-              <button type="button" data-value="20 歲以下（青春觀察家）" class="choice-card q7-btn rounded-2xl p-3 text-center">
+              <button type="button" onclick="window.selectQ7(this)" data-value="20 歲以下（青春觀察家）" class="choice-card q7-btn rounded-2xl p-3 text-center">
                 <div class="font-black text-ink text-sm">20 歲以下</div>
                 <div class="text-[11px] text-meadow font-bold mt-0.5">青春觀察家</div>
               </button>
 
-              <button type="button" data-value="20～39 歲（青壯通勤族）" class="choice-card q7-btn rounded-2xl p-3 text-center">
+              <button type="button" onclick="window.selectQ7(this)" data-value="20～39 歲（青壯通勤族）" class="choice-card q7-btn rounded-2xl p-3 text-center">
                 <div class="font-black text-ink text-sm">20～39 歲</div>
                 <div class="text-[11px] text-meadow font-bold mt-0.5">青壯通勤族</div>
               </button>
 
-              <button type="button" data-value="40～65 歲（資深生活家）" class="choice-card q7-btn rounded-2xl p-3 text-center">
+              <button type="button" onclick="window.selectQ7(this)" data-value="40～65 歲（資深生活家）" class="choice-card q7-btn rounded-2xl p-3 text-center">
                 <div class="font-black text-ink text-sm">40～65 歲</div>
                 <div class="text-[11px] text-meadow font-bold mt-0.5">資深生活家</div>
               </button>
 
-              <button type="button" data-value="65 歲以上（樂齡散步達人）" class="choice-card q7-btn rounded-2xl p-3 text-center">
+              <button type="button" onclick="window.selectQ7(this)" data-value="65 歲以上（樂齡散步達人）" class="choice-card q7-btn rounded-2xl p-3 text-center">
                 <div class="font-black text-ink text-sm">65 歲以上</div>
                 <div class="text-[11px] text-meadow font-bold mt-0.5">樂齡散步達人</div>
               </button>
             </div>
           </div>
+        </section>
 
-          <div class="pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-            <button
-              type="button"
-              id="backToStep1Btn"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-white hover:bg-paperDark text-ink font-bold px-5 py-3.5 rounded-2xl border-2 border-ink/30 transition cursor-pointer text-sm sm:text-base"
-            >
-              <span>←</span>
-              <span>返回上一步</span>
-            </button>
-
-            <button
-              type="button"
-              id="nextToStep3Btn"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-meadow hover:bg-meadow/90 text-white font-black px-7 py-4 rounded-2xl border-2 border-ink shadow-[4px_4px_0px_#1E2421] active:translate-y-0.5 transition cursor-pointer text-base"
-            >
-              <span>繼續下一步：日常移動體檢</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- ==================== 區段 4（Step 3）：日常移動體檢 ==================== -->
-        <div id="stepPanel3" class="hidden space-y-6">
+        <!-- ==================== 第 4 區段：第三步・日常移動體檢 ==================== -->
+        <section id="sec-step3" class="medical-card p-5 sm:p-7 space-y-6 scroll-mt-24">
           <div class="border-b-2 border-dashed border-ink/20 pb-3.5 flex items-center justify-between gap-2">
             <div>
               <span class="text-xs font-black text-terracotta uppercase tracking-wider">SECTION 03 / MOBILITY CHECK</span>
@@ -968,6 +937,7 @@
                   type="checkbox"
                   name="q8Commute[]"
                   value="🚶 雙腳萬能（步行、推嬰兒車、拖菜籃）"
+                  onchange="window.syncQ8Commute()"
                   class="commute-checkbox-input q8-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
                 />
                 <span class="text-2xl shrink-0">🚶</span>
@@ -982,6 +952,7 @@
                   type="checkbox"
                   name="q8Commute[]"
                   value="🛵 機車穿梭族"
+                  onchange="window.syncQ8Commute()"
                   class="commute-checkbox-input q8-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
                 />
                 <span class="text-2xl shrink-0">🛵</span>
@@ -996,6 +967,7 @@
                   type="checkbox"
                   name="q8Commute[]"
                   value="🚗 汽車駕駛人"
+                  onchange="window.syncQ8Commute()"
                   class="commute-checkbox-input q8-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
                 />
                 <span class="text-2xl shrink-0">🚗</span>
@@ -1010,6 +982,7 @@
                   type="checkbox"
                   name="q8Commute[]"
                   value="🚌 捷運／公車轉乘族"
+                  onchange="window.syncQ8Commute()"
                   class="commute-checkbox-input q8-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
                 />
                 <span class="text-2xl shrink-0">🚌</span>
@@ -1024,6 +997,7 @@
                   type="checkbox"
                   name="q8Commute[]"
                   value="🚲 自行車／YouBike 騎士"
+                  onchange="window.syncQ8Commute()"
                   class="commute-checkbox-input q8-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
                 />
                 <span class="text-2xl shrink-0">🚲</span>
@@ -1039,6 +1013,7 @@
                   name="q8Commute[]"
                   value="__other_option__"
                   id="q8OtherCheckbox"
+                  onchange="window.syncQ8Commute()"
                   class="commute-checkbox-input q8-checkbox w-5 h-5 rounded border-2 border-ink/40 shrink-0"
                 />
                 <span class="text-2xl shrink-0">✨</span>
@@ -1061,43 +1036,47 @@
 
           <!-- 第 9 題（選填，詳答，entry.1455332543） -->
           <div>
-            <label for="q9Assist" class="block font-black text-ink text-base mb-1">
+            <label for="q9_support" class="block font-black text-ink text-base mb-1">
               9. 有沒有需要我們事先準備的協助？ <span class="text-xs font-bold text-inkMuted bg-paperDark px-2 py-0.5 rounded-full ml-1">選填</span>
             </label>
             <p class="text-xs text-inkMuted mb-2.5">
               例如：行動輔具、飲食禁忌、需攜伴同行的孩童等，若無需特別協助可留白。
             </p>
 
-            <!-- 第 9 題快速點擊標籤按鈕 -->
-            <div class="mb-2.5" id="q9ChipsContainer">
+            <!-- 第 9 題快捷標籤按鈕 -->
+            <div class="mb-2.5" data-chip-group="q9_support">
               <div class="text-xs font-bold text-meadow mb-2">🤝 點選下方快捷標籤帶入（或直接補充文字）：</div>
               <div class="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  class="chip-btn q9-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q9_support')"
                   data-text="無需特別協助"
                   data-exclusive="true"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   👌 無需特別協助
                 </button>
                 <button
                   type="button"
-                  class="chip-btn q9-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q9_support')"
                   data-text="需攜伴同行孩童"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🧒 需攜伴同行孩童
                 </button>
                 <button
                   type="button"
-                  class="chip-btn q9-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q9_support')"
                   data-text="素食／飲食禁忌"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   🥗 素食／飲食禁忌
                 </button>
                 <button
                   type="button"
-                  class="chip-btn q9-chip text-xs font-bold px-3 py-1.5 rounded-full"
+                  onclick="window.toggleTag(this, 'q9_support')"
                   data-text="無障礙／行動輔具需求"
+                  class="tag-btn text-xs font-bold px-3 py-1.5 rounded-full"
                 >
                   ♿ 無障礙／行動輔具需求
                 </button>
@@ -1105,36 +1084,17 @@
             </div>
 
             <textarea
-              id="q9Assist"
+              id="q9_support"
               rows="3"
+              oninput="window.syncTagsForInput('q9_support')"
               placeholder="若無特別需求可留白，有需要隨時告訴我們！"
               class="w-full px-4 py-3 rounded-2xl border-2 border-ink/25 bg-paper/60 focus:bg-white focus:border-meadow text-ink text-sm sm:text-base leading-relaxed transition"
             ></textarea>
           </div>
+        </section>
 
-          <div class="pt-3 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-            <button
-              type="button"
-              id="backToStep2Btn"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-white hover:bg-paperDark text-ink font-bold px-5 py-3.5 rounded-2xl border-2 border-ink/30 transition cursor-pointer text-sm sm:text-base"
-            >
-              <span>←</span>
-              <span>返回上一步</span>
-            </button>
-
-            <button
-              type="button"
-              id="nextToStep4Btn"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-meadow hover:bg-meadow/90 text-white font-black px-7 py-4 rounded-2xl border-2 border-ink shadow-[4px_4px_0px_#1E2421] active:translate-y-0.5 transition cursor-pointer text-base"
-            >
-              <span>繼續下一步：報到前的小約定</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- ==================== 區段 5（Step 4）：報到前的小約定 ==================== -->
-        <div id="stepPanel4" class="hidden space-y-6">
+        <!-- ==================== 第 5 區段：第四步・報到前的小約定 ==================== -->
+        <section id="sec-step4" class="medical-card p-5 sm:p-7 space-y-6 scroll-mt-24">
           <div class="border-b-2 border-dashed border-ink/20 pb-3.5 flex items-center justify-between gap-2">
             <div>
               <span class="text-xs font-black text-meadow uppercase tracking-wider">SECTION 04 / CONFIRMATION</span>
@@ -1143,7 +1103,7 @@
             <span class="text-3xl shrink-0">🤝</span>
           </div>
 
-          <!-- 【保證金繳交說明】資訊卡 -->
+          <!-- 醒目公告卡片：【保證金繳交說明】 -->
           <div class="rounded-2xl border-2 border-ink bg-sunLight p-4 sm:p-5 shadow-[4px_4px_0px_#F5C22B] space-y-2.5 text-sm leading-relaxed">
             <div class="flex items-center gap-2 font-display font-black text-base sm:text-lg text-ink">
               <span>💰</span>
@@ -1156,39 +1116,25 @@
               送出本報名表單後，請於 <strong class="underline decoration-terracotta decoration-2 underline-offset-2 font-black">2027 年 1 月 31 日（日）前</strong>，親至永和社區大學辦公室完成現場繳費，方視為正式報名成功。
             </p>
             <ul class="pt-1 space-y-1 text-xs sm:text-sm font-bold text-ink bg-white/85 rounded-xl p-3 border border-ink/15">
-              <li>• 辦公室服務時間： 週一至週五 15:00–22:00（國定假日休館）</li>
+              <li>• 辦公室服務時間：週一至週五 15:00–22:00（國定假日休館）</li>
               <li>• 活動聯絡人：陳小姐（02-29236464分機24）</li>
             </ul>
           </div>
 
           <!-- 第 10 題（必填，單選，entry.2094645189） -->
           <div class="p-4 rounded-2xl bg-paper/80 border border-ink/15 space-y-2.5">
-            <div class="font-black text-ink text-sm sm:text-base">
-              10. 我了解活動需兩日全程參與（2/20、2/21 各 10:00–16:00）。 <span class="text-terracotta">*</span>
+            <div class="font-black text-ink text-sm sm:text-base leading-snug">
+              10. 我了解活動需兩日全程參與（2/20、2/21 各 10:00–16:00），並同意於 2027/1/31 前至永和社大辦公室繳交 500 元保證金（全程參與後現場全額退還）。 <span class="text-terracotta">*</span>
             </div>
             <button
               type="button"
               id="q10ConfirmBtn"
+              onclick="window.toggleQ10()"
               data-value="我了解並確認可以"
               class="confirm-card w-full rounded-xl p-3.5 text-left flex items-center gap-3"
             >
-              <span id="q10CheckIcon" class="w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition">✓</span>
+              <span id="q10CheckIcon" class="w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition shrink-0">✓</span>
               <span class="font-black text-ink text-sm sm:text-base">我了解並確認可以</span>
-            </button>
-          </div>
-
-          <!-- 保證金閱讀確認勾選（前台必填確認） -->
-          <div class="p-4 rounded-2xl bg-paper/80 border border-ink/15 space-y-2.5">
-            <div class="font-black text-ink text-sm sm:text-base">
-              保證金規定確認 <span class="text-terracotta">*</span>
-            </div>
-            <button
-              type="button"
-              id="depositConfirmBtn"
-              class="confirm-card w-full rounded-xl p-3.5 text-left flex items-start gap-3"
-            >
-              <span id="depositCheckIcon" class="w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition shrink-0 mt-0.5">✓</span>
-              <span class="font-black text-ink text-sm sm:text-base leading-snug">我已詳閱並同意【保證金繳交說明】（於 2027/1/31 前至永和社大辦公室繳交 500 元保證金，全程參與後現場全額退還）</span>
             </button>
           </div>
 
@@ -1200,6 +1146,7 @@
             <div class="grid grid-cols-2 gap-2.5" id="q11PhotoGroup">
               <button
                 type="button"
+                onclick="window.selectQ11(this)"
                 data-value="同意"
                 class="confirm-card q11-btn rounded-xl p-3.5 text-center font-black text-ink text-sm sm:text-base"
               >
@@ -1207,6 +1154,7 @@
               </button>
               <button
                 type="button"
+                onclick="window.selectQ11(this)"
                 data-value="不同意"
                 class="confirm-card q11-btn rounded-xl p-3.5 text-center font-black text-ink text-sm sm:text-base"
               >
@@ -1215,30 +1163,22 @@
             </div>
           </div>
 
-          <!-- 上一步 & 最後送出大按鈕 -->
-          <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-            <button
-              type="button"
-              id="backToStep3Btn"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-white hover:bg-paperDark text-ink font-bold px-5 py-4 rounded-2xl border-2 border-ink/30 transition cursor-pointer text-sm sm:text-base"
-            >
-              <span>←</span>
-              <span>返回上一步</span>
-            </button>
-
+          <!-- 最後送出大按鈕 -->
+          <div class="pt-2">
             <button
               type="submit"
               id="submitBtn"
-              class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta/90 text-white font-black px-8 py-4 rounded-2xl border-2 border-ink shadow-[5px_5px_0px_#1E2421] active:translate-y-0.5 transition cursor-pointer text-base sm:text-lg"
+              class="w-full inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta/90 text-white font-black px-8 py-4 rounded-2xl border-2 border-ink shadow-[5px_5px_0px_#1E2421] active:translate-y-0.5 transition cursor-pointer text-base sm:text-lg"
             >
               <span>🩺 完成掛號，送出報名單</span>
             </button>
           </div>
-        </div>
+        </section>
+
       </form>
     </div>
 
-    <!-- ==================== 完成頁面（送出後顯示） ==================== -->
+    <!-- ==================== 完成頁面（送出後顯示「實習醫生掛號回條」） ==================== -->
     <section id="receiptSection" class="hidden">
       <div class="medical-card overflow-hidden relative">
         <!-- 回條頂部深墨看板 -->
@@ -1248,7 +1188,7 @@
               <span class="text-[11px] font-black tracking-widest uppercase bg-meadow text-white px-2.5 py-0.5 rounded-full">
                 CLINIC REGISTRATION RECEIPT
               </span>
-              <h2 class="font-display text-xl sm:text-2xl font-black mt-1.5">🩺 報名完成！歡迎加入「街道醫學院」！</h2>
+              <h2 class="font-display text-xl sm:text-2xl font-black mt-1.5">🩺 實習醫生掛號回條</h2>
             </div>
             <div class="text-3xl sm:text-4xl shrink-0">🏥</div>
           </div>
@@ -1257,7 +1197,7 @@
         <!-- 回條本體 -->
         <div class="p-6 sm:p-8 bg-[#FFFDF9] relative">
           <!-- 紅色圓形診所印章：「報名完成」 -->
-          <div class="stamp-badge absolute top-5 right-4 sm:top-6 sm:right-7 w-24 h-24 sm:w-28 sm:h-28 flex flex-col items-center justify-center text-center pointer-events-none select-none bg-[#FFFDF9]/90 z-10">
+          <div class="stamp-badge absolute top-5 right-4 sm:top-6 sm:right-7 w-24 h-24 sm:w-28 sm:h-28 flex flex-col items-center justify-center text-center pointer-events-none select-none bg-[#FFFDF9]/95 z-10">
             <span class="text-[10px] font-black tracking-widest">永和社大</span>
             <span class="text-base sm:text-lg font-black leading-tight my-1">報名完成</span>
             <span class="text-[9px] font-bold">1/31 公布名單</span>
@@ -1265,10 +1205,16 @@
 
           <!-- 完成說明文案 -->
           <div class="pr-24 sm:pr-32 space-y-2.5 text-sm sm:text-base text-ink leading-relaxed">
-            <p class="font-bold">
-              我們已收到你的報名資料。請於 <strong class="text-terracotta font-black">2027/1/31（日）前</strong>親至永和社大辦公室完成 <strong class="font-black">500 元保證金</strong>繳費（週一至週五 15:00–22:00，聯絡人陳小姐 02-29236464 分機 24），並將於 <span class="underline decoration-sunYellow decoration-4 underline-offset-2 font-black">1/31 公布錄取名單</span>。
+            <p class="font-black text-meadow text-base sm:text-lg">
+              歡迎加入「街道醫學院」！
             </p>
-            <p class="font-black text-terracotta text-base sm:text-lg">
+            <p class="font-bold">
+              <span class="underline decoration-sunYellow decoration-4 underline-offset-2 font-black">1/31 公布錄取名單</span>（請記得於 <strong class="text-terracotta font-black">2027/1/31 前</strong>親至永和社大辦公室繳交 <strong class="font-black">500 元保證金</strong>完成正式報名）。
+            </p>
+            <p class="text-xs sm:text-sm text-inkMuted font-medium">
+              永和社大辦公室服務時間：週一至週五 15:00–22:00（聯絡人：陳小姐 02-29236464 分機 24）
+            </p>
+            <p class="font-black text-terracotta text-base sm:text-lg pt-1">
               2/20 大新光明市民活動中心見！
             </p>
           </div>
@@ -1314,6 +1260,7 @@
             <button
               type="button"
               id="resetFormBtn"
+              onclick="window.resetClinicForm()"
               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black bg-paper hover:bg-paperDark text-ink border-2 border-ink/25 px-4 py-2.5 rounded-xl transition cursor-pointer"
             >
               <span>← 填寫下一位實習醫生報名</span>
@@ -1337,7 +1284,7 @@
     <p>新北市永和區大新街 45 巷 1 之 1 號（大新光明市民活動中心）</p>
   </footer>
 
-  <!-- 隱形 iframe 與背景 POST 表單（跨網域穩定寫入 Google 表單且不跳轉離開頁面） -->
+  <!-- 隱形 iframe 與背景 POST 表單（跨網域靜默寫入 Google 表單且不跳轉離開頁面） -->
   <iframe name="hidden_gform_iframe" id="hidden_gform_iframe" class="hidden" title="Google Form Background Submit"></iframe>
   <form
     id="hiddenGoogleForm"
@@ -1349,10 +1296,9 @@
 
   <script>
     // =========================================================================
-    // 正式 Google 表單背景串接設定（直接寫死，testMode: false）
+    // 正式 Google 表單背景串接設定（直接寫死 11 組 entry 欄位編號）
     // =========================================================================
-    const GFORM_CONFIG = {
-      testMode: false,
+    window.GFORM_CONFIG = {
       formActionUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdqFEZgsI6PSFHaqGO6JeJ0UPhBhNHlTJ57idcvTS4sJ99trA/formResponse',
       entries: {
         q1Reason: 'entry.415477954',
@@ -1369,151 +1315,129 @@
       }
     };
 
-    // 表單互動狀態
-    const state = {
-      currentStep: 1,
-      maxReachedStep: 1,
+    // 全域表單狀態
+    window.clinicState = {
       q6Relation: '',
       q7Age: '',
       q8Commute: [],
       q10Agreed: false,
-      depositAgreed: false,
       q11Photo: ''
     };
 
     // =========================================================================
     // 提示訊息框控制（取代原生 alert）
     // =========================================================================
-    const toastBox = document.getElementById('toastBox');
-    const toastMessage = document.getElementById('toastMessage');
+    window.showToast = function (msg) {
+      try {
+        const toastBox = document.getElementById('toastBox');
+        const toastMessage = document.getElementById('toastMessage');
+        if (!toastBox || !toastMessage) return;
+        toastMessage.textContent = msg;
+        toastBox.classList.remove('hidden');
+        toastBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        console.error('showToast error:', err);
+      }
+    };
 
-    function showToast(msg) {
-      toastMessage.textContent = msg;
-      toastBox.classList.remove('hidden');
-      toastBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    function hideToast() {
-      toastBox.classList.add('hidden');
-    }
-
-    document.getElementById('closeToastBtn').addEventListener('click', hideToast);
-
-    // =========================================================================
-    // 兩日實習流程展開／收合
-    // =========================================================================
-    const toggleScheduleBtn = document.getElementById('toggleScheduleBtn');
-    const scheduleBody = document.getElementById('scheduleBody');
-    const scheduleChevron = document.getElementById('scheduleChevron');
-
-    toggleScheduleBtn.addEventListener('click', () => {
-      const isHidden = scheduleBody.classList.contains('hidden');
-      scheduleBody.classList.toggle('hidden', !isHidden);
-      toggleScheduleBtn.setAttribute('aria-expanded', String(isHidden));
-      scheduleChevron.textContent = isHidden ? '收合 ▲' : '展開 ▼';
-    });
+    window.hideToast = function () {
+      try {
+        const toastBox = document.getElementById('toastBox');
+        if (toastBox) toastBox.classList.add('hidden');
+      } catch (err) {
+        console.error('hideToast error:', err);
+      }
+    };
 
     // =========================================================================
-    // 第 1 題：初診主訴與關鍵字靈感標籤（事件委派 + 直接綁定雙重保障）
+    // 兩日工作坊流程展開／收合
     // =========================================================================
-    const q1Reason = document.getElementById('q1Reason');
-    const q1CharCount = document.getElementById('q1CharCount');
-    const q1ChipButtons = document.querySelectorAll('#inspirationChipsContainer .chip-btn');
+    window.toggleSchedule = function () {
+      try {
+        const toggleScheduleBtn = document.getElementById('toggleScheduleBtn');
+        const scheduleBody = document.getElementById('scheduleBody');
+        const scheduleChevron = document.getElementById('scheduleChevron');
+        if (!toggleScheduleBtn || !scheduleBody || !scheduleChevron) return;
 
-    function syncChipActiveStates() {
-      const currentVal = q1Reason.value;
-      q1CharCount.textContent = `已輸入 ${currentVal.trim().length} 字`;
-      q1ChipButtons.forEach(btn => {
-        const phrase = btn.getAttribute('data-text') || '';
-        if (phrase && currentVal.includes(phrase)) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
+        const isHidden = scheduleBody.classList.contains('hidden');
+        scheduleBody.classList.toggle('hidden', !isHidden);
+        toggleScheduleBtn.setAttribute('aria-expanded', String(isHidden));
+        scheduleChevron.textContent = isHidden ? '收合 ▲' : '展開 ▼';
+      } catch (err) {
+        console.error('toggleSchedule error:', err);
+      }
+    };
+
+    // =========================================================================
+    // 核心快捷標籤切換函式：window.toggleTag(btn, targetInputId)
+    // 支援一般串接移除（Q1）與互斥切換（Q2「我暫時沒有想到」、Q9「無需特別協助」）
+    // =========================================================================
+    window.syncTagsForInput = function (targetInputId) {
+      try {
+        const inputEl = document.getElementById(targetInputId);
+        if (!inputEl) return;
+
+        const currentVal = inputEl.value || '';
+        if (targetInputId === 'q1_motivation') {
+          const counter = document.getElementById('q1CharCount');
+          if (counter) counter.textContent = `已輸入 ${currentVal.trim().length} 字`;
         }
-      });
-    }
 
-    function handleQ1ChipClick(btn) {
-      hideToast();
-      const phrase = (btn.getAttribute('data-text') || '').trim();
-      if (!phrase) return;
+        const groupEl = document.querySelector(`[data-chip-group="${targetInputId}"]`);
+        if (!groupEl) return;
 
-      const existing = q1Reason.value.trim();
-      if (!existing) {
-        q1Reason.value = phrase;
-      } else if (!existing.includes(phrase)) {
-        const endsWithPunctuation = /[，、。！？!?,]$/.test(existing);
-        q1Reason.value = endsWithPunctuation ? `${existing}${phrase}` : `${existing}、${phrase}`;
-      }
-
-      q1Reason.dispatchEvent(new Event('input', { bubbles: true }));
-      q1Reason.focus();
-    }
-
-    q1ChipButtons.forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        handleQ1ChipClick(btn);
-      });
-    });
-
-    document.getElementById('inspirationChipsContainer').addEventListener('click', e => {
-      const targetBtn = e.target.closest('.chip-btn');
-      if (targetBtn && !e.defaultPrevented) {
-        handleQ1ChipClick(targetBtn);
-      }
-    });
-
-    q1Reason.addEventListener('input', () => {
-      hideToast();
-      syncChipActiveStates();
-    });
-
-    // =========================================================================
-    // 通用互斥／多選關鍵字標籤綁定（用於第 2 題地點與第 9 題事先準備協助）
-    // =========================================================================
-    function bindSmartChipField({ inputEl, containerEl, chipSelector }) {
-      const chips = containerEl.querySelectorAll(chipSelector);
-
-      function syncStates() {
-        const val = inputEl.value.trim();
+        const chips = groupEl.querySelectorAll('.tag-btn');
         chips.forEach(chip => {
           const phrase = (chip.getAttribute('data-text') || '').trim();
-          if (phrase && val.includes(phrase)) {
+          if (phrase && currentVal.includes(phrase)) {
             chip.classList.add('active');
           } else {
             chip.classList.remove('active');
           }
         });
+      } catch (err) {
+        console.error('syncTagsForInput error:', err);
       }
+    };
 
-      function onChipSelect(chip) {
-        hideToast();
-        const phrase = (chip.getAttribute('data-text') || '').trim();
-        const isExclusive = chip.getAttribute('data-exclusive') === 'true';
+    window.toggleTag = function (btn, targetInputId) {
+      try {
+        window.hideToast();
+        if (!btn || !targetInputId) return;
+
+        const inputEl = document.getElementById(targetInputId);
+        if (!inputEl) return;
+
+        const phrase = (btn.getAttribute('data-text') || '').trim();
+        const isExclusive = btn.getAttribute('data-exclusive') === 'true';
         if (!phrase) return;
 
+        const groupEl = document.querySelector(`[data-chip-group="${targetInputId}"]`);
+        const exclusivePhrases = groupEl
+          ? Array.from(groupEl.querySelectorAll('.tag-btn[data-exclusive="true"]')).map(c =>
+              (c.getAttribute('data-text') || '').trim()
+            )
+          : [];
+
+        // 將現有內容以頓號拆解（同時保留使用者自行輸入的文字）
         let parts = inputEl.value
           .split('、')
           .map(s => s.trim())
           .filter(Boolean);
 
-        const exclusivePhrases = Array.from(chips)
-          .filter(c => c.getAttribute('data-exclusive') === 'true')
-          .map(c => (c.getAttribute('data-text') || '').trim());
-
         if (isExclusive) {
-          // 若已選取則切換取消，否則清除其他項目只保留互斥項目
+          // 互斥選項：若已選取則取消，否則清空其他項目並只填入此互斥選項
           if (parts.length === 1 && parts[0] === phrase) {
             parts = [];
           } else {
             parts = [phrase];
           }
         } else {
-          // 移除互斥選項（例如「我暫時沒有想到」或「無需特別協助」）
+          // 一般標籤：先移除任何互斥選項（例如「我暫時沒有想到」或「無需特別協助」）
           parts = parts.filter(p => !exclusivePhrases.includes(p));
+
           if (parts.includes(phrase)) {
+            // 再次點擊則移除該字串
             parts = parts.filter(p => p !== phrase);
           } else {
             parts.push(phrase);
@@ -1521,429 +1445,359 @@
         }
 
         inputEl.value = parts.join('、');
-        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
-        inputEl.focus();
+        window.syncTagsForInput(targetInputId);
+      } catch (err) {
+        console.error('toggleTag error:', err);
       }
+    };
 
-      chips.forEach(chip => {
-        chip.addEventListener('click', e => {
-          e.preventDefault();
-          e.stopPropagation();
-          onChipSelect(chip);
-        });
-      });
+    // =========================================================================
+    // 第 6 題：你與永和的關係（單選 ＋ 其他文字框）
+    // =========================================================================
+    window.selectQ6 = function (btn) {
+      try {
+        window.hideToast();
+        const q6Btns = document.querySelectorAll('.q6-btn');
+        q6Btns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
 
-      containerEl.addEventListener('click', e => {
-        const targetChip = e.target.closest(chipSelector);
-        if (targetChip && !e.defaultPrevented) {
-          onChipSelect(targetChip);
+        const val = btn.getAttribute('data-value') || '';
+        window.clinicState.q6Relation = val;
+
+        const q6OtherWrap = document.getElementById('q6OtherWrap');
+        const q6OtherInput = document.getElementById('q6OtherInput');
+        if (val === '__other_option__') {
+          q6OtherWrap.classList.remove('hidden');
+          q6OtherInput.focus();
+        } else {
+          q6OtherWrap.classList.add('hidden');
         }
-      });
-
-      inputEl.addEventListener('input', () => {
-        hideToast();
-        syncStates();
-      });
-
-      return { syncStates };
-    }
-
-    const q2SpotControl = bindSmartChipField({
-      inputEl: document.getElementById('q2Spot'),
-      containerEl: document.getElementById('q2ChipsContainer'),
-      chipSelector: '.q2-chip'
-    });
-
-    const q9AssistControl = bindSmartChipField({
-      inputEl: document.getElementById('q9Assist'),
-      containerEl: document.getElementById('q9ChipsContainer'),
-      chipSelector: '.q9-chip'
-    });
-    }
-
-    function handleChipClick(btn) {
-      hideToast();
-      const phrase = (btn.getAttribute('data-text') || '').trim();
-      if (!phrase) return;
-
-      const existing = q1Reason.value.trim();
-      if (!existing) {
-        q1Reason.value = phrase;
-      } else if (!existing.includes(phrase)) {
-        // 若已有文字則以頓號串接，避免重複加入同一句
-        const endsWithPunctuation = /[，、。！？!?,]$/.test(existing);
-        q1Reason.value = endsWithPunctuation ? `${existing}${phrase}` : `${existing}、${phrase}`;
+      } catch (err) {
+        console.error('selectQ6 error:', err);
       }
-
-      // 觸發 input 事件更新字數與清除錯誤提示
-      q1Reason.dispatchEvent(new Event('input', { bubbles: true }));
-      q1Reason.focus();
-    }
-
-    // 1. 直接綁定在每個標籤按鈕上
-    chipButtons.forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        handleChipClick(btn);
-      });
-    });
-
-    // 2. 同時在容器層級做事件委派備援
-    document.getElementById('inspirationChipsContainer').addEventListener('click', e => {
-      const targetBtn = e.target.closest('.chip-btn');
-      if (targetBtn && !e.defaultPrevented) {
-        handleChipClick(targetBtn);
-      }
-    });
-
-    q1Reason.addEventListener('input', () => {
-      hideToast();
-      syncChipActiveStates();
-    });
+    };
 
     // =========================================================================
-    // 第 10、保證金確認、第 11 題：報到前的小約定確認卡
+    // 第 7 題：你的世代區間（單選）
     // =========================================================================
-    const q10ConfirmBtn = document.getElementById('q10ConfirmBtn');
-    const q10CheckIcon = document.getElementById('q10CheckIcon');
-
-    q10ConfirmBtn.addEventListener('click', () => {
-      hideToast();
-      state.q10Agreed = !state.q10Agreed;
-      q10ConfirmBtn.classList.toggle('selected', state.q10Agreed);
-      if (state.q10Agreed) {
-        q10CheckIcon.classList.remove('text-transparent', 'bg-white');
-        q10CheckIcon.classList.add('text-white', 'bg-meadow', 'border-ink');
-      } else {
-        q10CheckIcon.classList.add('text-transparent', 'bg-white');
-        q10CheckIcon.classList.remove('text-white', 'bg-meadow', 'border-ink');
+    window.selectQ7 = function (btn) {
+      try {
+        window.hideToast();
+        const q7Btns = document.querySelectorAll('.q7-btn');
+        q7Btns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        window.clinicState.q7Age = btn.getAttribute('data-value') || '';
+      } catch (err) {
+        console.error('selectQ7 error:', err);
       }
-    });
+    };
 
-    const depositConfirmBtn = document.getElementById('depositConfirmBtn');
-    const depositCheckIcon = document.getElementById('depositCheckIcon');
+    // =========================================================================
+    // 第 8 題：原生複選核取方塊同步卡片高亮與「其他」輸入框
+    // =========================================================================
+    window.syncQ8Commute = function () {
+      try {
+        window.hideToast();
+        const checkboxes = document.querySelectorAll('.q8-checkbox');
+        const selected = [];
 
-    depositConfirmBtn.addEventListener('click', () => {
-      hideToast();
-      state.depositAgreed = !state.depositAgreed;
-      depositConfirmBtn.classList.toggle('selected', state.depositAgreed);
-      if (state.depositAgreed) {
-        depositCheckIcon.classList.remove('text-transparent', 'bg-white');
-        depositCheckIcon.classList.add('text-white', 'bg-meadow', 'border-ink');
-      } else {
-        depositCheckIcon.classList.add('text-transparent', 'bg-white');
-        depositCheckIcon.classList.remove('text-white', 'bg-meadow', 'border-ink');
+        checkboxes.forEach(cb => {
+          const card = cb.closest('.q8-card');
+          if (cb.checked) {
+            selected.push(cb.value);
+            if (card) card.classList.add('selected');
+          } else {
+            if (card) card.classList.remove('selected');
+          }
+        });
+
+        window.clinicState.q8Commute = selected;
+
+        const q8OtherCheckbox = document.getElementById('q8OtherCheckbox');
+        const q8OtherWrap = document.getElementById('q8OtherWrap');
+        const q8OtherInput = document.getElementById('q8OtherInput');
+
+        if (q8OtherCheckbox && q8OtherCheckbox.checked) {
+          q8OtherWrap.classList.remove('hidden');
+          if (document.activeElement !== q8OtherInput) {
+            q8OtherInput.focus();
+          }
+        } else if (q8OtherWrap) {
+          q8OtherWrap.classList.add('hidden');
+        }
+      } catch (err) {
+        console.error('syncQ8Commute error:', err);
       }
-    });
+    };
 
-    const q11Btns = document.querySelectorAll('.q11-btn');
-    q11Btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        hideToast();
+    // =========================================================================
+    // 第 10 題 & 第 11 題：報到前的小約定
+    // =========================================================================
+    window.toggleQ10 = function () {
+      try {
+        window.hideToast();
+        const btn = document.getElementById('q10ConfirmBtn');
+        const icon = document.getElementById('q10CheckIcon');
+        window.clinicState.q10Agreed = !window.clinicState.q10Agreed;
+
+        btn.classList.toggle('selected', window.clinicState.q10Agreed);
+        if (window.clinicState.q10Agreed) {
+          icon.classList.remove('text-transparent', 'bg-white');
+          icon.classList.add('text-white', 'bg-meadow', 'border-ink');
+        } else {
+          icon.classList.add('text-transparent', 'bg-white');
+          icon.classList.remove('text-white', 'bg-meadow', 'border-ink');
+        }
+      } catch (err) {
+        console.error('toggleQ10 error:', err);
+      }
+    };
+
+    window.selectQ11 = function (btn) {
+      try {
+        window.hideToast();
+        const q11Btns = document.querySelectorAll('.q11-btn');
         q11Btns.forEach(b => b.classList.remove('selected', 'selected-warn'));
-        state.q11Photo = btn.getAttribute('data-value') || '';
-        if (state.q11Photo === '同意') {
+        const val = btn.getAttribute('data-value') || '';
+        window.clinicState.q11Photo = val;
+
+        if (val === '同意') {
           btn.classList.add('selected');
         } else {
           btn.classList.add('selected-warn');
         }
-      });
-    });
-
-    // =========================================================================
-    // 4 步驟進度條與當區驗證
-    // =========================================================================
-    const stepTitles = {
-      1: 'STEP 1 / 4｜初診主訴',
-      2: 'STEP 2 / 4｜實習醫生掛號單',
-      3: 'STEP 3 / 4｜日常移動體檢',
-      4: 'STEP 4 / 4｜報到前的小約定'
+      } catch (err) {
+        console.error('selectQ11 error:', err);
+      }
     };
 
-    function goToStep(stepNum) {
-      hideToast();
-      state.currentStep = stepNum;
-      if (stepNum > state.maxReachedStep) {
-        state.maxReachedStep = stepNum;
-      }
-
-      for (let i = 1; i <= 4; i++) {
-        const panel = document.getElementById(`stepPanel${i}`);
-        panel.classList.toggle('hidden', i !== stepNum);
-
-        const seg = document.getElementById(`seg${i}`);
-        if (i <= stepNum) {
-          seg.className = 'h-2.5 rounded-full bg-meadow border border-ink transition-all';
-        } else {
-          seg.className = 'h-2.5 rounded-full bg-paperDark border border-ink/20 transition-all';
+    // =========================================================================
+    // 頂層 document click 事件委派雙重備援
+    // =========================================================================
+    document.addEventListener('click', function (e) {
+      try {
+        const tagBtn = e.target.closest('.tag-btn');
+        if (tagBtn && !tagBtn.getAttribute('onclick')) {
+          const groupEl = tagBtn.closest('[data-chip-group]');
+          if (groupEl) {
+            window.toggleTag(tagBtn, groupEl.getAttribute('data-chip-group'));
+          }
         }
+      } catch (err) {
+        console.error('document click delegation error:', err);
       }
-
-      document.querySelectorAll('.step-tab').forEach(tab => {
-        const tStep = Number(tab.getAttribute('data-step-tab'));
-        if (tStep === stepNum) {
-          tab.className = 'step-tab py-1 rounded-lg bg-meadowLight text-meadow font-black cursor-pointer';
-        } else if (tStep <= state.maxReachedStep) {
-          tab.className = 'step-tab py-1 rounded-lg text-ink font-bold hover:bg-paper cursor-pointer';
-        } else {
-          tab.className = 'step-tab py-1 rounded-lg text-inkMuted cursor-pointer';
-        }
-      });
-
-      document.getElementById('stepIndicatorTitle').textContent = stepTitles[stepNum];
-      document.getElementById('stepPercentText').textContent = `已完成 ${stepNum * 25}%`;
-      document.getElementById('formFlowWrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function validateStep1() {
-      if (!q1Reason.value.trim()) {
-        q1Reason.focus();
-        showToast('請先填寫【初診主訴】，或點選上方關鍵字標籤分享你想參加的原因！');
-        return false;
-      }
-      return true;
-    }
-
-    function validateStep2() {
-      const name = document.getElementById('q3Name').value.trim();
-      const phone = document.getElementById('q4Phone').value.trim();
-      const email = document.getElementById('q5Email').value.trim();
-
-      if (!name) {
-        document.getElementById('q3Name').focus();
-        showToast('請填寫你的名字（或大家平常怎麼稱呼你）！');
-        return false;
-      }
-      if (!phone) {
-        document.getElementById('q4Phone').focus();
-        showToast('請填寫聯絡手機（緊急聯絡用）！');
-        return false;
-      }
-      if (!email || !email.includes('@')) {
-        document.getElementById('q5Email').focus();
-        showToast('請填寫正確的 Email 電子信箱！');
-        return false;
-      }
-      if (!state.q6Relation) {
-        showToast('請選擇「你與永和的關係是？」！');
-        return false;
-      }
-      if (state.q6Relation === '__other_option__' && !q6OtherInput.value.trim()) {
-        q6OtherInput.focus();
-        showToast('請在文字框中填寫你與永和的關係！');
-        return false;
-      }
-      if (!state.q7Age) {
-        showToast('請選擇你的世代區間！');
-        return false;
-      }
-      return true;
-    }
-
-    function validateStep3() {
-      if (state.q8Commute.length === 0) {
-        showToast('請至少勾選一項你平常在城市裡的移動方式！');
-        return false;
-      }
-      if (state.q8Commute.includes('__other_option__') && !q8OtherInput.value.trim()) {
-        q8OtherInput.focus();
-        showToast('請填寫你的「其他」移動方式！');
-        return false;
-      }
-      return true;
-    }
-
-    document.getElementById('nextToStep2Btn').addEventListener('click', () => {
-      if (validateStep1()) goToStep(2);
-    });
-    document.getElementById('backToStep1Btn').addEventListener('click', () => goToStep(1));
-
-    document.getElementById('nextToStep3Btn').addEventListener('click', () => {
-      if (validateStep2()) goToStep(3);
-    });
-    document.getElementById('backToStep2Btn').addEventListener('click', () => goToStep(2));
-
-    document.getElementById('nextToStep4Btn').addEventListener('click', () => {
-      if (validateStep3()) goToStep(4);
-    });
-    document.getElementById('backToStep3Btn').addEventListener('click', () => goToStep(3));
-
-    document.querySelectorAll('.step-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = Number(tab.getAttribute('data-step-tab'));
-        if (target === state.currentStep) return;
-        if (target < state.currentStep) {
-          goToStep(target);
-          return;
-        }
-        if (target >= 2 && !validateStep1()) return;
-        if (target >= 3 && !validateStep2()) return;
-        if (target >= 4 && !validateStep3()) return;
-        goToStep(target);
-      });
     });
 
     // =========================================================================
     // 背景靜默 POST 提交至 Google 表單（隱形 iframe，不跳轉離開頁面）
     // =========================================================================
-    function submitBackgroundToGoogleForms(data) {
-      const hiddenForm = document.getElementById('hiddenGoogleForm');
-      hiddenForm.action = GFORM_CONFIG.formActionUrl;
-      hiddenForm.innerHTML = '';
-
-      const entries = GFORM_CONFIG.entries;
-
-      const addHiddenInput = (name, val) => {
-        if (!name || val === undefined || val === null || val === '') return;
-        const inp = document.createElement('input');
-        inp.type = 'hidden';
-        inp.name = name;
-        inp.value = val;
-        hiddenForm.appendChild(inp);
-      };
-
-      // 第 1～5 題
-      addHiddenInput(entries.q1Reason, data.q1Reason);
-      addHiddenInput(entries.q2Spot, data.q2Spot);
-      addHiddenInput(entries.q3Name, data.q3Name);
-      addHiddenInput(entries.q4Phone, data.q4Phone);
-      addHiddenInput(entries.q5Email, data.q5Email);
-
-      // 第 6 題：你與永和的關係（支援 __other_option__）
-      if (data.q6IsOther) {
-        addHiddenInput(entries.q6Relation, '__other_option__');
-        addHiddenInput(`${entries.q6Relation}.other_option_response`, data.q6OtherText);
-      } else {
-        addHiddenInput(entries.q6Relation, data.q6Display);
-      }
-
-      // 第 7 題：你的世代區間
-      addHiddenInput(entries.q7Age, data.q7Age);
-
-      // 第 8 題：日常移動方式（複選，各自新增一筆 entry.1268943806，其他含 .other_option_response）
-      data.q8RawList.forEach(item => {
-        if (item === '__other_option__') {
-          addHiddenInput(entries.q8Commute, '__other_option__');
-          addHiddenInput(`${entries.q8Commute}.other_option_response`, data.q8OtherText);
-        } else {
-          addHiddenInput(entries.q8Commute, item);
-        }
-      });
-
-      // 第 9 題：事先準備的協助
-      addHiddenInput(entries.q9Assist, data.q9Assist);
-
-      // 第 10～11 題：報到前的小約定
-      addHiddenInput(entries.q10Confirm, data.q10Text);
-      addHiddenInput(entries.q11Photo, data.q11Photo);
-
+    window.submitBackgroundToGoogleForms = function (data) {
       try {
+        const hiddenForm = document.getElementById('hiddenGoogleForm');
+        hiddenForm.action = window.GFORM_CONFIG.formActionUrl;
+        hiddenForm.innerHTML = '';
+
+        const entries = window.GFORM_CONFIG.entries;
+
+        const addHiddenInput = (name, val) => {
+          if (!name || val === undefined || val === null || val === '') return;
+          const inp = document.createElement('input');
+          inp.type = 'hidden';
+          inp.name = name;
+          inp.value = val;
+          hiddenForm.appendChild(inp);
+        };
+
+        // 第 1～5 題
+        addHiddenInput(entries.q1Reason, data.q1Reason);
+        addHiddenInput(entries.q2Spot, data.q2Spot);
+        addHiddenInput(entries.q3Name, data.q3Name);
+        addHiddenInput(entries.q4Phone, data.q4Phone);
+        addHiddenInput(entries.q5Email, data.q5Email);
+
+        // 第 6 題：你與永和的關係（支援 __other_option__）
+        if (data.q6IsOther) {
+          addHiddenInput(entries.q6Relation, '__other_option__');
+          addHiddenInput(`${entries.q6Relation}.other_option_response`, data.q6OtherText);
+        } else {
+          addHiddenInput(entries.q6Relation, data.q6Display);
+        }
+
+        // 第 7 題：你的世代區間
+        addHiddenInput(entries.q7Age, data.q7Age);
+
+        // 第 8 題：日常移動方式（複選，各自新增同名 input，其他含 .other_option_response）
+        data.q8RawList.forEach(item => {
+          if (item === '__other_option__') {
+            addHiddenInput(entries.q8Commute, '__other_option__');
+            addHiddenInput(`${entries.q8Commute}.other_option_response`, data.q8OtherText);
+          } else {
+            addHiddenInput(entries.q8Commute, item);
+          }
+        });
+
+        // 第 9 題：事先準備的協助
+        addHiddenInput(entries.q9Assist, data.q9Assist);
+
+        // 第 10～11 題：報到前的小約定
+        addHiddenInput(entries.q10Confirm, data.q10Text);
+        addHiddenInput(entries.q11Photo, data.q11Photo);
+
         hiddenForm.submit();
       } catch (err) {
         console.error('背景提交發生錯誤：', err);
       }
-    }
+    };
 
     // =========================================================================
-    // 表單送出與完成回條顯示
+    // 表單送出驗證與完成回條切換
     // =========================================================================
-    document.getElementById('clinicForm').addEventListener('submit', e => {
+    document.getElementById('clinicForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      try {
+        const q1El = document.getElementById('q1_motivation');
+        const q2El = document.getElementById('q2_location');
+        const q3El = document.getElementById('q3_name');
+        const q4El = document.getElementById('q4_phone');
+        const q5El = document.getElementById('q5_email');
+        const q6OtherEl = document.getElementById('q6OtherInput');
+        const q8OtherEl = document.getElementById('q8OtherInput');
+        const q9El = document.getElementById('q9_support');
 
-      if (!state.q10Agreed) {
-        return showToast('請勾選確認「我了解活動需兩日全程參與」！');
+        if (!q1El.value.trim()) {
+          q1El.focus();
+          return window.showToast('請先填寫第 1 題【初診主訴】，或點選快捷標籤分享你想參加的原因！');
+        }
+        if (!q3El.value.trim()) {
+          q3El.focus();
+          return window.showToast('請填寫第 3 題：你的名字（或大家平常怎麼稱呼你）！');
+        }
+        if (!q4El.value.trim()) {
+          q4El.focus();
+          return window.showToast('請填寫第 4 題：聯絡手機（緊急聯絡用）！');
+        }
+        if (!q5El.value.trim() || !q5El.value.includes('@')) {
+          q5El.focus();
+          return window.showToast('請填寫第 5 題：正確的 Email 電子信箱！');
+        }
+        if (!window.clinicState.q6Relation) {
+          document.getElementById('q6RelationGroup').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return window.showToast('請選擇第 6 題：「你與永和的關係是？」！');
+        }
+        if (window.clinicState.q6Relation === '__other_option__' && !q6OtherEl.value.trim()) {
+          q6OtherEl.focus();
+          return window.showToast('請在文字框中填寫你與永和的關係！');
+        }
+        if (!window.clinicState.q7Age) {
+          document.getElementById('q7AgeGroup').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return window.showToast('請選擇第 7 題：你的世代區間！');
+        }
+        if (window.clinicState.q8Commute.length === 0) {
+          document.getElementById('q8CommuteGroup').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return window.showToast('請至少勾選一項第 8 題的日常移動方式！');
+        }
+        if (window.clinicState.q8Commute.includes('__other_option__') && !q8OtherEl.value.trim()) {
+          q8OtherEl.focus();
+          return window.showToast('請填寫第 8 題的「其他」移動方式！');
+        }
+        if (!window.clinicState.q10Agreed) {
+          document.getElementById('q10ConfirmBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return window.showToast('請勾選確認第 10 題「兩日全程參與及保證金規定」！');
+        }
+        if (!window.clinicState.q11Photo) {
+          document.getElementById('q11PhotoGroup').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return window.showToast('請選擇第 11 題：活動拍攝影像授權（同意或不同意）！');
+        }
+
+        window.hideToast();
+
+        const q6IsOther = window.clinicState.q6Relation === '__other_option__';
+        const q6OtherText = q6OtherEl.value.trim();
+        const q6Display = q6IsOther ? `其他：${q6OtherText}` : window.clinicState.q6Relation;
+
+        const q8OtherText = q8OtherEl.value.trim();
+        const q8DisplayList = window.clinicState.q8Commute.map(item =>
+          item === '__other_option__' ? `其他（${q8OtherText}）` : item
+        );
+
+        const payload = {
+          q1Reason: q1El.value.trim(),
+          q2Spot: q2El.value.trim(),
+          q3Name: q3El.value.trim(),
+          q4Phone: q4El.value.trim(),
+          q5Email: q5El.value.trim(),
+          q6IsOther,
+          q6OtherText,
+          q6Display,
+          q7Age: window.clinicState.q7Age,
+          q8RawList: [...window.clinicState.q8Commute],
+          q8OtherText,
+          q9Assist: q9El.value.trim(),
+          q10Text: '我了解並確認可以',
+          q11Photo: window.clinicState.q11Photo
+        };
+
+        window.submitBackgroundToGoogleForms(payload);
+
+        // 更新實習醫生掛號回條摘要
+        document.getElementById('receiptName').textContent = `${payload.q3Name} 實習醫生`;
+        document.getElementById('receiptRelation').textContent = payload.q6Display;
+        document.getElementById('receiptCommute').textContent = q8DisplayList.join('、');
+        document.getElementById('receiptSpot').textContent =
+          payload.q2Spot || '（現場與實習夥伴一起走讀發掘！）';
+
+        document.getElementById('formFlowWrapper').classList.add('hidden');
+        document.getElementById('quickNavBar').classList.add('hidden');
+        document.getElementById('receiptSection').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('submit error:', err);
+        window.showToast('送出時發生未預期錯誤，請再試一次。');
       }
-      if (!state.depositAgreed) {
-        return showToast('請勾選確認「我已詳閱並同意【保證金繳交說明】」！');
-      }
-      if (!state.q11Photo) {
-        return showToast('請選擇活動拍攝影像授權（同意或不同意）！');
-      }
-
-      hideToast();
-
-      const q6IsOther = state.q6Relation === '__other_option__';
-      const q6OtherText = q6OtherInput.value.trim();
-      const q6Display = q6IsOther ? `其他：${q6OtherText}` : state.q6Relation;
-
-      const q8OtherText = q8OtherInput.value.trim();
-      const q8DisplayList = state.q8Commute.map(item =>
-        item === '__other_option__' ? `其他（${q8OtherText}）` : item
-      );
-
-      const payload = {
-        q1Reason: q1Reason.value.trim(),
-        q2Spot: document.getElementById('q2Spot').value.trim(),
-        q3Name: document.getElementById('q3Name').value.trim(),
-        q4Phone: document.getElementById('q4Phone').value.trim(),
-        q5Email: document.getElementById('q5Email').value.trim(),
-        q6IsOther,
-        q6OtherText,
-        q6Display,
-        q7Age: state.q7Age,
-        q8RawList: [...state.q8Commute],
-        q8OtherText,
-        q9Assist: document.getElementById('q9Assist').value.trim(),
-        q10Text: '我了解並確認可以',
-        q11Photo: state.q11Photo
-      };
-
-      submitBackgroundToGoogleForms(payload);
-
-      // 更新完成頁面摘要卡
-      document.getElementById('receiptName').textContent = `${payload.q3Name} 實習醫生`;
-      document.getElementById('receiptRelation').textContent = payload.q6Display;
-      document.getElementById('receiptCommute').textContent = q8DisplayList.join('、');
-      document.getElementById('receiptSpot').textContent =
-        payload.q2Spot || '（現場與實習夥伴一起走讀發掘！）';
-
-      document.getElementById('formFlowWrapper').classList.add('hidden');
-      document.getElementById('receiptSection').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // =========================================================================
     // 重置按鈕：「填寫下一位實習醫生報名」
     // =========================================================================
-    document.getElementById('resetFormBtn').addEventListener('click', () => {
-      document.getElementById('clinicForm').reset();
-      state.q6Relation = '';
-      state.q7Age = '';
-      state.q8Commute = [];
-      state.q10Agreed = false;
-      state.depositAgreed = false;
-      state.q11Photo = '';
-      state.maxReachedStep = 1;
+    window.resetClinicForm = function () {
+      try {
+        document.getElementById('clinicForm').reset();
+        window.clinicState.q6Relation = '';
+        window.clinicState.q7Age = '';
+        window.clinicState.q8Commute = [];
+        window.clinicState.q10Agreed = false;
+        window.clinicState.q11Photo = '';
 
-      q6Btns.forEach(b => b.classList.remove('selected'));
-      q7Btns.forEach(b => b.classList.remove('selected'));
-      q8Checkboxes.forEach(cb => {
-        cb.checked = false;
-        const card = cb.closest('.q8-card');
-        if (card) card.classList.remove('selected');
-      });
-      q11Btns.forEach(b => b.classList.remove('selected', 'selected-warn'));
+        document.querySelectorAll('.q6-btn').forEach(b => b.classList.remove('selected'));
+        document.querySelectorAll('.q7-btn').forEach(b => b.classList.remove('selected'));
+        document.querySelectorAll('.q8-checkbox').forEach(cb => {
+          cb.checked = false;
+          const card = cb.closest('.q8-card');
+          if (card) card.classList.remove('selected');
+        });
+        document.querySelectorAll('.q11-btn').forEach(b => b.classList.remove('selected', 'selected-warn'));
 
-      q6OtherWrap.classList.add('hidden');
-      q8OtherWrap.classList.add('hidden');
+        document.getElementById('q6OtherWrap').classList.add('hidden');
+        document.getElementById('q8OtherWrap').classList.add('hidden');
 
-      q10ConfirmBtn.classList.remove('selected');
-      q10CheckIcon.className =
-        'w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition';
+        const q10ConfirmBtn = document.getElementById('q10ConfirmBtn');
+        const q10CheckIcon = document.getElementById('q10CheckIcon');
+        q10ConfirmBtn.classList.remove('selected');
+        q10CheckIcon.className =
+          'w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition shrink-0';
 
-      depositConfirmBtn.classList.remove('selected');
-      depositCheckIcon.className =
-        'w-6 h-6 rounded-lg border-2 border-ink/40 bg-white flex items-center justify-center text-xs font-black text-transparent transition shrink-0 mt-0.5';
+        window.syncTagsForInput('q1_motivation');
+        window.syncTagsForInput('q2_location');
+        window.syncTagsForInput('q9_support');
 
-      syncChipActiveStates();
-      q2SpotControl.syncStates();
-      q9AssistControl.syncStates();
-
-      document.getElementById('receiptSection').classList.add('hidden');
-      document.getElementById('formFlowWrapper').classList.remove('hidden');
-      goToStep(1);
-    });
+        document.getElementById('receiptSection').classList.add('hidden');
+        document.getElementById('formFlowWrapper').classList.remove('hidden');
+        document.getElementById('quickNavBar').classList.remove('hidden');
+        document.getElementById('sec-step1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        console.error('resetClinicForm error:', err);
+      }
+    };
   </script>
 </body>
 </html>
