@@ -6,17 +6,19 @@
   <title>永和社大街道醫學院｜2027 街道實驗工作坊報名表</title>
   <style>
     :root {
-      --primary: #1f5c4d;
-      --primary-dark: #154237;
-      --primary-light: #e8f2ef;
-      --accent: #e07a3f;
-      --bg: #f6f5f0;
+      --mint: #28b59a;
+      --mint-dark: #1d927c;
+      --mint-light: #e5f7f3;
+      --mint-border: #a8e2d5;
+      --orange: #ff9a3c;
+      --orange-dark: #e67e22;
+      --yellow: #ffd166;
+      --yellow-light: #fff6db;
+      --bg: #fffdf5;
       --card: #ffffff;
-      --text: #222625;
-      --muted: #5a6360;
-      --border: #d8ddd9;
-      --notice-bg: #fff7ed;
-      --notice-border: #f3c69f;
+      --text: #3a403e;
+      --muted: #6c7a76;
+      --shadow: 0 8px 0 rgba(40, 181, 154, 0.12);
     }
 
     * {
@@ -25,575 +27,99 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Rounded Mplus 1c", sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(#d6f0e9 1.6px, transparent 1.6px);
+      background-size: 22px 22px;
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 24px 16px 56px;
+      padding: 28px 16px 64px;
     }
 
+    /* 可愛頂部橫幅 */
     .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #2c7a67 100%);
+      background: linear-gradient(135deg, #2ec4a6 0%, #58d5ba 100%);
       color: #ffffff;
-      border-radius: 16px;
-      padding: 28px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(31, 92, 77, 0.16);
+      border-radius: 28px;
+      padding: 32px 26px 28px;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: 0 10px 0 #1f9e86;
+      border: 3px solid #ffffff;
+      text-align: center;
+    }
+
+    .hero-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      background: #fffdf5;
+      border-radius: 22px;
+      font-size: 2rem;
+      margin-bottom: 12px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.08);
+      transform: rotate(-4deg);
     }
 
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 12px;
+      background: var(--yellow);
+      color: #5c4000;
+      padding: 5px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
       margin-bottom: 10px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
     }
 
     .hero h1 {
       margin: 0 0 8px;
-      font-size: 1.65rem;
+      font-size: 1.85rem;
       line-height: 1.3;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
     }
 
     .hero p.subtitle {
-      margin: 0 0 18px;
-      font-size: 1rem;
-      opacity: 0.94;
+      margin: 0 0 20px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      opacity: 0.96;
     }
 
     .info-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      background: rgba(0, 0, 0, 0.14);
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-size: 0.92rem;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .info-item {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      padding: 13px 16px;
+      border-radius: 18px;
+      font-size: 0.93rem;
+      border: 2px dashed rgba(255, 255, 255, 0.55);
     }
 
     .info-item strong {
-      display: block;
-      font-size: 0.8rem;
-      opacity: 0.82;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-    }
-
-    .section-title {
-      margin: 0 0 16px;
-      font-size: 1.2rem;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* 師資卡片 */
-    .speaker-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .speaker-card {
-      background: #f9faf8;
-      border: 1px solid #e3e7e4;
-      border-left: 4px solid var(--primary);
-      border-radius: 10px;
-      padding: 12px 16px;
-    }
-
-    .speaker-name {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-
-    .speaker-role {
-      font-weight: 500;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .speaker-desc {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    /* 流程區塊 */
-    .day-block {
-      background: var(--primary-light);
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
-    }
-
-    .day-block:last-child {
-      margin-bottom: 0;
-    }
-
-    .day-title {
-      margin: 0 0 10px;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .schedule-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .schedule-item {
-      display: flex;
-      gap: 10px;
-      padding: 6px 0;
-      font-size: 0.93rem;
-      border-bottom: 1px dashed rgba(31, 92, 77, 0.16);
-    }
-
-    .schedule-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .time-tag {
-      flex-shrink: 0;
       display: inline-block;
       background: #ffffff;
-      color: var(--primary-dark);
-      font-weight: 700;
+      color: var(--mint-dark);
       font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      height: fit-content;
-      border: 1px solid rgba(31, 92, 77, 0.2);
-      margin-top: 2px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
     }
 
-    /* 注意事項 */
-    .notice-box {
-      background: var(--notice-bg);
-      border: 1px solid var(--notice-border);
-      border-left: 5px solid var(--accent);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-    }
-
-    .notice-box h2 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      color: #9a4718;
-    }
-
-    .notice-box p {
-      margin: 0 0 10px;
-      font-size: 0.94rem;
-      color: #4a3525;
-    }
-
-    .notice-list {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 0.93rem;
-      color: #4a3525;
-    }
-
-    .notice-list li {
-      margin-bottom: 6px;
-    }
-
-    .notice-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* 表單樣式 */
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    label.field-label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 0.98rem;
-    }
-
-    .required {
-      color: #c93b2b;
-      margin-left: 4px;
-    }
-
-    .hint {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    input[type="text"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      font-family: inherit;
-      background: #fff;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input[type="text"]:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(31, 92, 77, 0.14);
-    }
-
-    textarea {
-      min-height: 108px;
-      resize: vertical;
-    }
-
-    .option-group {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-    }
-
-    .option-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      background: #fcfcfb;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-
-    .option-item:hover {
-      border-color: var(--primary);
-      background: #f1f7f5;
-    }
-
-    .option-item input {
-      accent-color: var(--primary);
-      width: 17px;
-      height: 17px;
-      margin: 0;
-      flex-shrink: 0;
-    }
-
-    .checkbox-agree {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 14px;
-      background: #f4f7f6;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      cursor: pointer;
-    }
-
-    .checkbox-agree input {
-      margin-top: 4px;
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    button.submit-btn {
-      width: 100%;
-      padding: 14px 20px;
-      border: none;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 1.08rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.05s;
-    }
-
-    button.submit-btn:hover {
-      background: var(--primary-dark);
-    }
-
-    button.submit-btn:active {
-      transform: scale(0.99);
-    }
-
-    .success-panel {
-      display: none;
-      text-align: center;
-      padding: 32px 20px;
-    }
-
-    .success-panel h2 {
-      color: var(--primary);
-      margin-top: 0;
-    }
-
-    .summary-card {
-      text-align: left;
-      background: #f6f8f7;
-      border-radius: 12px;
-      padding: 16px;
-      margin: 18px 0;
-      font-size: 0.94rem;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 24px;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header class="hero">
-      <div class="badge">永和社區大學｜人本交通實作工作坊</div>
-      <h1>永和社大街道醫學院 報名表</h1>
-      <p class="subtitle">一條街，可以有多少種生活？一起成為幫雙和街道把脈的「街道醫生」！</p>
-      <div class="info-grid">
-        <div class="info-item">
-          <strong>活動日期與時間</strong>
-          2027 年 2 月 20 日（六）至 2 月 21 日（日）<br />10:00 – 16:00（兩日工作坊）
-        </div>
-        <div class="info-item">
-          <strong>活動地點與名額</strong>
-          大新光明市民活動中心<br />限額 40 名（額滿為止）
-        </div>
-      </div>
-    </header>
-
-    <!-- 師資陣容 -->
-    <section class="card" aria-label="師資介紹">
-      <h2 class="section-title">🌟 街道醫學院｜師資</h2>
-      <div class="speaker-list">
-        <div class="speaker-card">
-          <div class="speaker-name">林珈羽 <span class="speaker-role">｜永和社大街道醫學院講師、空間規劃師、還路於民街道走讀講師</span></div>
-          <p class="speaker-desc">擅長將都市規劃與街區踏查轉化為日常可感的「街道健檢」，帶學員從真實巷弄、通學動線與視角差異找出改造線索。</p>
-        </div>
-        <div class="speaker-card">
-          <div class="speaker-name">張素真 <span class="speaker-role">｜永和社區大學副主任</span></div>
-          <p class="speaker-desc">曾任媒體主編與環保、社發組織專員，長年深耕社區與社會發展，協助串聯在地組織、居民共識與公共行動。</p>
-        </div>
-        <div class="speaker-card">
-          <div class="speaker-name">一閑 <span class="speaker-role">｜還路於民常務監事</span></div>
-          <p class="speaker-desc">長期投入行人路權倡議與政策觀察。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 兩日活動流程 -->
-    <section class="card" aria-label="活動流程">
-      <h2 class="section-title">📋 兩日活動流程（2027/2/20–2/21）</h2>
-
-      <div class="day-block">
-        <h3 class="day-title">📅 Day 1：2/20（六）上街出任務！街道健檢與實境大對決</h3>
-        <ul class="schedule-list">
-          <li class="schedule-item">
-            <span class="time-tag">上午</span>
-            <span><strong>永和街道大搜查</strong>｜走訪店仔街、大新街與樂華夜市，結合在地歷史與生活路徑進行實地觀察。</span>
-          </li>
-          <li class="schedule-item">
-            <span class="time-tag">午休</span>
-            <span><strong>巷弄美食午休</strong>｜樂華夜市／周邊自由覓食。</span>
-          </li>
-          <li class="schedule-item">
-            <span class="time-tag">下午</span>
-            <span><strong>痛點地圖與路口大辯論</strong>｜交換早上的實走情報！哪裡是「行人地獄」、哪裡是「神級人行道」？用貼紙標記地雷路段，來場街頭真心話對決。</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="day-block">
-        <h3 class="day-title">📅 Day 2：2/21（日）換位大挑戰！實境改造與未來藍圖</h3>
-        <ul class="schedule-list">
-          <li class="schedule-item">
-            <span class="time-tag">上午</span>
-            <span><strong>街道瘦身大作戰</strong>｜模擬街道瘦身，體驗車輛降速的安全感。</span>
-          </li>
-          <li class="schedule-item">
-            <span class="time-tag">午休</span>
-            <span><strong>巷弄美食午休</strong>｜樂華夜市／周邊自由覓食。</span>
-          </li>
-          <li class="schedule-item">
-            <span class="time-tag">下午</span>
-            <span><strong>理想街道設計</strong>｜繪製未來街角處方箋與改造提案。</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 保證金與報名須知 -->
-    <section class="notice-box" aria-label="保證金與報名須知">
-      <h2>⚠️ 保證金與報名須知（請詳閱）</h2>
-      <p>
-        本工作坊為免費推廣課程，為珍惜公共資源，需繳交 <strong>新臺幣 500 元保證金</strong>（全程參與兩日活動者，將於 <strong>2 月 21 日課程結束現場全額退還</strong>）。
-      </p>
-      <ul class="notice-list">
-        <li><strong>繳交期限：</strong>請於 <strong>2027 年 2 月 17 日（三）前</strong>，親至永和社大辦公室繳交。</li>
-        <li><strong>退費說明：</strong>若無故缺席或未完成兩日課程，保證金恕不退還。</li>
-        <li><strong>辦公室服務時間：</strong>週一至週五 15:00–22:00（國定假日休館，<strong>1/27–2/14 期間暫停服務</strong>）。</li>
-        <li><strong>備註與聯絡：</strong>若您很有意願參加，但時間上無法提前至永和社大辦公室繳交，歡迎聯絡我們｜陳小姐（02-2923-6464 分機 24）。</li>
-      </ul>
-    </section>
-
-    <main class="card">
-      <form id="signupForm">
-        <div class="form-group">
-          <label class="field-label" for="name">1. 姓名（或常用稱呼）<span class="required">*</span></label>
-          <input type="text" id="name" name="name" placeholder="請輸入您的姓名" required />
-        </div>
-
-        <div class="form-group">
-          <label class="field-label" for="district">2. 居住或主要活動區域<span class="required">*</span></label>
-          <select id="district" name="district" required>
-            <option value="" disabled selected>請選擇區域</option>
-            <option value="永和區">新北市 永和區</option>
-            <option value="中和區">新北市 中和區</option>
-            <option value="新店區">新北市 新店區</option>
-            <option value="板橋區">新北市 板橋區</option>
-            <option value="新北市其他區">新北市 其他行政區</option>
-            <option value="臺北市">臺北市</option>
-            <option value="其他縣市">其他縣市</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="field-label">3. 年齡層<span class="required">*</span></label>
-          <div class="option-group">
-            <label class="option-item"><input type="radio" name="age" value="18歲以下" required /> 18 歲以下</label>
-            <label class="option-item"><input type="radio" name="age" value="19-29歲" /> 19 – 29 歲</label>
-            <label class="option-item"><input type="radio" name="age" value="30-39歲" /> 30 – 39 歲</label>
-            <label class="option-item"><input type="radio" name="age" value="40-49歲" /> 40 – 49 歲</label>
-            <label class="option-item"><input type="radio" name="age" value="50-64歲" /> 50 – 64 歲</label>
-            <label class="option-item"><input type="radio" name="age" value="65歲以上" /> 65 歲以上</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="field-label">4. 平常最常使用的通勤／移動方式（可複選）<span class="required">*</span></label>
-          <span class="hint">請勾選 1 至 3 項您日常最依賴的交通工具</span>
-          <div class="option-group" id="commuteGroup">
-            <label class="option-item"><input type="checkbox" name="commute" value="步行" /> 步行</label>
-            <label class="option-item"><input type="checkbox" name="commute" value="機車" /> 機車</label>
-            <label class="option-item"><input type="checkbox" name="commute" value="捷運／公車" /> 捷運／公車</label>
-            <label class="option-item"><input type="checkbox" name="commute" value="YouBike／自行車" /> YouBike／自行車</label>
-            <label class="option-item"><input type="checkbox" name="commute" value="汽車" /> 汽車</label>
-            <label class="option-item"><input type="checkbox" name="commute" value="推嬰兒車／輪椅輔具" /> 推嬰兒車／輔具</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="field-label" for="motivation">5. 報名動機與想診斷的街道觀察<span class="required">*</span></label>
-          <span class="hint">例如：每天走某條路覺得很擠、對交通三角錐實驗好奇，或想認識關注社區的朋友</span>
-          <textarea id="motivation" name="motivation" placeholder="歡迎寫下任何日常移動經驗或想參加的原因..." required></textarea>
-        </div>
-
-        <div class="form-group">
-          <label class="checkbox-agree">
-            <input type="checkbox" id="depositAgree" required />
-            <span>我已閱讀並同意 <strong>500 元保證金規定</strong>（2027/2/17 前至永和社大辦公室繳交；全程參與兩日工作坊於 2/21 現場全額退還，無故缺席或未完成則恕不退還）。<span class="required">*</span></span>
-          </label>
-        </div>
-
-        <div class="form-group">
-          <label class="checkbox-agree">
-            <input type="checkbox" id="photoAgree" required />
-            <span><strong>11. 影像拍攝與使用說明：</strong>我同意主辦單位於活動中拍攝照片與影像，作為成果紀錄與推廣宣傳之用。若當天不希望入鏡，可隨時於現場告知工作人員協助避開。<span class="required">*</span></span>
-          </label>
-        </div>
-
-        <button type="submit" class="submit-btn">送出報名資料</button>
-      </form>
-
-      <div class="success-panel" id="successPanel">
-        <h2>已收到您的報名申請！</h2>
-        <p>感謝報名「永和社大街道醫學院」，請留意 <strong>2027/2/17（三）前</strong>保證金繳交期限（1/27–2/14 暫停服務）；若有繳交時間疑問，可洽陳小姐（02-2923-6464 分機 24）。</p>
-        <div class="summary-card" id="summaryContent"></div>
-        <button type="button" class="submit-btn" onclick="location.reload()">填寫下一筆報名</button>
-      </div>
-    </main>
-
-    <footer>
-      主辦單位：永和社區大學｜漫遊城市街道實驗室
-    </footer>
-  </div>
-
-  <script>
-    const form = document.getElementById("signupForm");
-    const successPanel = document.getElementById("successPanel");
-    const summaryContent = document.getElementById("summaryContent");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const commutes = Array.from(document.querySelectorAll('input[name="commute"]:checked'))
-        .map((el) => el.value);
-
-      if (commutes.length === 0) {
-        alert("請至少勾選一項平常使用的通勤／移動方式！");
-        return;
-      }
-
-      const name = document.getElementById("name").value.trim();
-      const district = document.getElementById("district").value;
-      const age = document.querySelector('input[name="age"]:checked').value;
-      const motivation = document.getElementById("motivation").value.trim();
-      const photoAgree = document.getElementById("photoAgree").checked;
-
-      summaryContent.innerHTML = `
-        <strong>報名資料摘要：</strong><br />
-        ・姓名：${escapeHtml(name)}<br />
-        ・區域：${escapeHtml(district)}<br />
-        ・年齡層：${escapeHtml(age)}<br />
-        ・通勤方式：${escapeHtml(commutes.join("、"))}<br />
-        ・報名動機：${escapeHtml(motivation)}<br />
-        ・保證金規定：已同意 500 元保證金（2/17 前繳交，全程參與現場退還）<br />
-        ・影像拍攝同意：${photoAgree ? "已同意" : "未同意"}
-      `;
-
-      form.style.display = "none";
-      successPanel.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-  </script>
-</body>
-</html>
+    /* 通用可愛卡片 */
+    .card {
