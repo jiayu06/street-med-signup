@@ -1,125 +1,95 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>永和社大街道醫學院｜2027 街道實驗工作坊報名表</title>
+  <title>🩺 永和社大「街道醫學院」工作坊｜實習醫生報名</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Noto Sans TC 與 Zen Maru Gothic 字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F3',
+            paperDark: '#EEF2E6',
+            meadow: '#6B9E3E',
+            meadowBright: '#7CB342',
+            meadowLight: '#EBF5E0',
+            sunYellow: '#F5C22B',
+            sunLight: '#FFFBEB',
+            skyTint: '#9AD6E8',
+            terracotta: '#D96B43',
+            terracottaLight: '#FBECE6',
+            ink: '#1E2421',
+            inkMuted: '#4A5750'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Zen Maru Gothic"', 'sans-serif'],
+            display: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --mint: #28b59a;
-      --mint-dark: #1d927c;
-      --mint-light: #e5f7f3;
-      --mint-border: #a8e2d5;
-      --orange: #ff9a3c;
-      --orange-dark: #e67e22;
-      --yellow: #ffd166;
-      --yellow-light: #fff6db;
-      --bg: #fffdf5;
-      --card: #ffffff;
-      --text: #3a403e;
-      --muted: #6c7a76;
-      --shadow: 0 8px 0 rgba(40, 181, 154, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    /* 溫暖手繪社區診所米白底色與微光點 */
     body {
-      margin: 0;
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Rounded Mplus 1c", sans-serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(#d6f0e9 1.6px, transparent 1.6px);
-      background-size: 22px 22px;
-      color: var(--text);
-      line-height: 1.7;
+      background-color: #FAF8F3;
+      background-image:
+        radial-gradient(rgba(107, 158, 62, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(154, 214, 232, 0.25) 1px, #FAF8F3 1px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+      color: #1E2421;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 28px 16px 64px;
-    }
-
-    /* 可愛頂部橫幅 */
-    .hero {
-      background: linear-gradient(135deg, #2ec4a6 0%, #58d5ba 100%);
-      color: #ffffff;
-      border-radius: 28px;
-      padding: 32px 26px 28px;
-      margin-bottom: 24px;
+    /* 社區診所病歷卡外框與墨黑手繪陰影 */
+    .medical-card {
+      background: #FFFFFF;
+      border: 2.5px solid #1E2421;
+      box-shadow: 6px 6px 0px #6B9E3E;
+      border-radius: 24px;
       position: relative;
-      box-shadow: 0 10px 0 #1f9e86;
-      border: 3px solid #ffffff;
-      text-align: center;
     }
 
-    .hero-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 68px;
-      height: 68px;
-      background: #fffdf5;
-      border-radius: 22px;
-      font-size: 2rem;
-      margin-bottom: 12px;
-      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.08);
-      transform: rotate(-4deg);
+    .medical-subcard {
+      background: #FAF8F3;
+      border: 1.5px dashed #6B9E3E;
+      border-radius: 16px;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--yellow);
-      color: #5c4000;
-      padding: 5px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      margin-bottom: 10px;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+    /* 確保所有互動元件具備明確 pointer-events 與層級，不被任何裝飾圖層遮擋 */
+    button, label, input, textarea, .tag-btn, .choice-card, .confirm-card {
+      pointer-events: auto !important;
+      position: relative;
+      z-index: 2;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 1.85rem;
-      line-height: 1.3;
-      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+    /* 快捷標籤按鈕樣式 */
+    .tag-btn {
+      cursor: pointer !important;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1.5px solid #1E2421;
+      background-color: #FAF8F3;
+      color: #1E2421;
+      user-select: none;
     }
-
-    .hero p.subtitle {
-      margin: 0 0 20px;
-      font-size: 1.02rem;
-      font-weight: 600;
-      opacity: 0.96;
+    .tag-btn:hover {
+      background-color: #FFFBEB;
+      border-color: #6B9E3E;
+      transform: translateY(-1.5px);
+      box-shadow: 2px 2px 0px #6B9E3E;
     }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      text-align: left;
+    .tag-btn.active {
+      background-color: #EBF5E0;
+      border-color: #1E2421;
+      color: #2E5211;
+      box-shadow: 2px 2px 0px #1E2421;
     }
-
-    .info-item {
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(4px);
-      padding: 13px 16px;
-      border-radius: 18px;
-      font-size: 0.93rem;
-      border: 2px dashed rgba(255, 255, 255, 0.55);
-    }
-
-    .info-item strong {
-      display: inline-block;
-      background: #ffffff;
-      color: var(--mint-dark);
-      font-size: 0.78rem;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
-
-    /* 通用可愛卡片 */
-    .card {
